@@ -1,0 +1,8 @@
+:root {
+    --font-jost: "Jost";
+    --font-roboto-regular: "Roboto-Regular";
+    --font-roboto-medium: "Roboto-Medium";
+    
+    --text-primary: #253017; /* Основной текст */
+    --text-link: #508826; /* Цвет текстовых ссылок */
+}
