@@ -7,8 +7,8 @@ import {
 } from "react";
 
 import style from "./form-input.module.css";
-import eyeIcon from "../../assets/icons/eye.svg";
-import eyeSlashIcon from "../../assets/icons/eye-slash.svg";
+import EyeIcon from "../../assets/icons/eye.svg?react";
+import EyeSlashIcon from "../../assets/icons/eye-slash.svg?react";
 
 interface FormInputProps {
   label?: string;
@@ -82,11 +82,11 @@ export const FormInput: FC<FormInputProps> = memo(
               className={style.toggleIcon}
               onClick={() => setShowPassword(!showPassword)}
             >
-              <img
-                src={showPassword ? eyeSlashIcon : eyeIcon}
-                alt={showPassword ? "Скрыть пароль" : "Показать пароль"}
-                className={style.icon}
-              />
+              {showPassword ? (
+                <EyeSlashIcon className={style.icon} />
+              ) : (
+                <EyeIcon className={style.icon} />
+              )}
             </button>
           ) : (
             icon && <div className={style.toggleIcon}> {icon}</div>
