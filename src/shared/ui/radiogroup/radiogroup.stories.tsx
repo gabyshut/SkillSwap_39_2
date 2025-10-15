@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import {Radiogroup} from './radiogroup.tsx';
+import { Radiogroup } from "./radiogroup.tsx";
 
 const meta: Meta<typeof Radiogroup> = {
   title: "Radiogroup",

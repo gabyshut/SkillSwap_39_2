@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 import styles from "./radiogroup.module.css";
 
@@ -8,9 +8,15 @@ type RadioGroupProps = {
   selected: string;
   onChange: (value: string) => void;
   title?: string;
-}
+};
 
-export const Radiogroup: React.FC<RadioGroupProps> = ({name, options, selected, onChange, title}) => {
+export const Radiogroup: React.FC<RadioGroupProps> = ({
+  name,
+  options,
+  selected,
+  onChange,
+  title,
+}) => {
   return (
     <div className={styles.container}>
       {title && <h3 className={styles.title}>{title}</h3>}
@@ -30,5 +36,5 @@ export const Radiogroup: React.FC<RadioGroupProps> = ({name, options, selected, 
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
