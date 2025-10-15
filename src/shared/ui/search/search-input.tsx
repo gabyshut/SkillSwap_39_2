@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import style from "./search-input.module.css";
-import SearchIcon from "../../assets/icons/search.svg?react";
-import Cross from "../../assets/icons/cross.svg?react";
+import SearchIcon from "../../../../public/assets/icons/search.svg?react";
+import Cross from "../../../../public/assets/icons/cross.svg?react";
 interface SearchInputUIProps {
   value: string;
   onChange: (value: string) => void;
