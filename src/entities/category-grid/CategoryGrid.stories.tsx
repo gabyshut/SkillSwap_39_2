@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { CategoryGrid } from './category-grid';
+import { CategoryGrid } from './CategoryGrid';
 
 const meta: Meta<typeof CategoryGrid> = {
     title: 'WIDGETS/CategoryGrid',

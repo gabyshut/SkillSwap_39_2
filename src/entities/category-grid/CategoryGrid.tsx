@@ -1,5 +1,5 @@
 import { Grid } from '../../shared/ui/grid/grid';
-import styles from './category-grid.module.css';
+import styles from './CategoryGrid.module.css';
 import type { ReactNode } from 'react';
 
 type CategoryGridProps = {

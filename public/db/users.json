@@ -1,149 +1,190 @@
 {
-  "users": [
-    {
-      "id": 1,
-      "avatarUrl": "https://randomuser.me/api/portraits/men/32.jpg",
-      "name": "Иван Петров",
-      "location": "Москва",
-      "age": "29 лет",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 1,
-        "name": "Frontend-разработка",
-        "description": "HTML, CSS, JavaScript и современные фреймворки."
-      },
-      "images": [
-        "https://source.unsplash.com/random/300x200?code",
-        "https://source.unsplash.com/random/300x200?javascript"
-      ],
-      "subcategoriesWantToLearn": [
+    "users": [
         {
-          "id": 4,
-          "name": "Photoshop",
-          "parentSkillId": 2
+            "id": 1,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/32.jpg",
+            "name": "Иван Петров",
+            "location": "Москва",
+            "age": "29 лет",
+            "gender": "Мужской",
+            "skillCanTeach": [
+                {
+                    "id": 1,
+                    "name": "Frontend-разработка",
+                    "description": "HTML, CSS, JavaScript и современные фреймворки."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?code",
+                "https://source.unsplash.com/random/300x200?javascript"
+            ],
+            "subcategoriesWantToLearn": [
+                {
+                    "id": 4,
+                    "name": "Photoshop",
+                    "parentSkillId": 2
+                },
+                {
+                    "id": 6,
+                    "name": "Грамматика",
+                    "parentSkillId": 3
+                }
+            ]
         },
         {
-          "id": 6,
-          "name": "Грамматика",
-          "parentSkillId": 3
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "avatarUrl": "https://randomuser.me/api/portraits/women/44.jpg",
-      "name": "Анна Смирнова",
-      "location": "Санкт-Петербург",
-      "age": "26 лет",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 3,
-        "name": "Английский язык",
-        "description": "Разговорный английский, грамматика и произношение."
-      },
-      "images": [
-        "https://source.unsplash.com/random/300x200?english",
-        "https://source.unsplash.com/random/300x200?learning"
-      ],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 1,
-          "name": "React",
-          "parentSkillId": 1
+            "id": 2,
+            "avatarUrl": "https://randomuser.me/api/portraits/women/44.jpg",
+            "name": "Анна Смирнова",
+            "location": "Санкт-Петербург",
+            "age": "26 лет",
+            "gender": "Женский",
+            "skillCanTeach": [
+                {
+                    "id": 3,
+                    "name": "Английский язык",
+                    "description": "Разговорный английский, грамматика и произношение."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?english",
+                "https://source.unsplash.com/random/300x200?learning"
+            ],
+            "subcategoriesWantToLearn": [
+                {
+                    "id": 1,
+                    "name": "React",
+                    "parentSkillId": 1
+                },
+                {
+                    "id": 2,
+                    "name": "TypeScript",
+                    "parentSkillId": 1
+                }
+            ]
         },
         {
-          "id": 2,
-          "name": "TypeScript",
-          "parentSkillId": 1
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "avatarUrl": "https://randomuser.me/api/portraits/men/58.jpg",
-      "name": "Дмитрий Орлов",
-      "location": "Новосибирск",
-      "age": "34 года",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 5,
-        "name": "Backend-разработка",
-        "description": "Node.js, Express, базы данных, REST API."
-      },
-      "images": [
-        "https://source.unsplash.com/random/300x200?backend",
-        "https://source.unsplash.com/random/300x200?server"
-      ],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 3,
-          "name": "Figma",
-          "parentSkillId": 2
+            "id": 3,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/58.jpg",
+            "name": "Дмитрий Орлов",
+            "location": "Новосибирск",
+            "age": "34 года",
+            "gender": "Мужской",
+            "skillCanTeach": [
+                {
+                    "id": 5,
+                    "name": "Backend-разработка",
+                    "description": "Node.js, Express, базы данных, REST API."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?backend",
+                "https://source.unsplash.com/random/300x200?server"
+            ],
+            "subcategoriesWantToLearn": [
+                {
+                    "id": 3,
+                    "name": "Figma",
+                    "parentSkillId": 2
+                },
+                {
+                    "id": 8,
+                    "name": "Node.js",
+                    "parentSkillId": 5
+                }
+            ]
         },
         {
-          "id": 8,
-          "name": "Node.js",
-          "parentSkillId": 5
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg",
-      "name": "Екатерина Лебедева",
-      "location": "Екатеринбург",
-      "age": "31 год",
-      "gender": "Женский",
-      "skillCanTeach": {
-        "id": 2,
-        "name": "Дизайн UX/UI",
-        "description": "Проектирование интерфейсов и пользовательских сценариев."
-      },
-      "images": [
-        "https://source.unsplash.com/random/300x200?design",
-        "https://source.unsplash.com/random/300x200?ui"
-      ],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 9,
-          "name": "PostgreSQL",
-          "parentSkillId": 5
+            "id": 4,
+            "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg",
+            "name": "Екатерина Лебедева",
+            "location": "Екатеринбург",
+            "age": "31 год",
+            "gender": "Женский",
+            "skillCanTeach": [
+                {
+                    "id": 2,
+                    "name": "Дизайн UX/UI",
+                    "description": "Проектирование интерфейсов и пользовательских сценариев."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?design",
+                "https://source.unsplash.com/random/300x200?ui"
+            ],
+            "subcategoriesWantToLearn": [
+                {
+                    "id": 9,
+                    "name": "PostgreSQL",
+                    "parentSkillId": 5
+                },
+                {
+                    "id": 1,
+                    "name": "React",
+                    "parentSkillId": 1
+                }
+            ]
         },
         {
-          "id": 1,
-          "name": "React",
-          "parentSkillId": 1
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "avatarUrl": "https://randomuser.me/api/portraits/men/27.jpg",
-      "name": "Алексей Гордеев",
-      "location": "Казань",
-      "age": "23 года",
-      "gender": "Мужской",
-      "skillCanTeach": {
-        "id": 4,
-        "name": "Фотография",
-        "description": "Композиция, освещение и постобработка снимков."
-      },
-      "images": [
-        "https://source.unsplash.com/random/300x200?photo",
-        "https://source.unsplash.com/random/300x200?portrait"
-      ],
-      "subcategoriesWantToLearn": [
-        {
-          "id": 2,
-          "name": "TypeScript",
-          "parentSkillId": 1
+            "id": 5,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/27.jpg",
+            "name": "Алексей Гордеев",
+            "location": "Казань",
+            "age": "23 года",
+            "gender": "Мужской",
+            "skillCanTeach": [
+                {
+                    "id": 4,
+                    "name": "Фотография",
+                    "description": "Композиция, освещение и постобработка снимков."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?photo",
+                "https://source.unsplash.com/random/300x200?portrait"
+            ],
+            "subcategoriesWantToLearn": [
+                {
+                    "id": 2,
+                    "name": "TypeScript",
+                    "parentSkillId": 1
+                },
+                {
+                    "id": 3,
+                    "name": "Figma",
+                    "parentSkillId": 2
+                }
+            ]
         },
         {
-          "id": 3,
-          "name": "Figma",
-          "parentSkillId": 2
+            "id": 6,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/27.jpg",
+            "name": "Алексей Гордеев",
+            "location": "Казань",
+            "age": "23 года",
+            "gender": "Мужской",
+            "skillCanTeach": [
+                {
+                    "id": 4,
+                    "name": "Фотография",
+                    "description": "Композиция, освещение и постобработка снимков."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?photo",
+                "https://source.unsplash.com/random/300x200?portrait"
+            ],
+            "subcategoriesWantToLearn": [
+                {
+                    "id": 2,
+                    "name": "TypeScript",
+                    "parentSkillId": 1
+                },
+                {
+                    "id": 3,
+                    "name": "Figma",
+                    "parentSkillId": 2
+                }
+            ]
         }
-      ]
-    }
-  ]
+    ]
 }
