@@ -1,0 +1,72 @@
+.card {
+  background-color: white; /*TODO: заменить на переменные*/
+  border-radius: 12px;
+  max-inline-size: 324px;
+  max-block-size: 368px;
+  padding: 20px;
+}
+
+.user {
+  display: grid;
+  grid-template-columns: max-content 1fr max-content;
+}
+
+.userDescription h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 120%;
+  letter-spacing: -0.01em;
+}
+
+.userDescription p {
+  margin: 0;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  letter-spacing: 0.02em;
+}
+
+.userDescription {
+  align-self: center;
+  margin-left: 12px;
+}
+
+.userImage {
+  border-radius: 100%;
+  object-fit: fill;
+  block-size: 100px;
+  inline-size: 100px;
+}
+
+.skillsContainer {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skillsBlock h4 {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0.02em;
+  margin: 0 0 8px;
+}
+
+.skillsList {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+}
+
+.button {
+    width: 100%;
+    padding: 12px 0;
+}
+
+.likeButton {
+    align-self: start;
+}
