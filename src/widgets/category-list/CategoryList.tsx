@@ -21,6 +21,7 @@ export const CategoryList = ({
         >
             {items.map(user => (
                 <ListingCard
+                    key={user.id}
                     image={user.avatarUrl}
                     userInfo={{
                         name: user.name,
