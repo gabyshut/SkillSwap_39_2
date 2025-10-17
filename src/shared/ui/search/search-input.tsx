@@ -21,6 +21,7 @@ export const SearchInput: FC<SearchInputUIProps> = ({
         <input
           type="search"
           placeholder="Искать навык"
+          name="skillSearch"
           value={value}
           onChange={handleChange}
           className={style.input}
