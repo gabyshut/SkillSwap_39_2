@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
-import style from './filters.module.css';
-import {locationFilterOptions} from '../../../shared/lib/constants/constants.ts';
-import {Checkbox} from '../../../shared/ui/checkbox/checkbox.tsx';
+import React, { useState } from "react";
+import style from "./filters.module.css";
+import { locationFilterOptions } from "../../../shared/lib/constants/constants.ts";
+import { Checkbox } from "../../../shared/ui/checkbox/checkbox.tsx";
 import ChevronUp from "../../../../public/assets/icons/chevron-up.svg?react";
 import ChevronDown from "../../../../public/assets/icons/chevron-down.svg?react";
 
@@ -12,28 +12,35 @@ interface LocationFilterProps {
 
 export const LocationFilter: React.FC<LocationFilterProps> = ({
   selected,
-  onChange
+  onChange,
 }) => {
   const [showAll, setShowAll] = useState(false);
-  const displayedLocations = showAll ? locationFilterOptions : locationFilterOptions.slice(0, 5);
+  const displayedLocations = showAll
+    ? locationFilterOptions
+    : locationFilterOptions.slice(0, 5);
   const handleCityToggle = (location: string) => {
     const newSelection = selected.includes(location)
       ? selected.filter((c) => c !== location)
-      : [...selected, location]
+      : [...selected, location];
     onChange(newSelection);
-    console.log(newSelection);
   };
-  
+
   return (
     <div className={style.filterSection}>
       <h3 className={style.filterTitle}>Город</h3>
       <div className={style.locationList}>
         {displayedLocations.map((location) => (
-          <Checkbox key={location} checkboxType={"remove"} label={location} isChecked={selected.includes(location)} onChange={() => handleCityToggle(location)}/>
+          <Checkbox
+            key={location}
+            checkboxType={"remove"}
+            label={location}
+            isChecked={selected.includes(location)}
+            onChange={() => handleCityToggle(location)}
+          />
         ))}
       </div>
-      <button 
-        type={"button"} 
+      <button
+        type={"button"}
         className={style.toggleButton}
         onClick={() => setShowAll(!showAll)}
       >
@@ -46,7 +53,6 @@ export const LocationFilter: React.FC<LocationFilterProps> = ({
           <ChevronDown className={style.chevronIcon} />
         )}
       </button>
-    </div> 
-  )
-}
-
+    </div>
+  );
+};

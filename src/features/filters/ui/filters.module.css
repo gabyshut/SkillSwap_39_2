@@ -1,11 +1,11 @@
 .container {
+  position: relative;
+  width: 324px;
+  border-radius: 20px;
   padding: 20px;
   font-family: var(--font-jost, sans-serif);
   font-weight: 500;
-  border-radius: 20px;
   background-color: var(--input-background, #fff);
-  width: 324px;
-  position: relative;
 }
 
 .header {
@@ -16,32 +16,32 @@
 }
 
 .title {
-  font-size: 24px;
-  margin: 0;
-  color: var(--text-primary, #253017);
   display: flex;
   align-items: center;
   gap: 8px;
+  margin: 0;
+  color: var(--text-primary, #253017);
+  font-size: 24px;
 }
 
 .filtersCounter {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 }
 
 .resetButton {
-  background-color: transparent;
-  border: none;
   display: flex;
   align-items: center;
   gap: 4px;
+  border: none;
   padding: 4px 8px;
   color: var(--text-link, #508826);
-  font-size: 14px;
   font-family: var(--font-roboto-regular, sans-serif);
-  cursor: pointer;
+  font-size: 14px;
+  background-color: transparent;
   transition: opacity 0.2s;
+  cursor: pointer;
 }
 
 .resetButton:hover {
@@ -53,9 +53,9 @@
 }
 
 .resetIcon {
-  fill: #D9D9D9;
   width: 24px;
   height: 24px;
+  fill: #D9D9D9;
 }
 
 .filterSection {
@@ -63,10 +63,10 @@
 }
 
 .filterTitle {
-  font-size: 20px;
-  font-family: var(--font-jost, sans-serif);
   margin-block-end: 12px;
   color: var(--text-primary, #253017);
+  font-family: var(--font-jost, sans-serif);
+  font-size: 20px;
 }
 
 .category {
@@ -75,26 +75,26 @@
 
 .categoryHeader {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  cursor: pointer;
+  align-items: center;
   padding: 4px 0;
+  cursor: pointer;
 }
 
 .subcategoryList {
-  margin-inline-start: 24px;
-  margin-block-start: 8px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin-inline-start: 24px;
+  margin-block-start: 8px;
 }
 
 .toggleButton {
   display: flex;
   align-items: center;
-  background-color: transparent;
   border: none;
   padding: 0;
+  background-color: transparent;
   cursor: pointer;
 }
 

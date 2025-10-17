@@ -4,8 +4,6 @@ import skillsData from "../../../../public/db/skills.json";
 import { Checkbox } from "../../../shared/ui/checkbox/checkbox.tsx";
 import ChevronUp from "../../../../public/assets/icons/chevron-up.svg?react";
 import ChevronDown from "../../../../public/assets/icons/chevron-down.svg?react";
-import type { Category, Subcategory } from "../../../types/types.ts";
-
 interface SkillsFilterProps {
   selected: number[];
   onChange: (value: number[]) => void;
