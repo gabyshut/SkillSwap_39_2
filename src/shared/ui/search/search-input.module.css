@@ -7,7 +7,7 @@
   min-width: 527px;
   max-width: 648px;
   height: 48px;
-  background: #ffffff;
+  background: var(--input-background, #fff);
   padding: 12px;
   border-radius: 12px;
 }
@@ -21,6 +21,7 @@
 .icon {
   width: 24px;
   height: 24px;
+  color: var(--text-caption, #69735d);
 }
 
 .input {
@@ -30,7 +31,7 @@
   font-size: 16px;
   line-height: 24px;
   color: var(--text-primary, #253017);
-  caret-color: var(--button-pressed, #508826);
+  caret-color: var(--text-link, #508826);
   font-family: var(--font-roboto-regular, sans-serif);
 }
 
