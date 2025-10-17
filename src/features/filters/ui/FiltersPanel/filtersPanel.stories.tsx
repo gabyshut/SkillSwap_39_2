@@ -1,0 +1,21 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import {FiltersPanel} from './filtersPanel.tsx';
+import {action} from 'storybook/actions';
+
+
+const meta: Meta<typeof FiltersPanel> = {
+  title: "FiltersPanel",
+  component: FiltersPanel
+};
+
+export default meta;
+type Story = StoryObj<typeof FiltersPanel>;
+
+export const Default: Story = {
+  args: {
+    onRoleChange: action('onRoleChange'),
+    onSkillsChange: action('onSkillsChange'),
+    onLocationChange: action('onLocationChange'),
+    onGenderChange: action('onGenderChange'),
+  },
+};
