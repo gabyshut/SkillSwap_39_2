@@ -1,4 +1,4 @@
-import React from "react";
+import React, {memo} from "react";
 import styles from "./skillTag.module.css";
 
 export type skillCategory =
@@ -16,10 +16,10 @@ interface SkillTagProps {
   className?: string;
 }
 
-export const SkillTag: React.FC<SkillTagProps> = ({ name, category }) => {
+export const SkillTag: React.FC<SkillTagProps> = memo(({ name, category }) => {
   return (
     <div className={`${styles.skillTeg} ${styles[category]}`} title={name}>
       {name}
     </div>
   );
-};
+});

@@ -1,0 +1,54 @@
+
+:root {
+  --main-font: Roboto;
+  --text-color: #253017;
+  --primary-color: #abd27a;
+}
+
+
+.button {
+  cursor: pointer;
+  color: var(--text-color);
+  background-color: #fff;
+  height: 48px;
+  font-family: var(--main-font), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 2%;
+  border-radius: 12px;
+  border: 1px solid var(--primary-color);
+  padding: 12px 22px;
+  transition: all 0.2s ease;
+}
+
+.outlined {
+  background: none;
+  border: 2px solid var(--primary-color);
+  color: var(--text-color);
+}
+
+.contained {
+  background-color: var(--primary-color);
+  border: none;
+  color: #fff;
+}
+
+.registration {
+  background-color: var(--primary-color);
+  border: none;
+  color: var(--text-color);
+}
+
+/* При наведении */
+.button:hover {
+  opacity: 0.9;
+}
+
+.outlined:hover {
+  background-color: #ABD27A19;
+}
+
+.contained:hover,
+.registration:hover {
+  background-color: #9dc86e;
+}

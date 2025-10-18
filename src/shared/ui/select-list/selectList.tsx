@@ -1,4 +1,4 @@
-import React from "react";
+import React, {memo} from "react";
 import styles from "./selectList.module.css";
 import skillsData from "../../../../public/db/skills.json";
 
@@ -48,4 +48,4 @@ const SelectList = () => {
   );
 };
 
-export default SelectList;
+export default memo(SelectList);
