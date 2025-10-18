@@ -1,5 +1,7 @@
+@import './shared/lib/constants/variables.css';
+
 @font-face {
-    font-family: 'Jost-Medium';
+    font-family: 'Jost';
     src:
         url('./assets/fonts/Jost/Jost-Medium.woff2') format('woff2'),
         url('./assets/fonts/Jost/Jost-Medium.woff') format('woff');
@@ -9,7 +11,7 @@
 }
 
 @font-face {
-    font-family: 'Roboto-Medium';
+    font-family: 'Roboto';
     src:
         url('./assets/fonts/Roboto/Roboto-Medium.woff2') format('woff2'),
         url('./assets/fonts/Roboto/Roboto-Medium.woff') format('woff');
@@ -19,7 +21,7 @@
 }
 
 @font-face {
-    font-family: 'Roboto-Regular';
+    font-family: 'Roboto';
     src:
         url('./assets/fonts/Roboto/Roboto-Regular.woff2') format('woff2'),
         url('./assets/fonts/Roboto/Roboto-Regular.woff') format('woff');
@@ -29,7 +31,7 @@
 }
 
 :root {
-    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    font-family: var(--font-roboto);
     line-height: 1.5;
     font-weight: 400;
     color-scheme: light dark;
@@ -43,7 +45,7 @@
 }
 
 a {
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     color: #646cff;
     text-decoration: inherit;
 }
@@ -52,17 +54,44 @@ a:hover {
 }
 
 body {
+    font-family: var(--font-roboto);
+    font-weight: var(--weight-regular);
+    font-size: 16px;
     margin: 0;
     display: flex;
     place-items: center;
     min-width: 320px;
     min-height: 100vh;
+    background-color: var(--background-main);
 }
 
 h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
+    font-family: var(--font-jost);
+    font-weight: var(--weight-medium);
+    font-size: 32px;
+    line-height: 125%;
     margin: 0 0;
+}
+
+h2 {
+    font-family: var(--font-jost);
+    font-weight: var(--weight-medium);
+    font-size: 24px;
+    line-height: 117%;
+}
+
+h3 {
+    font-family: var(--font-jost);
+    font-weight: var(--weight-medium);
+    font-size: 20px;
+    line-height: 120%;
+}
+
+h4 {
+    font-family: var(--font-roboto);
+    font-weight: var(--weight-medium);
+    font-size: 16px;
+    line-height: 150%;
 }
 
 button {
