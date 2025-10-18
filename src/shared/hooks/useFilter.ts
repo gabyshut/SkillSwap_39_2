@@ -1,4 +1,5 @@
 import { useState } from "react";
+import {defaultFilterValues} from '../lib/constants/constants.ts';
 
 interface FiltersState {
   skills: number[];
@@ -9,10 +10,7 @@ interface FiltersState {
 
 export function useFilters(initial?: Partial<FiltersState>) {
   const [filters, setFilters] = useState<FiltersState>({
-    skills: [],
-    location: [],
-    role: "Всё",
-    gender: "Не имеет значения",
+    ...defaultFilterValues,
     ...initial
   });
 
