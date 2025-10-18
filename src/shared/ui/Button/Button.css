@@ -1,11 +1,11 @@
-/* Переменные */
+
 :root {
   --main-font: Roboto;
   --text-color: #253017;
   --primary-color: #abd27a;
 }
 
-/* Кнопка */
+
 .button {
   cursor: pointer;
   color: var(--text-color);
