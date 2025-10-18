@@ -3,7 +3,7 @@ import { FiltersPanel } from "./filtersPanel.tsx";
 import { action } from "storybook/actions";
 
 const meta: Meta<typeof FiltersPanel> = {
-  title: "FiltersPanel",
+  title: "UI/FiltersPanel",
   component: FiltersPanel,
 };
 

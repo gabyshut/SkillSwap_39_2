@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { FormInput } from "./form-input";
 
 const meta: Meta<typeof FormInput> = {
-  title: "FormInput",
+  title: "UI/FormInput",
   component: FormInput,
 };
 
