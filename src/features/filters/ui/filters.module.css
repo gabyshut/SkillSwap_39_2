@@ -1,0 +1,120 @@
+.container {
+  position: relative;
+  width: 324px;
+  border-radius: 20px;
+  padding: 20px;
+  font-family: var(--font-jost, sans-serif);
+  font-weight: 500;
+  background-color: var(--input-background, #fff);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block-end: 20px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-primary, #253017);
+  font-size: 24px;
+}
+
+.filtersCounter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.resetButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  padding: 4px 8px;
+  color: var(--text-link, #508826);
+  font-family: var(--font-roboto-regular, sans-serif);
+  font-size: 14px;
+  background-color: transparent;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.resetButton:hover {
+  opacity: 0.8;
+}
+
+.resetButton:focus {
+  outline: none;
+}
+
+.resetIcon {
+  width: 24px;
+  height: 24px;
+  fill: #D9D9D9;
+}
+
+.filterSection {
+  margin: 24px 0;
+}
+
+.filterTitle {
+  margin-block-end: 12px;
+  color: var(--text-primary, #253017);
+  font-family: var(--font-jost, sans-serif);
+  font-size: 20px;
+}
+
+.category {
+  margin-block-end: 12px;
+}
+
+.categoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.subcategoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-inline-start: 24px;
+  margin-block-start: 8px;
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.textToggle {
+  margin-inline-end: 8px;
+  color: var(--text-link, #508826);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.chevronIcon {
+  width: 24px;
+  height: 24px;
+  margin-top: 3px;
+  transition: transform 0.2s;
+}
+
+.locationList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block-end: 12px;
+}

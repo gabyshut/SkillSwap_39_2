@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { SearchInput } from "./search-input.tsx";
 
 const meta: Meta<typeof SearchInput> = {
-  title: "SearchInput",
+  title: "UI/SearchInput",
   component: SearchInput,
 };
 
