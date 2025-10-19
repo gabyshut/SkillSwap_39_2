@@ -6,7 +6,7 @@ import ChevronRight from '../../../public/assets/icons/chevron-right.svg?react';
 type CategoryListProps = {
     items: User[];
     name: string;
-    onClick: () => void;
+    onClick?: () => void;
 };
 
 export const CategoryList = ({

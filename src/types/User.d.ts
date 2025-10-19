@@ -3,7 +3,8 @@ type User = {
     avatarUrl: string;
     name: string;
     location: string;
-    age: string; // строка, типа "34 года"
+    /** строка, типа "34 года" */
+    age: string;
     gender: 'Мужской' | 'Женский';
     skillCanTeach: Skill[];
     images: string[];
