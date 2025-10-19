@@ -5,7 +5,7 @@ import buttonRegistration from "../../stories/Button/styles/buttonRegistration.m
 import { Link } from "react-router-dom";
 import headerStyles from "./Header.module.css";
 import { SearchInput } from "../../shared/ui/search/search-input";
-import { FormInput } from "../../shared/ui/form-input/form-input";
+// import { FormInput } from "../../shared/ui/form-input/form-input";
 
 export const Header = () => {
   const [search, setSearch] = useState("");

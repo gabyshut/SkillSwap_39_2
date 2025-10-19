@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Jost:wght@400;600&display=swap");
+
 :root {
   --text: #253017;
   --hover-icon: #508826;
@@ -17,6 +18,28 @@
   width: 100%;
   max-width: 1440px;
   height: 100px;
+}
+
+/* Кнопки войти и регистрации */
+.button {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  padding-right: 20px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  width: 159px;
+  height: 40px;
+}
+
+.logoIcon {
+  color: #abd27a;
+  padding-top: 0.45rem;
 }
 
 .textLogo {
@@ -62,26 +85,7 @@
   color: #69735d;
 } */
 
-.button {
-  display: flex;
-  flex-direction: row;
-  gap: 8px;
-  padding-right: 20px;
-}
-
-.logo {
-  display: flex;
-  flex-direction: row;
-  gap: 12px;
-  align-items: center;
-  width: 159px;
-  height: 40px;
-}
-
-.logoIcon {
-  color: #abd27a;
-  padding-top: 0.45rem;
-}
+/* Стили меню */
 .menu {
   font-family: "Roboto";
   display: flex;
@@ -92,6 +96,13 @@
   gap: 1.7rem;
   vertical-align: baseline;
   padding-left: 2px;
+}
+
+/* Стили стрелочки вниз у меню */
+.chevronDown {
+  fill: var(--text);
+  padding-left: 0.7rem;
+  padding-bottom: 0.08rem;
 }
 
 li,
@@ -110,6 +121,7 @@ a:hover {
   transition: color 0.15s ease-out;
 }
 
+/* Заглушка смены темы */
 .moon {
   cursor: pointer;
   border: none;
@@ -131,10 +143,4 @@ a:hover {
   .moon:hover {
     background-color: #1f2937;
   }
-}
-
-.chevronDown {
-  fill: var(--text);
-  padding-left: 0.7rem;
-  padding-bottom: 0.08rem;
 }
