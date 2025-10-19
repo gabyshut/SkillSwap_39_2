@@ -7,8 +7,12 @@ import { LocationFilter } from "../LocationFilter.tsx";
 import { useFilters } from "../../../../shared/hooks/useFilter.ts";
 import { defaultFilterValues } from "../../../../shared/lib/constants/constants.ts";
 
-export const FiltersPanel = () => {
-  const { filters, updateFilter } = useFilters();
+interface FiltersPanelProps {
+  onFiltersChange?: (filters: typeof defaultFilterValues) => void;
+}
+
+export const FiltersPanel = ({onFiltersChange}: FiltersPanelProps)  => {
+  const { filters, updateFilter } = useFilters(undefined, onFiltersChange);
 
   const resetFilters = () => {
     updateFilter("role", "Всё");
