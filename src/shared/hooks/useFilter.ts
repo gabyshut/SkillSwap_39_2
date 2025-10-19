@@ -8,14 +8,20 @@ interface FiltersState {
   gender: string;
 }
 
-export function useFilters(initial?: Partial<FiltersState>) {
+export function useFilters(initial?: Partial<FiltersState>, onFiltersChange?: (filters: FiltersState) => void) {
   const [filters, setFilters] = useState<FiltersState>({
     ...defaultFilterValues,
     ...initial
   });
 
   const updateFilter = <K extends keyof FiltersState>(key: K, value: FiltersState[K]) => {
-    setFilters(prev => ({ ...prev, [key]: value }));
+    setFilters(prev => {
+      const newFilters = { ...prev, [key]: value };
+      if (onFiltersChange) {
+        onFiltersChange(newFilters);
+      }
+      return newFilters;
+    });
   };
 
   return { filters, updateFilter };
