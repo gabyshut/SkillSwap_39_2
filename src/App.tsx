@@ -1,18 +1,10 @@
-import React from 'react';
-// import { FiltersPanel } from './features/filters/ui/FiltersPanel/filtersPanel';
-import { CatalogPage } from './pages/catalog/CatalogPage';
+import React from "react";
+import Header from "./widgets/header/Header";
 
 const App: React.FC = () => {
-    return (
-        <div
-            style={{
-                display: 'flex',
-                justifyContent: 'center',
-            }}
-        >
-            <CatalogPage />
-        </div>
-    );
+  return <div>
+    <Header></Header>
+  </div>;
 };
 
 export default App;
