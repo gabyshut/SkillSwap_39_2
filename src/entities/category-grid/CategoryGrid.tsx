@@ -11,7 +11,7 @@ type CategoryGridProps = {
 export const CategoryGrid = ({ name, children, button }: CategoryGridProps) => {
     return (
         <div>
-            <div className={styles.categoryGrid__header}>
+            <div className={styles.header}>
                 <h1>{name}</h1>
                 {button}
             </div>

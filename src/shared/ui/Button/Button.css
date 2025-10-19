@@ -59,7 +59,7 @@
 
 .button--tertiary {
     background: var(--card-background, --input);
-    border: none;
+    border: 1px solid transparent;
 }
 
 .button--tertiary:hover {

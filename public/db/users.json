@@ -9,9 +9,14 @@
             "gender": "Мужской",
             "skillCanTeach": [
                 {
-                    "id": 1,
-                    "name": "Frontend-разработка",
-                    "description": "HTML, CSS, JavaScript и современные фреймворки."
+                    "id": 7,
+                    "name": "Проектное управление",
+                    "description": "Навыки планирования, контроля и реализации проектов."
+                },
+                {
+                    "id": 6,
+                    "name": "Тайм-менеджмент",
+                    "description": "Умение эффективно управлять своим временем и приоритетами."
                 }
             ],
             "images": [
@@ -19,16 +24,8 @@
                 "https://source.unsplash.com/random/300x200?javascript"
             ],
             "subcategoriesWantToLearn": [
-                {
-                    "id": 4,
-                    "name": "Photoshop",
-                    "parentSkillId": 2
-                },
-                {
-                    "id": 6,
-                    "name": "Грамматика",
-                    "parentSkillId": 3
-                }
+                { "id": 9, "name": "Английский" },
+                { "id": 22, "name": "Рисование и иллюстрация" }
             ]
         },
         {
@@ -36,154 +33,326 @@
             "avatarUrl": "https://randomuser.me/api/portraits/women/44.jpg",
             "name": "Анна Смирнова",
             "location": "Санкт-Петербург",
-            "age": "26 лет",
+            "age": "25 лет",
             "gender": "Женский",
             "skillCanTeach": [
                 {
-                    "id": 3,
-                    "name": "Английский язык",
-                    "description": "Разговорный английский, грамматика и произношение."
+                    "id": 22,
+                    "name": "Рисование и иллюстрация",
+                    "description": "Основы академического и цифрового рисунка."
+                },
+                {
+                    "id": 29,
+                    "name": "Декор и DIY",
+                    "description": "Создание декоративных предметов своими руками."
                 }
             ],
             "images": [
-                "https://source.unsplash.com/random/300x200?english",
-                "https://source.unsplash.com/random/300x200?learning"
+                "https://source.unsplash.com/random/300x200?art",
+                "https://source.unsplash.com/random/300x200?painting"
             ],
             "subcategoriesWantToLearn": [
-                {
-                    "id": 1,
-                    "name": "React",
-                    "parentSkillId": 1
-                },
-                {
-                    "id": 2,
-                    "name": "TypeScript",
-                    "parentSkillId": 1
-                }
+                { "id": 30, "name": "Личностное развитие" },
+                { "id": 9, "name": "Английский" }
             ]
         },
         {
             "id": 3,
-            "avatarUrl": "https://randomuser.me/api/portraits/men/58.jpg",
-            "name": "Дмитрий Орлов",
+            "avatarUrl": "https://randomuser.me/api/portraits/men/67.jpg",
+            "name": "Алексей Кузнецов",
             "location": "Новосибирск",
             "age": "34 года",
             "gender": "Мужской",
             "skillCanTeach": [
                 {
-                    "id": 5,
-                    "name": "Backend-разработка",
-                    "description": "Node.js, Express, базы данных, REST API."
+                    "id": 37,
+                    "name": "Питание и ЗОЖ",
+                    "description": "Основы сбалансированного питания и здорового образа жизни."
                 }
             ],
             "images": [
-                "https://source.unsplash.com/random/300x200?backend",
-                "https://source.unsplash.com/random/300x200?server"
+                "https://source.unsplash.com/random/300x200?fitness",
+                "https://source.unsplash.com/random/300x200?healthy"
             ],
             "subcategoriesWantToLearn": [
-                {
-                    "id": 3,
-                    "name": "Figma",
-                    "parentSkillId": 2
-                },
-                {
-                    "id": 8,
-                    "name": "Node.js",
-                    "parentSkillId": 5
-                }
+                { "id": 3, "name": "Продажи и переговоры" },
+                { "id": 25, "name": "Музыка и звук" }
             ]
         },
         {
             "id": 4,
-            "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg",
-            "name": "Екатерина Лебедева",
-            "location": "Екатеринбург",
-            "age": "31 год",
+            "avatarUrl": "https://randomuser.me/api/portraits/women/52.jpg",
+            "name": "Екатерина Иванова",
+            "location": "Казань",
+            "age": "28 лет",
             "gender": "Женский",
             "skillCanTeach": [
                 {
-                    "id": 2,
-                    "name": "Дизайн UX/UI",
-                    "description": "Проектирование интерфейсов и пользовательских сценариев."
+                    "id": 9,
+                    "name": "Английский",
+                    "description": "Разговорная практика и грамматика для начинающих."
                 }
             ],
             "images": [
-                "https://source.unsplash.com/random/300x200?design",
-                "https://source.unsplash.com/random/300x200?ui"
+                "https://source.unsplash.com/random/300x200?english",
+                "https://source.unsplash.com/random/300x200?books"
             ],
             "subcategoriesWantToLearn": [
-                {
-                    "id": 9,
-                    "name": "PostgreSQL",
-                    "parentSkillId": 5
-                },
-                {
-                    "id": 1,
-                    "name": "React",
-                    "parentSkillId": 1
-                }
+                { "id": 18, "name": "Приготовление еды" },
+                { "id": 26, "name": "Актёрское мастерство" }
             ]
         },
         {
             "id": 5,
-            "avatarUrl": "https://randomuser.me/api/portraits/men/27.jpg",
-            "name": "Алексей Гордеев",
-            "location": "Казань",
-            "age": "23 года",
+            "avatarUrl": "https://randomuser.me/api/portraits/men/12.jpg",
+            "name": "Дмитрий Соколов",
+            "location": "Екатеринбург",
+            "age": "31 год",
             "gender": "Мужской",
             "skillCanTeach": [
                 {
-                    "id": 4,
-                    "name": "Фотография",
-                    "description": "Композиция, освещение и постобработка снимков."
+                    "id": 2,
+                    "name": "Маркетинг и реклама",
+                    "description": "Создание эффективных рекламных стратегий."
                 }
             ],
             "images": [
-                "https://source.unsplash.com/random/300x200?photo",
-                "https://source.unsplash.com/random/300x200?portrait"
+                "https://source.unsplash.com/random/300x200?marketing",
+                "https://source.unsplash.com/random/300x200?ads"
             ],
             "subcategoriesWantToLearn": [
-                {
-                    "id": 2,
-                    "name": "TypeScript",
-                    "parentSkillId": 1
-                },
-                {
-                    "id": 3,
-                    "name": "Figma",
-                    "parentSkillId": 2
-                }
+                { "id": 24, "name": "Видеомонтаж" },
+                { "id": 27, "name": "Креативное письмо" }
             ]
         },
         {
             "id": 6,
-            "avatarUrl": "https://randomuser.me/api/portraits/men/27.jpg",
-            "name": "Алексей Гордеев",
-            "location": "Казань",
-            "age": "23 года",
+            "avatarUrl": "https://randomuser.me/api/portraits/women/36.jpg",
+            "name": "Мария Орлова",
+            "location": "Нижний Новгород",
+            "age": "26 лет",
+            "gender": "Женский",
+            "skillCanTeach": [
+                {
+                    "id": 27,
+                    "name": "Креативное письмо",
+                    "description": "Навыки написания коротких рассказов и статей."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?writing",
+                "https://source.unsplash.com/random/300x200?books"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 12, "name": "Немецкий" },
+                { "id": 40, "name": "Физические тренировки" }
+            ]
+        },
+        {
+            "id": 7,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/71.jpg",
+            "name": "Сергей Волков",
+            "location": "Самара",
+            "age": "33 года",
             "gender": "Мужской",
             "skillCanTeach": [
                 {
-                    "id": 4,
+                    "id": 18,
+                    "name": "Приготовление еды",
+                    "description": "Техники кулинарии и планирование меню."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?cooking",
+                "https://source.unsplash.com/random/300x200?food"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 31, "name": "Навыки обучения" },
+                { "id": 39, "name": "Осознанность" }
+            ]
+        },
+        {
+            "id": 8,
+            "avatarUrl": "https://randomuser.me/api/portraits/women/29.jpg",
+            "name": "Наталья Федорова",
+            "location": "Ростов-на-Дону",
+            "age": "30 лет",
+            "gender": "Женский",
+            "skillCanTeach": [
+                {
+                    "id": 26,
+                    "name": "Актёрское мастерство",
+                    "description": "Основы сценической речи и актёрского поведения."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?theatre",
+                "https://source.unsplash.com/random/300x200?acting"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 5, "name": "Резюме и собеседование" },
+                { "id": 36, "name": "Йога и медитация" }
+            ]
+        },
+        {
+            "id": 9,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/40.jpg",
+            "name": "Павел Егоров",
+            "location": "Воронеж",
+            "age": "27 лет",
+            "gender": "Мужской",
+            "skillCanTeach": [
+                {
+                    "id": 33,
+                    "name": "Скорочтение",
+                    "description": "Методы увеличения скорости и понимания чтения."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?reading",
+                "https://source.unsplash.com/random/300x200?learning"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 24, "name": "Видеомонтаж" },
+                { "id": 9, "name": "Английский" }
+            ]
+        },
+        {
+            "id": 10,
+            "avatarUrl": "https://randomuser.me/api/portraits/women/12.jpg",
+            "name": "Ольга Сидорова",
+            "location": "Пермь",
+            "age": "35 лет",
+            "gender": "Женский",
+            "skillCanTeach": [
+                {
+                    "id": 41,
+                    "name": "Сон и восстановление",
+                    "description": "Методы улучшения качества сна."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?sleep",
+                "https://source.unsplash.com/random/300x200?wellness"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 23, "name": "Фотография" },
+                { "id": 15, "name": "Подготовка к экзаменам (IELTS, TOEFL)" }
+            ]
+        },
+        {
+            "id": 11,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/9.jpg",
+            "name": "Владимир Киселёв",
+            "location": "Краснодар",
+            "age": "32 года",
+            "gender": "Мужской",
+            "skillCanTeach": [
+                {
+                    "id": 8,
+                    "name": "Предпринимательство",
+                    "description": "Основы запуска и развития собственного бизнеса."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?startup",
+                "https://source.unsplash.com/random/300x200?business"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 13, "name": "Китайский" },
+                { "id": 42, "name": "Баланс жизни и работы" }
+            ]
+        },
+        {
+            "id": 12,
+            "avatarUrl": "https://randomuser.me/api/portraits/women/61.jpg",
+            "name": "Елена Морозова",
+            "location": "Уфа",
+            "age": "24 года",
+            "gender": "Женский",
+            "skillCanTeach": [
+                {
+                    "id": 23,
                     "name": "Фотография",
-                    "description": "Композиция, освещение и постобработка снимков."
+                    "description": "Базовые принципы композиции и обработки фото."
                 }
             ],
             "images": [
                 "https://source.unsplash.com/random/300x200?photo",
-                "https://source.unsplash.com/random/300x200?portrait"
+                "https://source.unsplash.com/random/300x200?camera"
             ],
             "subcategoriesWantToLearn": [
+                { "id": 18, "name": "Приготовление еды" },
+                { "id": 37, "name": "Питание и ЗОЖ" }
+            ]
+        },
+        {
+            "id": 13,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/85.jpg",
+            "name": "Максим Тихонов",
+            "location": "Тюмень",
+            "age": "29 лет",
+            "gender": "Мужской",
+            "skillCanTeach": [
                 {
-                    "id": 2,
-                    "name": "TypeScript",
-                    "parentSkillId": 1
-                },
-                {
-                    "id": 3,
-                    "name": "Figma",
-                    "parentSkillId": 2
+                    "id": 25,
+                    "name": "Музыка и звук",
+                    "description": "Основы игры на гитаре и запись звука."
                 }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?music",
+                "https://source.unsplash.com/random/300x200?guitar"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 2, "name": "Маркетинг и реклама" },
+                { "id": 31, "name": "Навыки обучения" }
+            ]
+        },
+        {
+            "id": 14,
+            "avatarUrl": "https://randomuser.me/api/portraits/women/78.jpg",
+            "name": "Дарья Попова",
+            "location": "Челябинск",
+            "age": "27 лет",
+            "gender": "Женский",
+            "skillCanTeach": [
+                {
+                    "id": 36,
+                    "name": "Йога и медитация",
+                    "description": "Практики расслабления и дыхательные техники."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?yoga",
+                "https://source.unsplash.com/random/300x200?meditation"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 24, "name": "Видеомонтаж" },
+                { "id": 9, "name": "Английский" }
+            ]
+        },
+        {
+            "id": 15,
+            "avatarUrl": "https://randomuser.me/api/portraits/men/45.jpg",
+            "name": "Артём Захаров",
+            "location": "Омск",
+            "age": "28 лет",
+            "gender": "Мужской",
+            "skillCanTeach": [
+                {
+                    "id": 17,
+                    "name": "Домашние финансы",
+                    "description": "Как вести бюджет и контролировать расходы."
+                }
+            ],
+            "images": [
+                "https://source.unsplash.com/random/300x200?finance",
+                "https://source.unsplash.com/random/300x200?budget"
+            ],
+            "subcategoriesWantToLearn": [
+                { "id": 25, "name": "Музыка и звук" },
+                { "id": 40, "name": "Физические тренировки" }
             ]
         }
     ]
