@@ -4,7 +4,7 @@ import { ListingCard } from '../../entities/ListingCard/ListingCard';
 type CategoryListProps = {
     items: User[];
     name: string;
-    onClick: () => void;
+    onClick?: () => void;
 };
 
 export const CategoryList = ({
