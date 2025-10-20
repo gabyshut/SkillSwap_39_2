@@ -1,6 +1,6 @@
 import styles from './errorPage.module.css';
 
-type ErrorPageProps = {
+export type ErrorPageProps = {
     title: string;
     message?: string;
     image?: string;
