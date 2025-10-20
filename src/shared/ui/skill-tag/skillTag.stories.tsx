@@ -1,63 +1,64 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { SkillTag } from "./skillTag";
+import type {Meta, StoryObj} from "@storybook/react";
+import {SkillTag} from "./skillTag";
+import {tagColors} from '../../lib/constants/constants.ts';
 
 const meta = {
   title: "Components/SkillTag",
   component: SkillTag,
   parameters: {
-    layout: "centered",
+    layout: "centered"
   },
-  tags: ["autodocs"],
+  tags: ["autodocs"]
 } satisfies Meta<typeof SkillTag>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Default: Story = {
+  args: {
+    label: "Бизнес и карьера",
+    backgroundColor: tagColors["Бизнес и карьера"]
+  }
+};
+
 export const Business: Story = {
   args: {
-    name: "Маркетинг",
-    category: "business",
-  },
+    label: "Бизнес и карьера",
+    backgroundColor: tagColors["Бизнес и карьера"]
+  }
 };
 
-export const Creation: Story = {
+export const Art: Story = {
   args: {
-    name: "Рисование",
-    category: "creation",
-  },
+    label: "Творчество и искусство",
+    backgroundColor: tagColors['Творчество и искусство']
+  }
 };
 
-export const Foreign: Story = {
+export const Language: Story = {
   args: {
-    name: "Английский",
-    category: "foreign",
-  },
+    label: "Иностранные языки",
+    backgroundColor: tagColors["Иностранные языки"]
+  }
 };
 
 export const Education: Story = {
   args: {
-    name: "Математика",
-    category: "education",
-  },
+    label: "Образование и развитие",
+    backgroundColor: tagColors["Образование и развитие"]
+  }
 };
 
 export const Home: Story = {
   args: {
-    name: "Кулинария",
-    category: "home",
-  },
+    label: "Дом и уют",
+    backgroundColor: tagColors["Дом и уют"]
+  }
 };
 
-export const Health: Story = {
+export const Lifestyle: Story = {
   args: {
-    name: "Йога",
-    category: "health",
-  },
-};
-
-export const AddTag: Story = {
-  args: {
-    name: "Новый тег",
-    category: "addTeg",
-  },
+    label: "Здоровье и лайфстайл",
+    backgroundColor: tagColors["Здоровье и лайфстайл"]
+  }
 };

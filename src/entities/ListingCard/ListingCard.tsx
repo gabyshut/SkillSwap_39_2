@@ -3,6 +3,7 @@ import { LikeButton } from "../../shared/ui/like-button/likeButton.tsx";
 import { SkillTag } from "../../shared/ui/skill-tag/skillTag.tsx";
 import Button from "../../shared/ui/Button/Button.tsx";
 import React from "react";
+import { tagColors } from "../../shared/lib/constants/constants.ts";
 
 type ListingCardProps = {
   image: string;
@@ -42,18 +43,29 @@ export const ListingCard: React.FC<ListingCardProps> = ({
           <h4>Может научить:</h4>
           <ul className={styles.skillsList}>
             {skills.length <= 2
-              ? skills.map(({ name, id }) => (
+              ? skills.map(({name, id}) => (
                   <li key={id}>
-                    <SkillTag name={name} category={name} />
-                  </li> // TODO: доделать реализацию динамического окрашивания тегов, нужно менять компонент SkillTag
+                    <SkillTag
+                      label={name}
+                      backgroundColor={tagColors[name] || "var(--tag-plus)"}
+                    />
+                  </li>
                 ))
               : skills.slice(0, 2).map(({ name, id }) => (
                   <li key={id}>
-                    <SkillTag name={name} category={name} />
+                    <SkillTag
+                      label={name}
+                      backgroundColor={tagColors[name] || "var(--tag-plus)"}
+                    />
                   </li>
                 ))}
             {skills.length > 2 && (
-              <SkillTag name={`+${skills.length - 2}`} category={"plus"} /> // TODO: здесь также нужно доработать пропсы у тега
+              <li>
+                <SkillTag
+                  label={`+${skills.length - 2}`}
+                  backgroundColor={"var(--tag-plus)"}
+                />
+              </li>
             )}
           </ul>
         </div>
@@ -63,16 +75,16 @@ export const ListingCard: React.FC<ListingCardProps> = ({
             {desiredSkills.length <= 2
               ? desiredSkills.map(({ name, id }) => (
                   <li key={id}>
-                    <SkillTag name={name} category={name} />
-                  </li> // TODO: доделать реализацию динамического окрашивания тегов, нужно менять компонент SkillTag
+                    <SkillTag label={name} backgroundColor={tagColors[name] || "var(--tag-plus)"} />
+                  </li>
                 ))
               : desiredSkills.slice(0, 2).map(({ name, id }) => (
                   <li key={id}>
-                    <SkillTag name={name} category={name} />
+                    <SkillTag label={name} backgroundColor={tagColors[name] || "var(--tag-plus)"} />
                   </li>
                 ))}
             {desiredSkills.length > 2 && (
-              <SkillTag name={`+${skills.length - 2}`} category={"plus"} />
+              <SkillTag label={`+${skills.length - 2}`} backgroundColor={"var(--tag-plus)"} />
             )}
           </ul>
         </div>
