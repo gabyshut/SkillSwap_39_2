@@ -1,44 +1,44 @@
 .skillTeg {
   display: inline-flex;
-  align-items: center;
   justify-content: center;
-  border-radius: 20px;
-  padding: 8px 12px;
+  align-items: center;
   box-sizing: border-box;
-  cursor: default;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: "Roboto-Regular", "Roboto", sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  background-color: rgb(232, 236, 247);
   width: auto;
   max-width: min-content;
   height: auto;
   min-height: 32px;
+  border-radius: 20px;
+  padding: 8px 12px;
+  overflow: hidden;
   color: #253017;
+  font-family: "Roboto-Regular", "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: rgb(232, 236, 247);
+  cursor: default;
 }
 
-.buisnes {
-  background-color: rgb(238, 231, 247);
+.business {
+  background-color: var(--tag-biznes-i-karera);
 }
 .creation {
-  background-color: rgb(247, 231, 242);
+  background-color: var(--tag-tvorchestvo-i-iskusstvo);
 }
 .foreign {
-  background-color: rgb(235, 229, 197);
+  background-color: var(--tag-inostrannye-yazyki);
 }
 .education {
-  background-color: rgb(235, 229, 197);
+  background-color: var(--tag-obrazovanie-i-razvitie);
 }
 .home {
-  background-color: rgb(247, 235, 229);
+  background-color: var(--tag-dom-i-uyut);
 }
 .health {
-  background-color: rgb(233, 247, 231);
+  background-color: var(--tag-zdorove-i-layfstayl);
 }
 .addTeg {
-  background-color: rgb(232, 236, 247);
+  background-color: var(--tag-plus);
 }

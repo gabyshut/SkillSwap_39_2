@@ -1,8 +1,8 @@
-import React, {memo} from "react";
+import React, { memo } from "react";
 import styles from "./skillTag.module.css";
 
 export type skillCategory =
-  | "buisnes"
+  | "business"
   | "creation"
   | "foreign"
   | "education"
@@ -12,7 +12,7 @@ export type skillCategory =
 
 interface SkillTagProps {
   name: string;
-  category: string; //todo в будущем возможно заменить тип когда появяться типы для категорий
+  category: string; //TODO: в будущем возможно заменить тип когда появяться типы для категорий
   className?: string;
 }
 

@@ -10,9 +10,9 @@ type CategoryListProps = {
 };
 
 export const CategoryList = ({
-    items = [],
-    name,
-    onClick,
+  items = [],
+  name,
+  onClick,
 }: CategoryListProps) => {
     return (
         <CategoryGrid
