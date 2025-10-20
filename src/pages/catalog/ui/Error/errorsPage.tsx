@@ -1,5 +1,5 @@
-import React, { memo } from 'react';
-import styles from './errorPage.module.css';
+import React, { memo } from "react";
+import styles from "./errorsPage.module.css";
 import {
     ErrorPage,
     type ErrorPageProps,
