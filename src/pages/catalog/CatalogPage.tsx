@@ -5,11 +5,14 @@ import {
 import { FiltersPanel } from '../../features/filters/ui/FiltersPanel/filtersPanel';
 import { CategoryList } from '../../widgets/category-list/CategoryList';
 import { users } from '../../../public/db/users.json';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { isEqual } from '../../shared/utils/isEqual';
+import styles from './CatalogPage.module.css';
 
 export const CatalogPage = () => {
     const [filters, setFilters] = useState<FiltersState>(defaultFilterValues);
+    const [visibleCount, setVisibleCount] = useState(6);
+    const loaderRef = useRef<HTMLDivElement | null>(null);
 
     const filteredUsers = useMemo(() => {
         return users.filter(user => {
@@ -41,18 +44,28 @@ export const CatalogPage = () => {
 
     const isDefaultFilterState = isEqual(defaultFilterValues, filters);
 
-    return (
-        <div
-            style={{
-                display: 'flex',
-                gap: '2rem',
+    // бесконечная прокрутка
 
-                width: '1400px',
-            }}
-        >
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            entries => {
+                const entry = entries[0];
+                if (entry.isIntersecting) {
+                    setVisibleCount(prev => prev + 6);
+                }
+            },
+            { threshold: 1.0 }
+        );
+
+        if (loaderRef.current) observer.observe(loaderRef.current);
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div className={styles.container}>
             <FiltersPanel onFiltersChange={setFilters} />
 
-            <div>
+            <div className={styles.list}>
                 {isDefaultFilterState ? (
                     <>
                         <CategoryList
@@ -65,11 +78,18 @@ export const CatalogPage = () => {
                             onClick={() => {}}
                             name='Новое'
                         />
-                        <CategoryList
-                            items={(users as User[]).slice(0, 6)}
+                        {/* <CategoryList
+                            items={(users as User[]).slice(4, 13)}
                             onClick={() => {}}
                             name='Рекомендуем'
+                        /> */}
+                        <CategoryList
+                            items={(users as User[]).slice(4, visibleCount)}
+                            onClick={() => {}}
+                            name='Рекомендуемое'
                         />
+                        {/* Невидимый "триггер" для IntersectionObserver */}
+                        <div ref={loaderRef} style={{ height: '50px' }} />
                     </>
                 ) : (
                     <CategoryList
