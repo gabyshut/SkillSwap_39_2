@@ -1,5 +1,6 @@
 import React from "react";
 import Header from "./widgets/header/Header";
+import {ErrorsPage} from './pages/catalog/ui/Error/errorsPage'
 
 const App: React.FC = () => {
   return (
@@ -10,6 +11,8 @@ const App: React.FC = () => {
             }}
         >
             <CatalogPage />
+            <ErrorsPage errorType="404" />
+            <ErrorsPage errorType="500" />
         </div>
     );
 

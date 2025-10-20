@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import ErrorsPage from "./errorPage";
+import ErrorsPage from "./errorsPage";
 
 const meta = {
   title: "Components/SelectList",

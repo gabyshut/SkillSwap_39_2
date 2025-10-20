@@ -5,7 +5,7 @@ import {
   type ErrorPageProps,
 } from "../../../../shared/ui/error-page/errorPage";
 import Footer from "../../../../shared/ui/Footer/Footer";
-import { Header } from "../../../../stories/Header";
+import { Header } from "../../../../widgets/header/Header";
 
 interface FullErrorPageProps {
   errorType: "404" | "500";
