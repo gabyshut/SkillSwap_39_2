@@ -12,9 +12,6 @@ type Story = StoryObj<typeof FiltersPanel>;
 
 export const Default: Story = {
   args: {
-    onRoleChange: action("onRoleChange"),
-    onSkillsChange: action("onSkillsChange"),
-    onLocationChange: action("onLocationChange"),
-    onGenderChange: action("onGenderChange"),
+    onFiltersChange: action("onFiltersChange"),
   },
 };

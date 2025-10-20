@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 export const Business: Story = {
   args: {
     name: "Маркетинг",
-    category: "buisnes",
+    category: "business",
   },
 };
 

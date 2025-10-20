@@ -1,22 +1,31 @@
 import { CategoryGrid } from '../../entities/category-grid/CategoryGrid';
 import { ListingCard } from '../../entities/ListingCard/ListingCard';
+import Button from '../../shared/ui/button/Button';
+import ChevronRight from '../../../public/assets/icons/chevron-right.svg?react';
 
 type CategoryListProps = {
     items: User[];
     name: string;
-    onClick: () => void;
+    onClick?: () => void;
 };
 
 export const CategoryList = ({
-    items = [],
-    name,
-    onClick,
+  items = [],
+  name,
+  onClick,
 }: CategoryListProps) => {
     return (
         <CategoryGrid
             name={name}
             button={
-                onClick ? <button onClick={onClick}>Смотреть всё</button> : null
+                onClick ? (
+                    <Button
+                        text='Смотреть все'
+                        onClick={onClick}
+                        color='tertiary'
+                        endIcon={<ChevronRight />}
+                    ></Button>
+                ) : null
             }
         >
             {items.map(user => (
