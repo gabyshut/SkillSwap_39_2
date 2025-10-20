@@ -1,9 +1,8 @@
-import React from 'react';
-// import { FiltersPanel } from './features/filters/ui/FiltersPanel/filtersPanel';
-import { CatalogPage } from './pages/catalog/CatalogPage';
+import React from "react";
+import Header from "./widgets/header/Header";
 
 const App: React.FC = () => {
-    return (
+  return (
         <div
             style={{
                 display: 'flex',
@@ -13,6 +12,5 @@ const App: React.FC = () => {
             <CatalogPage />
         </div>
     );
-};
 
 export default App;

@@ -1,0 +1,146 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Jost:wght@400;600&display=swap");
+
+:root {
+  --text: #253017;
+  --hover-icon: #508826;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  margin: 0 auto;
+  padding: 0 60px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #f9faf7;
+  gap: 30px;
+  width: 100%;
+  max-width: 1440px;
+  height: 100px;
+}
+
+/* Кнопки войти и регистрации */
+.button {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  padding-right: 20px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  width: 159px;
+  height: 40px;
+}
+
+.logoIcon {
+  color: #abd27a;
+  padding-top: 0.45rem;
+}
+
+.textLogo {
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 133%;
+  letter-spacing: -0.01em;
+}
+
+/* .input {
+  position: relative;
+  width: 517px;
+}
+
+.searchIcon {
+  left: 1rem;
+  top: 0.9rem;
+  height: 25px;
+  position: absolute;
+  pointer-events: none;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.inputSearch {
+  font-family: "Roboto";
+  color: #69735d;
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  padding-left: 3rem;
+  margin: 0;
+  background-color: #fff;
+}
+
+::-webkit-input-placeholder {
+  color: #69735d;
+} */
+
+/* Стили меню */
+.menu {
+  font-family: "Roboto";
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: 222px;
+  height: 24px;
+  gap: 1.7rem;
+  vertical-align: baseline;
+  padding-left: 2px;
+}
+
+/* Стили стрелочки вниз у меню */
+.chevronDown {
+  fill: var(--text);
+  padding-left: 0.7rem;
+  padding-bottom: 0.08rem;
+}
+
+li,
+ol,
+ul {
+  list-style: none;
+}
+
+a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--hover-icon);
+  transition: color 0.15s ease-out;
+}
+
+/* Заглушка смены темы */
+.moon {
+  cursor: pointer;
+  border: none;
+  padding: 4px 6px;
+}
+
+.moon:hover {
+  color: var(--hover-icon);
+  transition: color 0.2s ease-out;
+}
+
+.moon:focus,
+.moon:active {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .moon:hover {
+    background-color: #1f2937;
+  }
+}
