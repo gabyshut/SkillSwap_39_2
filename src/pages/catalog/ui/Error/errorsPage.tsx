@@ -1,9 +1,11 @@
 import React, { memo } from 'react';
-import styles from './errorsPage.module.css';
+import styles from './errorPage.module.css';
 import {
     ErrorPage,
     type ErrorPageProps,
 } from '../../../../shared/ui/error-page/errorPage';
+import Footer from '../../../../shared/ui/Footer/Footer';
+import { Header } from '../../../../widgets/header/Header';
 
 interface FullErrorPageProps {
     errorType: '404' | '500';
@@ -30,13 +32,19 @@ const ErrorsPage: React.FC<FullErrorPageProps> = ({
 
     return (
         <div className={styles.errorPage}>
-            <ErrorPage
-                title={data.title}
-                message={data.message}
-                image={data.image}
-            />
+            <Header />
+            <main className={styles.mainError}>
+                <ErrorPage
+                    title={data.title}
+                    message={data.message}
+                    image={data.image}
+                />
+            </main>
+            <Footer />
         </div>
     );
 };
 
 export default memo(ErrorsPage);
+
+//<ErrorsPage errorType="404" />
