@@ -1,92 +1,87 @@
 import styles from "./tagList.module.css";
-import { useMemo, type FC } from 'react';
-import { useSelector } from 'react-redux';
-import { Button } from /*  импорт кнопки */;
-import {
-    filterSelectors
-} from /*  импорт фильтров */;
+import { useMemo, type FC } from "react";
+import Button from "../Button/Button.tsx";
+import Cross from "../../../../public/assets/icons/cross.svg?react";
 
+import {type FiltersState, useFilters} from "../../hooks/useFilter.tsx";
+import skillsData from "../../../../public/db/skills.json";
+import {findSubcategoryById} from '../../utils/findSubcategoryById.ts';
 
-export const TagList: FC = () => {
-    //const dispatch = useAppDispatch();
+export const TagList: FC<{initialFilters: Partial<FiltersState>}> = ({initialFilters}) => {
+  const { filters, updateFilter } = useFilters(initialFilters);
+  console.log(filters);
+  const items = useMemo(() => {
+    const typeItems =
+      filters.role !== "all"
+        ? [
+            {
+              key: "role",
+              label: filters.role === 'teach' ? 'Могу научить' : 'Хочу научиться',
+              onRemove: () => updateFilter("role", "all"),
+            },
+          ]
+        : [];
 
-    const type = useSelector(filterSelectors.selectFilterType);
-    const sex = useSelector(filterSelectors.selectFilterSex);
-    const filtredSkills = useSelector(filterSelectors.selectFilterSkills);
-    const cityList = useSelector(filterSelectors.selectCityList);
+    const genderItems = filters.gender
+      ? [
+          {
+            key: "gender",
+            label: filters.gender,
+            onRemove: () => updateFilter("gender", ""),
+          },
+        ]
+      : [];
 
-    const items = useMemo(() => {
-        // Тип
-        const typeItems =
-            type !== 'all'
-                ? [
-                      {/* */
-                      }
-                  ]
-                : [];
-        // Пол
-        const sexItems =
-            sex !== 'all'
-                ? [
-                      {/* */
-                      }
-                  ]
-                : [];
-        
-        // Навыки
-        const skillItems =
-            filtredSkills !== 'all'
-                ? [
-                      {/* */
-                      }
-                  ]
-                : [];
+    const skillItems = filters.skills.length
+      ? filters.skills
+          .map((id) => {
+            const skill = findSubcategoryById(skillsData.skills, id);
+            return skill
+              ? {
+                  key: `skill-${id}`,
+                  label: skill.name,
+                  onRemove: () =>
+                    updateFilter(
+                      "skills",
+                      filters.skills.filter((s) => s !== id)
+                    ),
+                }
+              : null;
+          })
+          .filter(Boolean)
+      : [];
 
-        // Города
-        const cityItems =
-            cityList !== 'all'
-                ? [
-                      {/* */
-                      }
-                  ]
-                : [];
-        
-        }),
+    const locationItems = filters.location.length
+      ? filters.location.map((city) => ({
+          key: `location-${city}`,
+          label: city,
+          onRemove: () =>
+            updateFilter(
+              "location",
+              filters.location.filter((c) => c !== city)
+            ),
+        }))
+      : [];
 
-    if (!items.length) return null;
+    return [...typeItems, ...genderItems, ...skillItems, ...locationItems] as {
+      key: string;
+      label: string;
+      onRemove: () => void;
+    }[];
+  }, [filters, updateFilter]);
 
-    return (
-        <div className={styles['tag-list']}>
-            {items.map(item => (
-                <Button
-                    key={item.key}
-                    type="button"
-                    onClick={item.onRemove}
-                    tertiary
-                    className={styles['tag-list__btn']}
-                    label=""
-                >
-                    <span className={styles['tag-list__btn-text']}>
-                        {item.label}
-                        <svg
-                            className={styles['tag-list__btn-icon']}
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                d="M0 0 L24 24"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                            />
-                            <path
-                                d="M24 0 L0 24"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                            />
-                        </svg>
-                    </span>
-                </Button>
-            ))}
-        </div>
-    );
+  return (
+    <div className={styles["tag-list"]}>
+      {items.map((item) => (
+        <Button
+          key={item.key}
+          onClick={item.onRemove}
+          className={styles["tag-list__btn"]}
+          text={item.label}
+          endIcon=<Cross/>
+          color={'tertiary'}
+        />
+      ))}
+    </div>
+  );
 };
