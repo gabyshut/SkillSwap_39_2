@@ -4,36 +4,37 @@ import { SkillTag } from "../../shared/ui/skill-tag/skillTag.tsx";
 import Button from "../../shared/ui/Button/Button.tsx";
 import React from "react";
 import { tagColors } from "../../shared/lib/constants/constants.ts";
-
+import { findSkillBySubcategoryId } from "../../shared/utils/findSkillBySubcategoryID.ts";
+import skillsData from "../../../public/db/skills.json";
 type ListingCardProps = {
-  image: string;
-  userInfo: {
-    name: string;
-    city: string;
-    age: string;
-  };
-  skills: Skill[];
-  desiredSkills: Subcategory[];
+  avatarUrl: string;
+  name: string;
+  location: string;
+  age: string;
+  skillCanTeach: Category[];
+  subcategoriesWantToLearn: Subcategory[];
 };
 
 export const ListingCard: React.FC<ListingCardProps> = ({
-  image,
-  userInfo,
-  skills,
-  desiredSkills,
+  avatarUrl,
+  name,
+  location,
+  age,
+  skillCanTeach,
+  subcategoriesWantToLearn,
 }: ListingCardProps) => {
   return (
     <div className={styles.card}>
       <div className={styles.user}>
         <img
           className={styles.userImage}
-          src={image}
+          src={avatarUrl}
           alt="Аватар пользователя"
         ></img>
         <div className={styles.userDescription}>
-          <h3>{userInfo.name}</h3>
+          <h3>{name}</h3>
           <p>
-            {userInfo.city}, {userInfo.age}
+            {location}, {age}
           </p>
         </div>
         <LikeButton />
@@ -42,27 +43,37 @@ export const ListingCard: React.FC<ListingCardProps> = ({
         <div className={styles.skillsBlock}>
           <h4>Может научить:</h4>
           <ul className={styles.skillsList}>
-            {skills.length <= 2
-              ? skills.map(({name, id}) => (
+            {skillCanTeach.length <= 2
+              ? skillCanTeach.map(({ id, name }) => (
                   <li key={id}>
                     <SkillTag
                       label={name}
-                      backgroundColor={tagColors[name] || "var(--tag-plus)"}
+                      backgroundColor={
+                        tagColors[
+                          findSkillBySubcategoryId(skillsData.skills, id)?.id ??
+                            id
+                        ] || "var(--tag-plus)"
+                      }
                     />
                   </li>
                 ))
-              : skills.slice(0, 2).map(({ name, id }) => (
+              : skillCanTeach.slice(0, 2).map(({ id, name }) => (
                   <li key={id}>
                     <SkillTag
                       label={name}
-                      backgroundColor={tagColors[name] || "var(--tag-plus)"}
+                      backgroundColor={
+                        tagColors[
+                          findSkillBySubcategoryId(skillsData.skills, id)?.id ??
+                            id
+                        ] || "var(--tag-plus)"
+                      }
                     />
                   </li>
                 ))}
-            {skills.length > 2 && (
+            {skillCanTeach.length > 2 && (
               <li>
                 <SkillTag
-                  label={`+${skills.length - 2}`}
+                  label={`+${skillCanTeach.length - 2}`}
                   backgroundColor={"var(--tag-plus)"}
                 />
               </li>
@@ -72,19 +83,40 @@ export const ListingCard: React.FC<ListingCardProps> = ({
         <div className={styles.skillsBlock}>
           <h4>Хочет научиться:</h4>
           <ul className={styles.skillsList}>
-            {desiredSkills.length <= 2
-              ? desiredSkills.map(({ name, id }) => (
+            {subcategoriesWantToLearn.length <= 2
+              ? subcategoriesWantToLearn.map(({ name, id }) => (
                   <li key={id}>
-                    <SkillTag label={name} backgroundColor={tagColors[name] || "var(--tag-plus)"} />
+                    <SkillTag
+                      label={name}
+                      backgroundColor={
+                        tagColors[
+                          findSkillBySubcategoryId(skillsData.skills, id)?.id ??
+                            id
+                        ] || "var(--tag-plus)"
+                      }
+                    />
                   </li>
                 ))
-              : desiredSkills.slice(0, 2).map(({ name, id }) => (
+              : subcategoriesWantToLearn.slice(0, 2).map(({ name, id }) => (
                   <li key={id}>
-                    <SkillTag label={name} backgroundColor={tagColors[name] || "var(--tag-plus)"} />
+                    <SkillTag
+                      label={name}
+                      backgroundColor={
+                        tagColors[
+                          findSkillBySubcategoryId(skillsData.skills, id)?.id ??
+                            id
+                        ] || "var(--tag-plus)"
+                      }
+                    />
                   </li>
                 ))}
-            {desiredSkills.length > 2 && (
-              <SkillTag label={`+${skills.length - 2}`} backgroundColor={"var(--tag-plus)"} />
+            {subcategoriesWantToLearn.length > 2 && (
+              <li>
+                <SkillTag
+                  label={`+${subcategoriesWantToLearn.length - 2}`}
+                  backgroundColor={"var(--tag-plus)"}
+                />
+              </li>
             )}
           </ul>
         </div>
