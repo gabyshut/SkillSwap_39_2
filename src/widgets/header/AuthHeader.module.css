@@ -17,7 +17,7 @@
 }
 
 .authHeaderName {
-  color: #253017;
+  color: var(--text-primary);
   font-weight: 400;
   font-size: 16px;
   line-height: 150%;
