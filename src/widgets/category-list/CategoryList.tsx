@@ -1,6 +1,6 @@
 import { CategoryGrid } from '../../entities/category-grid/CategoryGrid';
 import { ListingCard } from '../../entities/ListingCard/ListingCard';
-import Button from '../../shared/ui/button/Button';
+import Button from '../../shared/ui/Button/Button';
 import ChevronRight from '../../../public/assets/icons/chevron-right.svg?react';
 
 type CategoryListProps = {
@@ -10,9 +10,9 @@ type CategoryListProps = {
 };
 
 export const CategoryList = ({
-  items = [],
-  name,
-  onClick,
+    items = [],
+    name,
+    onClick,
 }: CategoryListProps) => {
     return (
         <CategoryGrid
