@@ -5,8 +5,8 @@ import { Layout } from '../../layout/Layout';
 import SkillsPage from '../../../../src/pages/catalog/ui/Skill';
 import ProfilePage from '../../../../src/pages/catalog/ui/Profile';
 import RegisterPage from '../../../../src/pages/catalog/ui/Registration';
-import ErrorPage from '../../../../src/pages/catalog/ui/Error';
 import { CatalogPage } from '../../../pages/catalog/CatalogPage';
+import ErrorsPage from '../../../pages/catalog/ui/Error/errorsPage';
 
 const router = createBrowserRouter([
     {
@@ -17,7 +17,7 @@ const router = createBrowserRouter([
             { path: routes.skills, element: <SkillsPage /> },
             { path: routes.profile.public(), element: <ProfilePage /> },
             { path: routes.profile.private, element: <ProfilePage /> },
-            { path: routes.errorpage, element: <ErrorPage /> },
+            { path: routes.errorpage, element: <ErrorsPage errorType='404' /> },
             { path: routes.auth.register, element: <RegisterPage /> },
         ],
     },
