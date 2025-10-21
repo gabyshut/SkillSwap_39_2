@@ -1,53 +1,93 @@
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-let mock_users = [
-  { id: 1, email: "user@example.com", password: "password123", name: "User", token: "mock_token_1" },
+type MockUser = {
+    email: string;
+    password: string;
+    token: string;
+    id: number;
+} & User;
+
+let mock_users: MockUser[] = [
+    {
+        id: 1,
+        email: 'user@example.com',
+        password: 'password123',
+        name: 'Иван Иванов',
+        token: 'mock_token_1',
+        age: '25',
+        avatarUrl: 'src/stories/assets/avatar.png',
+        gender: '',
+        images: [],
+        location: '123',
+        skillCanTeach: [],
+        subcategoriesWantToLearn: [],
+    },
 ];
 let nextId = 2;
 
 export const mockAuth = {
-  async login(email: string, password: string) {
-    await delay(Math.random() * 200 + 300);
-    const user = mock_users.find((u) => u.email === email && u.password === password);
-    if (user) {
-      localStorage.setItem("token", user.token);
-      return user;
-    }
-    throw new Error("Неверный email или пароль");
-  },
+    async login(email: string, password: string) {
+        await delay(Math.random() * 200 + 300);
+        const user = mock_users.find(
+            u => u.email === email && u.password === password
+        );
+        if (user) {
+            localStorage.setItem('token', user.token);
+            return user;
+        }
+        throw new Error('Неверный email или пароль');
+    },
 
-  async register(email: string, password: string, name?: string) {
-    await delay(Math.random() * 200 + 300);
-    if (mock_users.some((u) => u.email === email)) {
-      throw new Error("Этот email уже используется");
-    }
-    const newUser = { id: nextId++, email, password, name: name || "New User", token: `mock_token_${nextId}` };
-    mock_users.push(newUser);
-    localStorage.setItem("token", newUser.token);
-    return newUser;
-  },
+    async register(
+        email: string,
+        password: string,
+        name?: string
+    ): Promise<MockUser> {
+        await delay(Math.random() * 200 + 300);
+        if (mock_users.some(u => u.email === email)) {
+            throw new Error('Этот email уже используется');
+        }
+        const newUser: MockUser = {
+            id: nextId++,
+            email,
+            name: name || 'New User',
+            age: '30 лет',
+            password,
+            avatarUrl: 'src/stories/assets/avatar.png',
+            gender: 'Мужской',
+            location: 'Москва',
+            token: `mock_token_${nextId}`,
+            skillCanTeach: [],
+            subcategoriesWantToLearn: [],
+            images: [],
+        };
 
-  isAuthenticated() {
-    return !!localStorage.getItem("token");
-  },
+        mock_users.push(newUser);
+        localStorage.setItem('token', newUser.token);
+        return newUser;
+    },
 
-  getCurrentUser() {
-    const token = localStorage.getItem("token");
-    return mock_users.find((u) => u.token === token) || null;
-  },
+    isAuthenticated() {
+        return !!localStorage.getItem('token');
+    },
 
-  logout() {
-    localStorage.removeItem("token");
-  },
+    getCurrentUser() {
+        const token = localStorage.getItem('token');
+        return mock_users.find(u => u.token === token) || null;
+    },
 
-  readUsers() {
-    return mock_users;
-  },
+    logout() {
+        localStorage.removeItem('token');
+    },
 
-  writeUsers(users: any[]) {
-    mock_users.length = 0;
-    mock_users.push(...users);
-  },
+    readUsers() {
+        return mock_users;
+    },
 
-  delay,
+    writeUsers(users: any[]) {
+        mock_users.length = 0;
+        mock_users.push(...users);
+    },
+
+    delay,
 };
