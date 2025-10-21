@@ -42,5 +42,3 @@ const ErrorsPage: React.FC<FullErrorPageProps> = ({
 };
 
 export default memo(ErrorsPage);
-
-//<ErrorsPage errorType="404" />

@@ -5,6 +5,7 @@ import { SkillsFilter } from "./components/SkillsFilter";
 import { GenderFilter } from "./components/GenderFilter";
 import { CityFilter } from "./components/CityFilter";
 
+
 export default function Filters({ skills, onChange }: FiltersProps) {
   const [filters, setFilters] = useState<FiltersState>({
     all: false,

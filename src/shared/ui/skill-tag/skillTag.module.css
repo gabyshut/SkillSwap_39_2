@@ -1,4 +1,4 @@
-.skillTeg {
+.tag {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -17,28 +17,6 @@
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  background-color: rgb(232, 236, 247);
-  cursor: default;
-}
-
-.business {
-  background-color: var(--tag-biznes-i-karera);
-}
-.creation {
-  background-color: var(--tag-tvorchestvo-i-iskusstvo);
-}
-.foreign {
-  background-color: var(--tag-inostrannye-yazyki);
-}
-.education {
-  background-color: var(--tag-obrazovanie-i-razvitie);
-}
-.home {
-  background-color: var(--tag-dom-i-uyut);
-}
-.health {
-  background-color: var(--tag-zdorove-i-layfstayl);
-}
-.addTeg {
   background-color: var(--tag-plus);
+  cursor: default;
 }
