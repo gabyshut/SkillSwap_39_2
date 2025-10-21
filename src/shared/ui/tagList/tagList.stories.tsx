@@ -12,30 +12,30 @@ type Story = StoryObj<typeof TagList>;
 
 export const Default: Story = {
   args: {
-    initialFilters: { role: 'teach', gender: 'Женский', skills: [4, 5], location: ['Санкт-Петербург']}
+   filters: { role: 'teach', gender: 'Женский', skills: [4, 5], location: ['Санкт-Петербург']}
   }
 };
 
 export const WithRoleFilter: Story = {
   args: {
-    initialFilters: { role: 'learn'}
+     filters: { role: 'learn'}
   }
 };
 
 export const WithGenderFilter: Story = {
   args: {
-    initialFilters: { gender: 'Мужской'}
+    filters: { gender: 'Мужской'}
   }
 };
 
 export const WithSkillsFilter: Story = {
   args: {
-    initialFilters: { skills: [1, 3]}
+     filters: { skills: [1, 3]}
   }
 };
 
 export const WithLocationFilter: Story = {
   args: {
-    initialFilters: { location: ['Москва', 'Санкт-Петербург']}
+     filters: { location: ['Москва', 'Санкт-Петербург']}
   }
 };

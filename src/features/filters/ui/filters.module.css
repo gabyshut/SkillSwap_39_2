@@ -1,7 +1,7 @@
 .container {
     position: relative;
     width: 284px;
-    height: 1012px;
+    height: fit-content;
     border-radius: 20px;
     padding: 20px;
     font-family: var(--font-jost);

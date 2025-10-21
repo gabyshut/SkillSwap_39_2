@@ -6,19 +6,20 @@ import { GenderFilter } from '../GenderFilter.tsx';
 import { LocationFilter } from '../LocationFilter.tsx';
 import {
     defaultFilterValues,
-    useFilters,
+    type FiltersState,
 } from '../../../../shared/hooks/useFilter.tsx';
 
 interface FiltersPanelProps {
-    onFiltersChange?: (filters: typeof defaultFilterValues) => void;
+    filters: FiltersState;
+    onChange: (filter: keyof typeof defaultFilterValues, value: any) => void;
+    onClearClick: () => void;
 }
 
-export const FiltersPanel = ({ onFiltersChange }: FiltersPanelProps) => {
-    const { filters, updateFilter, clearFilter } = useFilters(
-        undefined,
-        onFiltersChange
-    );
-
+export const FiltersPanel = ({
+    filters,
+    onChange,
+    onClearClick,
+}: FiltersPanelProps) => {
     const filtersCounter = Object.keys(filters).filter(key => {
         const value = filters[key as keyof typeof filters];
         const defaultValue = defaultFilterValues[key as keyof typeof filters];
@@ -39,7 +40,10 @@ export const FiltersPanel = ({ onFiltersChange }: FiltersPanelProps) => {
                     )}
                 </h2>
                 {filtersCounter > 0 && (
-                    <button className={style.resetButton} onClick={clearFilter}>
+                    <button
+                        className={style.resetButton}
+                        onClick={onClearClick}
+                    >
                         Сбросить
                         <Cross className={style.resetIcon} />
                     </button>
@@ -47,22 +51,22 @@ export const FiltersPanel = ({ onFiltersChange }: FiltersPanelProps) => {
             </div>
             <RoleFilter
                 selected={filters.role}
-                onChange={value => updateFilter('role', value)}
+                onChange={value => onChange('role', value)}
             />
             <SkillsFilter
                 selected={filters.skills}
-                onChange={value => updateFilter('skills', value)}
+                onChange={value => onChange('skills', value)}
             />
             <GenderFilter
                 selected={filters.gender}
                 onChange={value => {
-                    updateFilter('gender', value);
+                    onChange('gender', value);
                 }}
             />
             <LocationFilter
                 selected={filters.location}
                 onChange={value => {
-                    updateFilter('location', value);
+                    onChange('location', value);
                 }}
             />
         </div>
