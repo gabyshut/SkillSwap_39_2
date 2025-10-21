@@ -19,6 +19,8 @@
 .footerBottom {
     font-family: var(--font-roboto);
     font-weight: var(--weight-regular);
+    max-width: 1368px;
+    margin: 0 auto;
     padding: 0px 118px;
     font-size: 12px;
     color: #69735d;
@@ -68,4 +70,5 @@
     font-weight: var(--weight-regular);
     text-decoration: none;
     color: inherit;
+    letter-spacing: 0.02em;
 }

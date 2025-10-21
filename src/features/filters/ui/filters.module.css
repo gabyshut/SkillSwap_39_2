@@ -36,7 +36,7 @@
     align-items: center;
     gap: 4px;
     border: none;
-    padding: 4px 8px;
+    padding: 4px 8px 0;
     color: var(--text-link);
     font-family: var(--font-roboto-regular);
     font-size: 14px;
@@ -64,7 +64,7 @@
 }
 
 .filterTitle {
-    margin-block-end: 17px;
+    margin-block-end: 10px;
     color: var(--text-primary);
     font-family: var(--font-jost);
     font-size: 20px;
@@ -100,6 +100,8 @@
 }
 
 .textToggle {
+    font-family: var(--font-roboto);
+    font-weight: var(--weight-regular);
     margin-inline-end: 8px;
     color: var(--text-link);
     font-weight: 400;
@@ -118,4 +120,5 @@
     flex-direction: column;
     gap: 21px;
     margin-block-end: 12px;
+    margin-block-start: 18px;
 }
