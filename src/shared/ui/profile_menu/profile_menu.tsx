@@ -7,9 +7,8 @@ type ProfileMenuProps = {
 }
 
 export const ProfileMenu = (
-  profileMenuProps: ProfileMenuProps
+  {profileMenuItems}: ProfileMenuProps
 ) => {
-  const {profileMenuItems} = profileMenuProps;
   
   return (
     <aside className={style.profile_menu}>

@@ -1,4 +1,3 @@
-// import { useParams } from 'react-router-dom';
 import style from '../Profile.module.css'
 
 import {ProfileMenu} from '../../../shared/ui/profile_menu/profile_menu.tsx';
