@@ -1,18 +1,17 @@
-import {
-    defaultFilterValues,
-    type FiltersState,
-} from '../../shared/hooks/useFilter';
+import { defaultFilterValues, useFilters } from '../../shared/hooks/useFilter';
 import { FiltersPanel } from '../../features/filters/ui/FiltersPanel/filtersPanel';
 import { CategoryList } from '../../widgets/category-list/CategoryList';
 import { users } from '../../../public/db/users.json';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isEqual } from '../../shared/utils/isEqual';
 import styles from './CatalogPage.module.css';
+import { TagList } from '../../shared/ui/tagList/tagList';
 
 export const CatalogPage = () => {
-    const [filters, setFilters] = useState<FiltersState>(defaultFilterValues);
     const [visibleCount, setVisibleCount] = useState(6);
     const loaderRef = useRef<HTMLDivElement | null>(null);
+
+    const { filters, updateFilter, clearFilter } = useFilters(undefined);
 
     const filteredUsers = useMemo(() => {
         return users.filter(user => {
@@ -63,7 +62,11 @@ export const CatalogPage = () => {
 
     return (
         <div className={styles.container}>
-            <FiltersPanel onFiltersChange={setFilters} />
+            <FiltersPanel
+                onChange={updateFilter}
+                filters={filters}
+                onClearClick={clearFilter}
+            />
 
             <div className={styles.list}>
                 {isDefaultFilterState ? (
@@ -78,25 +81,23 @@ export const CatalogPage = () => {
                             onClick={() => {}}
                             name='Новое'
                         />
-                        {/* <CategoryList
-                            items={(users as User[]).slice(4, 13)}
-                            onClick={() => {}}
-                            name='Рекомендуем'
-                        /> */}
                         <CategoryList
                             items={(users as User[]).slice(4, visibleCount)}
-                            onClick={() => {}}
+                            // onClick={() => {}}
                             name='Рекомендуемое'
                         />
-                        {/* Невидимый "триггер" для IntersectionObserver */}
+                        {/* // "триггер" для IntersectionObserver */}
                         <div ref={loaderRef} style={{ height: '50px' }} />
                     </>
                 ) : (
-                    <CategoryList
-                        items={filteredUsers as User[]}
-                        name={`Подходящие предложения: ${filteredUsers.length}`}
-                        // TODO: add button
-                    />
+                    <>
+                        <TagList filters={filters} onRemove={updateFilter} />
+                        <CategoryList
+                            items={filteredUsers as User[]}
+                            name={`Подходящие предложения: ${filteredUsers.length}`}
+                            // TODO: add button
+                        />
+                    </>
                 )}
             </div>
         </div>

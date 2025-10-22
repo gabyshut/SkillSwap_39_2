@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import {routes} from '../../../app/providers/routes/routers';
+import { routes } from '../../../app/providers/routes/routers';
 import { Layout } from '../../layout/Layout';
 import { AuthLayout } from '../../layout/AuthLayout';
 import CatalogPage from '../../../../src/pages/catalog/ui/Catalog'
@@ -30,16 +30,21 @@ const router = createBrowserRouter([
     ],
   },
 
-
-  {
-    element: <Layout />,
-    children: [{ path: routes.errorpage, element: <ErrorPage /> }],
-  },
+const router = createBrowserRouter([
+    {
+        element: <Layout />,
+        children: [
+            { path: routes.home, element: <CatalogPage /> },
+            { path: routes.catalog, element: <CatalogPage /> },
+            { path: routes.skills, element: <SkillsPage /> },
+            { path: routes.profile.public(), element: <ProfilePage /> },
+            { path: routes.profile.private, element: <ProfilePage /> },
+            { path: routes.errorpage, element: <ErrorsPage errorType='404' /> },
+            { path: routes.auth.register, element: <RegisterPage /> },
+        ],
+    },
 ]);
 
 export function AppRouter() {
-  return <RouterProvider router={router} />;
+    return <RouterProvider router={router} />;
 }
-
-
- 
