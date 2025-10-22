@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './StatusModal.module.css';
-// import { Button } from '../ui/Button'; // Внести импорт кнопки 'Готово'
-import { Icon } from '../icon/Icons.tsx'; // Импортируем отсюда
+import { Icon } from '../icon/Icons.tsx';
+import Button from '../../ui/Button/Button.tsx';
 import { Modal } from './Modal.tsx';
 import type { IconsName } from '../icon/IconsName.ts';
 
@@ -20,9 +20,9 @@ export const StatusModal: React.FC<StatusModalProps> = ({
   onClose,
   type = 'success',
   title,
-  message
-  // buttonText, // раскоментить, когда будет кнопка
-  // onButtonClick
+  message,
+  buttonText,
+  onButtonClick
 }) => {
   const notificationContent = {
     success: {
@@ -47,10 +47,10 @@ export const StatusModal: React.FC<StatusModalProps> = ({
 
   const content = notificationContent[type];
 
-  // const handleButtonClick = () => {
-  //   onButtonClick?.();
-  //   onClose();
-  // };  // раскоментить, когда будет кнопка
+  const handleButtonClick = () => {
+    onButtonClick?.();
+    onClose();
+  };
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
@@ -72,9 +72,12 @@ export const StatusModal: React.FC<StatusModalProps> = ({
             </p>
           </div>
 
-          {/*<Button
-
-          {/*</Button>*/}
+          <Button
+            onClick={handleButtonClick}
+            className={styles.button}
+            color='primary'
+            text={buttonText || content.defaultButtonText}
+          />
         </div>
       </div>
     </Modal>
