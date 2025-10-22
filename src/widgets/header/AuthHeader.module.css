@@ -63,3 +63,11 @@
     height: 48px;
     object-fit: cover;
 }
+
+.dropdown {
+    position: absolute;
+    right: 0px;
+    top: 82px;
+    z-index: 1;
+    background: white;
+}

@@ -95,8 +95,8 @@ a:hover {
 
 .dropdown {
     position: absolute;
-    left: 262px;
-    top: 90px;
+    right: 233px;
+    top: 62px;
     z-index: 1;
     background: white;
     min-width: 1136px;
@@ -106,8 +106,3 @@ a:hover {
     transform: rotate(360deg);
 }
 
-/* @media (prefers-color-scheme: dark) {
-    .moon:hover {
-        background-color: #1f2937;
-    }
-} */
