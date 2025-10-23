@@ -16,7 +16,7 @@ let mock_users: MockUser[] = [
         token: 'mock_token_1',
         age: '25',
         avatarUrl: 'src/stories/assets/avatar.png',
-        gender: '',
+        gender: 'Мужской',
         images: [],
         location: '123',
         skillCanTeach: [],

@@ -8,11 +8,13 @@ import { AuthHeader } from './AuthHeader';
 import { routes } from '../../app/providers/routes/routers';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../features/auth/model/useAuth';
+import { useClickOutside } from '../../shared/hooks/useClickOutside';
 
 export const Header = () => {
     const navigate = useNavigate();
     const [search, setSearch] = useState('');
-    const [isOpen, setIsOpen] = useState(false); // состояние открытия списка
+    const [isOpen, setIsOpen] = useState(false);
+    const dropdownRef = useClickOutside(() => setIsOpen(false));
 
     const { isAuthenticated, user, handleLogin } = useAuth();
     const isLoggedIn = isAuthenticated();
@@ -38,7 +40,7 @@ export const Header = () => {
     }, []);
 
     return (
-        <header className={headerStyles.header}>
+        <header className={headerStyles.header} ref={dropdownRef}>
             <div>
                 <div className={headerStyles.logo}>
                     <a href='#' className=''>
