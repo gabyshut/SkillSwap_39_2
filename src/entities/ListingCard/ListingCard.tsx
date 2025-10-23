@@ -7,6 +7,7 @@ import { tagColors } from "../../shared/lib/constants/constants.ts";
 import { findSkillBySubcategoryId } from "../../shared/utils/findSkillBySubcategoryID.ts";
 import skillsData from "../../public/db/skills.json";
 type ListingCardProps = {
+  userId: number;
   avatarUrl: string;
   name: string;
   location: string;
@@ -18,6 +19,7 @@ type ListingCardProps = {
 };
 
 export const ListingCard: React.FC<ListingCardProps> = ({
+  userId,
   avatarUrl,
   name,
   location,
@@ -41,7 +43,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({
             {location}, {age}
           </p>
         </div>
-        {!inSkillPage && <LikeButton />}
+        {/* Передаем userId в LikeButton */}
+        { !inSkillPage && <LikeButton userId={userId} />}
       </div>
       {inSkillPage && description && (
         <p className={styles.description}>{description}</p>
@@ -129,7 +132,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
         </div>
       </div>
       {!inSkillPage && <Button className={styles.button} text={"Подробнее"} />}
-      
+
     </div>
   );
 };
