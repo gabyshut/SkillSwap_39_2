@@ -1,24 +1,22 @@
 export const routes = {
-  home: '/',
-  catalog: '/catalog',
-  skills: '/skills',
+    home: '/',
+    catalog: '/catalog',
+    skills: (skillId = ':skillId') => `/skills/${skillId}`,
 
-  profile: {
-    public: (id = ':id') => `/profile/${id}`,
-    private: '/profile',
-  },
+    profile: {
+        public: (id = ':id') => `/profile/${id}`,
+        private: '/profile',
+    },
 
-  auth: {
-    register: '/auth/register',
-    login: '/auth/login',
-  },
+    auth: {
+        register: '/auth/register',
+        login: '/auth/login',
+    },
 
-
-  errorpage: '*',
+    errorpage: '*',
 } as const;
 
-
 export const legacy = {
-  ...routes,
-  notFound: routes.errorpage,
+    ...routes,
+    notFound: routes.errorpage,
 } as const;
