@@ -1,10 +1,3 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Jost:wght@400;600&display=swap'); */
-
-/* :root {
-    --text-primary: #253017;
-    --text-link: #508826;
-} */
-
 .header {
     top: 0;
     margin: 28px auto 50px;
@@ -82,6 +75,7 @@ a:hover {
     cursor: pointer;
     border: none;
     padding: 4px 0;
+    background-color: var(--background-main);
 }
 
 .moon:hover {
@@ -101,8 +95,8 @@ a:hover {
 
 .dropdown {
     position: absolute;
-    left: 262px;
-    top: 90px;
+    right: 233px;
+    top: 62px;
     z-index: 1;
     background: white;
     min-width: 1136px;
@@ -112,8 +106,3 @@ a:hover {
     transform: rotate(360deg);
 }
 
-@media (prefers-color-scheme: dark) {
-    .moon:hover {
-        background-color: #1f2937;
-    }
-}

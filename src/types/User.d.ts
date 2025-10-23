@@ -5,7 +5,7 @@ type User = {
     name: string;
     location: string;
     age: string;
-    gender: string;
+    gender: 'Мужской' | 'Женский';
     skillCanTeach: Category[];
     images: string[];
     subcategoriesWantToLearn: Subcategory[];

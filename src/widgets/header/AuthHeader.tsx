@@ -1,4 +1,7 @@
 import styles from './AuthHeader.module.css';
+import Notifications from '../notification/Notifications';
+import { useClickOutside } from '../../shared/hooks/useClickOutside';
+import { useEffect, useState } from 'react';
 
 type AuthHeaderProps = {
     name: string;
@@ -13,12 +16,34 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
     name,
     avatar,
     onToggleTheme,
-    onOpenNotifications,
     onOpenLikes,
     onOpenProfile,
 }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const dropdownRef = useClickOutside(() => setIsOpen(false));
+
+    const toggleNotificationList = (e: React.MouseEvent) => {
+        e.preventDefault();
+        setIsOpen(prev => !prev);
+    };
+
+    /** Close select on ESC */
+    useEffect(() => {
+        const closeOnEsc = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setIsOpen(false);
+            }
+        };
+
+        window.addEventListener('keydown', closeOnEsc);
+
+        return () => {
+            window.removeEventListener('keydown', closeOnEsc);
+        };
+    }, []);
+
     return (
-        <div className={styles.authHeader}>
+        <div className={styles.authHeader} ref={dropdownRef}>
             <button
                 className={`${styles.authHeaderButton} ${styles.authHeaderButtonTheme}`}
                 onClick={onToggleTheme}
@@ -26,7 +51,7 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
 
             <button
                 className={`${styles.authHeaderButton} ${styles.authHeaderButtonNotifications}`}
-                onClick={onOpenNotifications}
+                onClick={toggleNotificationList}
             ></button>
 
             <button
@@ -47,6 +72,11 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
                     src={avatar}
                 />
             </button>
+            {isOpen && (
+                <div className={styles.dropdown}>
+                    <Notifications />
+                </div>
+            )}
         </div>
     );
 };
