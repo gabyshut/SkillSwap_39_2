@@ -1,7 +1,7 @@
 export const routes = {
   home: '/',                        
   catalog: '/catalog',
-  skills: '/skills',                
+  skills: '/skills/:skillId',                
 
   profile: {
     public: (id = ':id') => `/profile/${id}`,

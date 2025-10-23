@@ -4,12 +4,12 @@
   gap: 60px;
   margin: 10px 36px 60px;
   width: 100%;
-  max-height: 444px;
 }
 
 .topSection {
   display: flex;
   gap: 24px;
+  max-height: 444px;
 }
 
 .skill {
@@ -45,10 +45,10 @@
 }
 
 .recommendedSkills {
-    display: flex;
-    gap: 24px;
+  display: flex;
+  gap: 24px;
 }
 
 .sectionTitle {
-    margin: 0 0 32px;
+  margin: 0 0 32px;
 }

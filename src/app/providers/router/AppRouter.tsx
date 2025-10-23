@@ -2,11 +2,11 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { routes } from '../../../app/providers/routes/routers';
 import { Layout } from '../../layout/Layout';
 
-import SkillsPage from '../../../../src/pages/catalog/ui/Skill';
 import ProfilePage from '../../../../src/pages/catalog/ui/Profile';
 import RegisterPage from '../../../../src/pages/catalog/ui/Registration';
 import { CatalogPage } from '../../../pages/catalog/CatalogPage';
 import ErrorsPage from '../../../pages/catalog/ui/Error/errorsPage';
+import { SkillsPage } from '../../../pages/catalog/SkillPage';
 
 const router = createBrowserRouter([
     {

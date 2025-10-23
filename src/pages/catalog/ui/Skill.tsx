@@ -3,14 +3,12 @@ import Button from "../../../shared/ui/Button";
 import styles from "./Skill.module.css";
 
 type SkillPageUIProps = {
-  /** идентификатор навыка, который показываем на странице (только для информации) */
   skillId: string | number;
-  /** основной пользователь для этой страницы (карточка слева) */
   mainUser: User;
-  /** список похожих предложений (карточки справа/ниже) */
   similarUsers: User[];
-  /** флаг — это ли текущий пользователь (влияет на отображение, например показать редактор) */
   isCurrentUser?: boolean;
+  onProposeExchange?: (skillId: number, ownerId: number) => void;
+  onEdit?: (skillId: number) => void;
 };
 
 export default function SkillsPageUI({
