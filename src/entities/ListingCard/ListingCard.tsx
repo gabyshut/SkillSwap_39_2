@@ -13,6 +13,8 @@ type ListingCardProps = {
   age: string;
   skillCanTeach: Category[];
   subcategoriesWantToLearn: Subcategory[];
+  description?: string;
+  inSkillPage?: boolean;
 };
 
 export const ListingCard: React.FC<ListingCardProps> = ({
@@ -20,8 +22,10 @@ export const ListingCard: React.FC<ListingCardProps> = ({
   name,
   location,
   age,
-  skillCanTeach,
-  subcategoriesWantToLearn,
+  skillCanTeach = [],
+  subcategoriesWantToLearn = [],
+  description = '',
+  inSkillPage = false
 }: ListingCardProps) => {
   return (
     <div className={styles.card}>
@@ -37,8 +41,11 @@ export const ListingCard: React.FC<ListingCardProps> = ({
             {location}, {age}
           </p>
         </div>
-        <LikeButton />
+        {!inSkillPage && <LikeButton />}
       </div>
+      {inSkillPage && description && (
+        <p className={styles.description}>{description}</p>
+      )}
       <div className={styles.skillsContainer}>
         <div className={styles.skillsBlock}>
           <h4>Может научить:</h4>
@@ -121,7 +128,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({
           </ul>
         </div>
       </div>
-      <Button className={styles.button} text={"Подробнее"} />
+      {!inSkillPage && <Button className={styles.button} text={"Подробнее"} />}
+      
     </div>
   );
 };
