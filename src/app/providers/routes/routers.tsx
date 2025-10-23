@@ -1,7 +1,7 @@
 export const routes = {
-  home: '/',                        
+  home: '/',
   catalog: '/catalog',
-  skills: '/skills/:skillId',                
+  skills: '/skills',
 
   profile: {
     public: (id = ':id') => `/profile/${id}`,
@@ -10,6 +10,7 @@ export const routes = {
 
   auth: {
     register: '/auth/register',
+    login: '/auth/login',
   },
 
 
@@ -19,5 +20,5 @@ export const routes = {
 
 export const legacy = {
   ...routes,
-  notFound: routes.errorpage,       
+  notFound: routes.errorpage,
 } as const;
