@@ -1,89 +1,87 @@
 .wrapper {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 .inputContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 436px;
+    position: relative;
 }
 
 .label {
-  font-size: 16px;
-  font-family: var(--font-roboto);
-  font-weight: var(--weight-regular);
-  line-height: 24px;
+    font-size: 16px;
+    font-family: var(--font-roboto);
+    font-weight: var(--weight-regular);
+    line-height: 24px;
 }
 
 .input {
-  box-sizing: border-box;
-  display: flex;
-  padding: 12px 20px;
-  border: 1px solid var(--text-caption);
-  border-radius: 12px;
-  position: relative;
-  font-size: 16px;
-  font-family: var(--font-roboto);
-  font-weight: var(--weight-regular);
-  line-height: 24px;
-  inline-size: 100%;
-  
+    display: flex;
+    padding: 12px 54px 12px 20px;
+    border: 1px solid var(--text-caption);
+    border-radius: 12px;
+    position: relative;
+    font-size: 16px;
+    font-family: var(--font-roboto);
+    font-weight: var(--weight-regular);
+    line-height: 24px;
 }
 
 .input::placeholder {
-  color: var(--text-caption);
-  font-size: 16px;
-  font-family: var(--font-roboto);
-  font-weight: var(--weight-regular);
-  line-height: 24px;
+    color: var(--text-caption);
+    font-size: 16px;
+    font-family: var(--font-roboto);
+    font-weight: var(--weight-regular);
+    line-height: 24px;
 }
 
 .input:focus::placeholder {
-  color: transparent;
+    color: transparent;
 }
 
 .toggleIcon {
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  background: none;
-  padding: 0;
-  margin: 0;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    background: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .toggleIcon:focus {
-  outline: none;
+    outline: none;
 }
 
 .icon {
-  width: 24px;
-  height: 24px;
-  display: block;
+    width: 24px;
+    height: 24px;
+    display: block;
 }
 
 .helperText {
-  color: var(--text-primary, #253017);
-  font-size: 12px;
-  line-height: 16px;
-  font-family: var(--font-roboto);
-  font-weight: var(--weight-regular);
+    color: var(--text-primary, #253017);
+    font-size: 12px;
+    line-height: 16px;
+    font-family: var(--font-roboto);
+    font-weight: var(--weight-regular);
 }
 
 .error {
-  border: 1px solid var(--error, #bf3920);
+    border: 1px solid var(--error, #bf3920);
 }
 
 .helperText.errorText {
-  color: var(--error, #bf3920);
-  font-size: 12px;
-  line-height: 16px;
-  font-family: var(--font-roboto);
-  font-weight: var(--weight-regular);
+    color: var(--error, #bf3920);
+    font-size: 12px;
+    line-height: 16px;
+    font-family: var(--font-roboto);
+    font-weight: var(--weight-regular);
 }
