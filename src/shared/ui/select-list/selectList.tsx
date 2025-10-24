@@ -1,13 +1,13 @@
-import React, {memo} from "react";
+import {memo} from "react";
 import styles from "./selectList.module.css";
-import skillsData from "../../../../public/db/skills.json";
+import skillsData from "../../../public/db/skills.json";
 
-import BusinessIcon from "../../../../public/assets/selectList/buisness.svg";
-import LanguageIcon from "../../../../public/assets/selectList/languages.svg";
-import HomeIcon from "../../../../public/assets/selectList/home.svg";
-import ArtIcon from "../../../../public/assets/selectList/creation.svg";
-import EducationIcon from "../../../../public/assets/selectList/education.svg";
-import HealthIcon from "../../../../public/assets/selectList/health.svg";
+import BusinessIcon from "../../../public/assets/selectList/buisness.svg";
+import LanguageIcon from "../../../public/assets/selectList/languages.svg";
+import HomeIcon from "../../../public/assets/selectList/home.svg";
+import ArtIcon from "../../../public/assets/selectList/creation.svg";
+import EducationIcon from "../../../public/assets/selectList/education.svg";
+import HealthIcon from "../../../public/assets/selectList/health.svg";
 
 const categoryIcons = {
   1: BusinessIcon,

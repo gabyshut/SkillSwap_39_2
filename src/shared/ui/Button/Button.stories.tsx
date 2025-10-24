@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import Button from './Button';
-import ChevronRight from '../../../../public/assets/icons/chevron-right.svg?react';
+import ChevronRight from '../../../public/assets/icons/chevron-right.svg?react';
 
 const meta: Meta<typeof Button> = {
     title: 'UI/Button',

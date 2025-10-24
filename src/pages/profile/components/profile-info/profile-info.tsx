@@ -1,8 +1,8 @@
 import style from "./profile-info.module.css";
 import { FormInput } from "../../../../shared/ui/form-input/form-input";
-import EditIcon from '../../../../../public/assets/icons/edit.svg?react';
-import IconEditGallery from "../../../../../public/assets/icons/gallery-edit.svg?react";
-import defaultUserIcon from "../../../../../public/assets/icons/default-user-icon.png";
+import EditIcon from '../../../../public/assets/icons/edit.svg?react';
+import IconEditGallery from "../../../../public/assets/icons/gallery-edit.svg?react";
+import defaultUserIcon from "../../../../public/assets/icons/default-user-icon.png";
 import { useEffect, useRef, useState } from "react";
 import Button from "../../../../shared/ui/Button/Button.tsx";
 import {

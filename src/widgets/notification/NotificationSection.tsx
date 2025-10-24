@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './Notifications.module.css';
-import IdeaIcon from '../../../public/assets/icons/hugeicons_idea.svg?react';
+import IdeaIcon from '../../public/assets/icons/hugeicons_idea.svg?react';
 import Button from '../../shared/ui/Button/Button';
 import type { Notification, NotificationType } from '../../types/Notification';
 
