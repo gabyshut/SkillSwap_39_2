@@ -2,24 +2,14 @@ import { Outlet } from 'react-router-dom';
 import Footer from '../../shared/ui/Footer/Footer';
 
 import Header from '../../widgets/header/Header';
+import styles from './Layout.module.css';
 
 export function Layout() {
     return (
         <div>
-            <div
-                style={{
-                    width: '1368px',
-                    margin: '0 auto',
-                }}
-            >
+            <div className={styles.container}>
                 <Header />
-                <div
-                    style={{
-                        display: 'flex',
-                        justifyContent: 'center',
-                        flex: 1,
-                    }}
-                >
+                <div className={styles.containerPage}>
                     <Outlet />
                 </div>
             </div>
