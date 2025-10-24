@@ -1,22 +1,22 @@
 .profile_info {
   display: flex;
-  justify-content: space-between;
-  inline-size: 1020px;
-  block-size: 100%;
   flex-shrink: 0;
-  background-color: var(--card-background, #fff);
+  justify-content: space-between;
+  box-sizing: border-box;
   border-radius: 24px 24px 0 0;
   padding: 60px;
-  box-sizing: border-box;
+  background-color: var(--card-background, #fff);
+  inline-size: 1020px;
+  block-size: 100%;
 }
 
 .form {
   display: flex;
   flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: 460px;
-  box-sizing: border-box;
-  gap: 16px;
 }
 
 .change_password {
@@ -28,10 +28,10 @@
   letter-spacing: 0.02em;
 }
 .birthday_gender_block {
-  box-sizing: border-box;
-  inline-size: 100%;
   display: flex;
   justify-content: space-between;
+  box-sizing: border-box;
+  inline-size: 100%;
 }
 .birthday {
   display: flex;
@@ -44,11 +44,11 @@
   inline-size: 218px;
 }
 .save_button {
-  inline-size: 100%;
-  margin-top: 16px;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+  inline-size: 100%;
 }
 
 .card {
@@ -57,19 +57,19 @@
 }
 
 .avatar {
+  border-radius: 50%;
   inline-size: 244px;
   aspect-ratio: 1/1;
-  border-radius: 50%;
 }
 
 .icon_edit_gallery {
-  background-color: var(--button-hover,#DEEBC5FF);
-  border-radius: 100px;
-  padding: 16px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
   width: auto;
   height: auto;
+  border-radius: 100px;
+  padding: 16px;
+  background-color: var(--button-hover,#DEEBC5FF);
   cursor: pointer;
-  position: absolute;
-  bottom: 0;
-  right: 0;
 }
