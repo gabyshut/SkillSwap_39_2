@@ -4,11 +4,10 @@ import { SearchInput } from '../../shared/ui/search/search-input';
 import Button from '../../shared/ui/Button/Button';
 import SelectList from '../../shared/ui/select-list/selectList';
 import { AuthHeader } from './AuthHeader';
-
-import { routes } from '../../app/providers/routes/routers';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../features/auth/model/useAuth';
 import { useClickOutside } from '../../shared/hooks/useClickOutside';
+import { routes } from '../../app/providers/router/routers';
+import { useAuthContext } from '../../app/providers/auth/authProvider';
 
 export const Header = () => {
     const navigate = useNavigate();
@@ -16,8 +15,7 @@ export const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useClickOutside(() => setIsOpen(false));
 
-    const { isAuthenticated, user, handleLogin } = useAuth();
-    const isLoggedIn = isAuthenticated();
+    const { user, logout } = useAuthContext();
 
     const toggleSelectList = (e: React.MouseEvent) => {
         e.preventDefault();
@@ -105,13 +103,13 @@ export const Header = () => {
 
             <SearchInput value={search} onChange={setSearch} />
 
-            {isLoggedIn && user ? (
+            {user ? (
                 <AuthHeader
                     name={user.name}
                     avatar={user.avatarUrl}
                     onOpenProfile={() => {
-                        navigate(routes.profile.private);
                         setIsOpen(false);
+                        logout();
                     }}
                     onOpenLikes={() => alert('open favorites')}
                     onOpenNotifications={() => alert('Notification')}
@@ -138,16 +136,13 @@ export const Header = () => {
 
                     <div className={headerStyles.button}>
                         <Button
-                            onClick={() =>
-                                handleLogin('user@example.com', 'password123')
-                            }
+                            onClick={() => navigate(routes.auth.login)}
                             text='Войти'
                             color='secondary'
                         />
                         <Button
                             onClick={() => {
                                 navigate(routes.auth.register);
-                                setIsOpen(false);
                             }}
                             text='Зарегистрироваться'
                             color='primary'
