@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import usersJson from '../../../public/db/users.json';
-import skillsJson from '../../../public/db/skills.json';
+import usersJson from '../../public/db/users.json';
+import skillsJson from '../../public/db/skills.json';
 import { findSkillBySubcategoryId } from '../../shared/utils/findSkillBySubcategoryID';
 import SkillsPageUI from './Skill';
 import { useParams } from 'react-router-dom';

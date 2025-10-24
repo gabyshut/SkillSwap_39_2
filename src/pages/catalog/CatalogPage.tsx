@@ -1,7 +1,7 @@
 import { defaultFilterValues, useFilters } from '../../shared/hooks/useFilter';
 import { FiltersPanel } from '../../features/filters/ui/FiltersPanel/filtersPanel';
 import { CategoryList } from '../../widgets/category-list/CategoryList';
-import { users } from '../../../public/db/users.json';
+import { users } from '../../public/db/users.json';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isEqual } from '../../shared/utils/isEqual';
 import styles from './CatalogPage.module.css';

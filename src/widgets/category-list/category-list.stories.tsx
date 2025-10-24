@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { action } from "storybook/actions";
 import { CategoryList } from "./CategoryList.tsx";
-import items from "../../../public/db/users.json";
+import items from "../../public/db/users.json";
 
 const meta: Meta<typeof CategoryList> = {
   title: "UI/CategoryList",

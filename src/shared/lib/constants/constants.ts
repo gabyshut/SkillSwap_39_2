@@ -1,8 +1,8 @@
-import request from "../../../../public/assets/icons/request.svg";
-import message from "../../../../public/assets/icons/message.svg";
-import like from "../../../../public/assets/icons/like.svg";
-import idea from "../../../../public/assets/icons/idea.svg";
-import user from "../../../../public/assets/icons/user.svg";
+import request from "../../../public/assets/icons/request.svg";
+import message from "../../../public/assets/icons/message.svg";
+import like from "../../../public/assets/icons/like.svg";
+import idea from "../../../public/assets/icons/idea.svg";
+import user from "../../../public/assets/icons/user.svg";
 
 export const tagColors: Record<number, string> = {
   1: "var(--tag-biznes-i-karera)",
