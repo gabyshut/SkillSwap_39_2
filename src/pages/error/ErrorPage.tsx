@@ -1,7 +1,5 @@
 import React, { memo } from 'react';
 import styles from './ErrorPage.module.css';
-import Footer from '../../shared/ui/Footer/Footer';
-import { Header } from '../../widgets/header/Header';
 import Button from '../../shared/ui/Button/Button';
 
 interface FullErrorPageProps {
