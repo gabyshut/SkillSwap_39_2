@@ -1,13 +1,41 @@
 import React, { memo } from 'react';
-import styles from './errorsPage.module.css';
-import {
-    ErrorPage,
-    type ErrorPageProps,
-} from '../../../../shared/ui/error-page/errorPage';
+import styles from './ErrorPage.module.css';
+import Footer from '../../shared/ui/Footer/Footer';
+import { Header } from '../../widgets/header/Header';
+import Button from '../../shared/ui/Button/Button';
 
 interface FullErrorPageProps {
     errorType: '404' | '500';
 }
+
+export type ErrorPageProps = {
+    title: string;
+    message?: string;
+    image?: string;
+};
+
+export const ErrorPage: React.FC<ErrorPageProps> = ({
+    title,
+    message,
+    image,
+}: ErrorPageProps) => {
+    return (
+        <>
+            <div className={styles.errorPage}>
+                <img className={styles.errorImage} src={image}></img>
+                <h2 className={styles.errorTitle}>{title}</h2>
+                <p className={styles.errorMessage}>{message}</p>
+                <div className={styles.errorButtons}>
+                    <Button
+                        text='Сообщить об ошибке'
+                        color='secondary'
+                    ></Button>
+                    <Button text='На главную'></Button>
+                </div>
+            </div>
+        </>
+    );
+};
 
 const ErrorsPage: React.FC<FullErrorPageProps> = ({
     errorType,
