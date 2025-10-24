@@ -1,12 +1,12 @@
 import style from './profile-info.module.css';
-import {FormInput} from '../form-input/form-input.tsx';
+import {FormInput} from '../../../../shared/ui/form-input/form-input.tsx';
 import EditIcon from '../../../../public/assets/icons/edit.svg?react';
 import IconEditGallery from '../../../../public/assets/icons/gallery-edit.svg?react';
 import defaultUserIcon from '../../../../public/assets/icons/default-user-icon.png';
 import {useEffect, useRef, useState} from 'react';
-import Button from '../Button/Button.tsx';
+import Button from '../../../../shared/ui/Button/Button.tsx';
 import {getUserLocalStorage, updateUserInStorage} from '../../../api/getDataLocalStorage.ts';
-import {validateEmail, validatePassword, validateRequired} from '../../utils/validators.ts';
+import {validateEmail, validatePassword, validateRequired} from '../../../../shared/utils/validators.ts';
 import {convertFileToBase64} from '../../utils/convertFileToBase64.ts';
 
 
