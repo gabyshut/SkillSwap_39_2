@@ -4,6 +4,7 @@ import skillsJson from '../../../public/db/skills.json';
 import { findSkillBySubcategoryId } from '../../shared/utils/findSkillBySubcategoryID';
 import SkillsPageUI from './Skill';
 import { useParams } from 'react-router-dom';
+import { userModel } from '../../features/auth/register-wizard/userModel';
 
 const usersData = usersJson as { users: User[] };
 const skillsData = skillsJson as { skills: Skill[] };
@@ -15,7 +16,8 @@ export const SkillsPage: React.FC = () => {
     {
         /**TODO: вставить проверку пользователя по модели userModel для localStorage */
     }
-    const currentUserId = 2;
+    const currentUser = userModel.get();
+    const currentUserId = currentUser?.id ?? null;
 
     const mainUser = useMemo<User | undefined>(() => {
         return usersData.users.find((user: User) =>
