@@ -1,5 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
-import ProfilePage from '../catalog/ui/profile.tsx';
+import ProfilePage from './ProfilePage.tsx';
 import {BrowserRouter} from 'react-router-dom';
 
 
