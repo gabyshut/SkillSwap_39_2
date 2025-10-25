@@ -6,9 +6,9 @@ import {
   useState,
 } from 'react'
 
-import style from './form-input.module.css'
-import EyeIcon from '../../../../public/assets/icons/eye.svg?react'
-import EyeSlashIcon from '../../../../public/assets/icons/eye-slash.svg?react'
+import style from "./form-input.module.css";
+import EyeIcon from "../../../public/assets/icons/eye.svg?react";
+import EyeSlashIcon from "../../../public/assets/icons/eye-slash.svg?react";
 
 interface FormInputProps {
   label?: string;

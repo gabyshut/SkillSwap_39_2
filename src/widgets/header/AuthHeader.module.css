@@ -40,19 +40,19 @@
 }
 
 .authHeaderButtonNotifications {
-    background-image: url('../../../public/assets/icons/notification.svg');
+    background-image: url('../../public/assets/icons/notification.svg');
     background-repeat: no-repeat;
     background-position: center;
 }
 
 .authHeaderButtonTheme {
-    background-image: url('../../../public/assets/icons/switch-theme.svg');
+    background-image: url('../../public/assets/icons/switch-theme.svg');
     background-repeat: no-repeat;
     background-position: center;
 }
 
 .authHeaderButtonLikes {
-    background-image: url('../../../public/assets/like/like-inactive.svg');
+    background-image: url('../../public/assets/like/like-inactive.svg');
     background-repeat: no-repeat;
     background-position: center;
 }
