@@ -15,10 +15,12 @@ interface FormInputProps {
   placeholder?: string;
   name?: string;
   value?: string | number;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => void;
   helperText?: string;
   error?: boolean;
-  type?: "text" | "number" | "password" | "email";
+  type?: "text" | "number" | "password" | "email" | "textarea";
   children?: ReactElement | ReactNode[];
   defaultValue?: string | number;
   icon?: ReactNode;
@@ -45,9 +47,12 @@ export const FormInput: FC<FormInputProps> = memo(
     const [showPassword, setShowPassword] = useState(false);
     const inputId = name.trim();
     const isPasswordType = type === "password";
+    const isTextareaType = type === "textarea";
     const inputType = isPasswordType && showPassword ? "text" : type;
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (
+      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ) => {
       if (onChange) {
         onChange(e);
       } else {
@@ -63,19 +68,34 @@ export const FormInput: FC<FormInputProps> = memo(
               {label}
             </label>
           )}
-          <input
-            id={inputId}
-            className={`${style.input} ${error ? style.error : ""}`}
-            type={inputType}
-            placeholder={placeholder}
-            value={inputValue}
-            onChange={handleChange}
-            name={name}
-            aria-describedby={
-              helperText && error ? `${name}--error` : undefined
-            }
-            aria-invalid={error}
-          />
+          {isTextareaType ? (
+            <textarea
+              id={inputId}
+              className={`${style.input} ${style.textarea} ${error ? style.error : ""}`}
+              placeholder={placeholder}
+              value={inputValue}
+              onChange={handleChange}
+              name={name}
+              aria-describedby={
+                helperText && error ? `${name}--error` : undefined
+              }
+              aria-invalid={error}
+            />
+          ) : (
+            <input
+              id={inputId}
+              className={`${style.input} ${error ? style.error : ""}`}
+              type={inputType as string}
+              placeholder={placeholder}
+              value={inputValue}
+              onChange={handleChange}
+              name={name}
+              aria-describedby={
+                helperText && error ? `${name}--error` : undefined
+              }
+              aria-invalid={error}
+            />
+          )}
           {isPasswordType ? (
             <button
               type="button"
