@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
-import ProfilePage from './ProfilePage.tsx';
-import { BrowserRouter } from 'react-router-dom';
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import ProfilePage from './ProfilePage.tsx'
+import { BrowserRouter } from 'react-router-dom'
 
 const meta: Meta<typeof ProfilePage> = {
   title: 'UI/ProfilePage',
@@ -13,22 +13,22 @@ const meta: Meta<typeof ProfilePage> = {
         name: 'Миша',
         token: 'mock_token_1',
         password: '123456',
-      };
-      localStorage.setItem('token', newUser.token);
-      localStorage.setItem('user', JSON.stringify(newUser));
+      }
+      localStorage.setItem('token', newUser.token)
+      localStorage.setItem('user', JSON.stringify(newUser))
       return (
         <BrowserRouter>
           <Story />
         </BrowserRouter>
-      );
+      )
     },
   ],
-};
+}
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof ProfilePage>;
+type Story = StoryObj<typeof ProfilePage>
 
 export const Default: Story = {
   args: {},
-};
+}
