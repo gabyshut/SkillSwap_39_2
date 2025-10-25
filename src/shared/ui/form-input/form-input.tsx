@@ -4,11 +4,11 @@ import {
   type ReactElement,
   type ReactNode,
   useState,
-} from "react";
+} from 'react'
 
-import style from "./form-input.module.css";
-import EyeIcon from "../../../../public/assets/icons/eye.svg?react";
-import EyeSlashIcon from "../../../../public/assets/icons/eye-slash.svg?react";
+import style from './form-input.module.css'
+import EyeIcon from '../../../../public/assets/icons/eye.svg?react'
+import EyeSlashIcon from '../../../../public/assets/icons/eye-slash.svg?react'
 
 interface FormInputProps {
   label?: string;
@@ -28,14 +28,14 @@ interface FormInputProps {
 
 export const FormInput: FC<FormInputProps> = memo(
   ({
-    label = "",
-    placeholder = "",
-    name = "",
+    label = '',
+    placeholder = '',
+    name = '',
     value,
     onChange,
-    helperText = "",
+    helperText = '',
     error = false,
-    type = "text",
+    type = 'text',
     children,
     defaultValue,
     icon,
@@ -51,20 +51,23 @@ export const FormInput: FC<FormInputProps> = memo(
     const inputType = isPasswordType && showPassword ? "text" : type;
 
     const handleChange = (
-      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => {
       if (onChange) {
-        onChange(e);
+        onChange(e)
       } else {
-        setInnerValue(e.target.value);
+        setInnerValue(e.target.value)
       }
-    };
+    }
 
     return (
       <div className={style.wrapper}>
         <div className={style.inputContainer}>
           {label && (
-            <label htmlFor={inputId} className={style.label}>
+            <label
+              htmlFor={inputId}
+              className={style.label}
+            >
               {label}
             </label>
           )}
@@ -98,7 +101,7 @@ export const FormInput: FC<FormInputProps> = memo(
           )}
           {isPasswordType ? (
             <button
-              type="button"
+              type='button'
               className={style.toggleIcon}
               onClick={() => setShowPassword(!showPassword)}
             >
@@ -114,7 +117,7 @@ export const FormInput: FC<FormInputProps> = memo(
         </div>
         {helperText && (
           <span
-            className={`${style.helperText} ${error ? style.errorText : ""}`}
+            className={`${style.helperText} ${error ? style.errorText : ''}`}
             id={helperText && error ? `${name}--error` : undefined}
           >
             {helperText}
@@ -122,6 +125,6 @@ export const FormInput: FC<FormInputProps> = memo(
         )}
         {children && <div className={style.children}>{children}</div>}
       </div>
-    );
-  },
-);
+    )
+  }
+)
