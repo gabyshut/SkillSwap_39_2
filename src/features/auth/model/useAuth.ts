@@ -1,10 +1,28 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { mockAuth } from '../../../api/mockAuth';
 
 export const useAuth = () => {
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [user, setUser] = useState<User | null>(null);
+
+    // Called on app start
+    async function refreshUser() {
+        setLoading(true);
+        try {
+            const currentUser = await mockAuth.getCurrentUser();
+
+            if (currentUser) {
+                setUser(currentUser);
+            } else {
+                setUser(null);
+            }
+        } catch {
+            setUser(null);
+        } finally {
+            setLoading(false);
+        }
+    }
 
     const handleLogin = useCallback(async (email: string, password: string) => {
         setLoading(true);
@@ -36,13 +54,21 @@ export const useAuth = () => {
         []
     );
 
+    const logout = () => {
+        mockAuth.logout();
+        setUser(null);
+    };
+
+    useEffect(() => {
+        refreshUser();
+    }, []);
+
     return {
         loading,
         error,
         user,
         handleLogin,
         handleRegister,
-        isAuthenticated: mockAuth.isAuthenticated,
-        logout: mockAuth.logout,
+        logout,
     };
 };
