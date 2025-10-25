@@ -1,5 +1,3 @@
-import type { User } from "../types/User";
-
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 type MockUser = {
@@ -9,7 +7,7 @@ type MockUser = {
   id: number;
 } & User;
 
-let mock_users: MockUser[] = [
+const mock_users: MockUser[] = [
   {
     id: 1,
     email: "user@example.com",
