@@ -5,7 +5,7 @@ import Button from "../../shared/ui/Button/Button.tsx";
 import React from "react";
 import { tagColors } from "../../shared/lib/constants/constants.ts";
 import { findSkillBySubcategoryId } from "../../shared/utils/findSkillBySubcategoryID.ts";
-import skillsData from "../../../public/db/skills.json";
+import skillsData from "../../public/db/skills.json";
 type ListingCardProps = {
   avatarUrl: string;
   name: string;

@@ -1,3 +1,15 @@
+import style from "./Profile.module.css";
+import { ProfileMenu } from "./components/profile_menu/profile_menu.tsx";
+import { ProfileMenuItems } from "../../shared/lib/constants/constants.ts";
+import { ProfileInfo } from "./components/profile-info/profile-info.tsx";
+
 export default function ProfilePage() {
-    return <div>Profile</div>;
+  return (
+    <>
+      <div className={style.profile_page}>
+        <ProfileMenu profileMenuItems={ProfileMenuItems} />
+        <ProfileInfo />
+      </div>
+    </>
+  );
 }
