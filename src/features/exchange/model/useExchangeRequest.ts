@@ -1,9 +1,9 @@
 // features/exchange/model/useExchangeRequest.ts
-import { useAuth } from "../../auth/model/useAuth";
-import { ExchangeController } from "../exchangeController";
-import { mockExchange } from "../../../api/mockExchange";
-import type { ExchangeRequest } from "../../../api/mockExchange";
-import { useState } from "react";
+import { useAuth } from '../../auth/model/useAuth';
+import { ExchangeController } from '../exchangeController';
+import { mockExchange } from '../../../api/mockExchange';
+import type { ExchangeRequest } from '../../../api/mockExchange';
+import { useState } from 'react';
 
 export const useExchangeRequest = () => {
   const { user, loading, error: authError } = useAuth();
@@ -17,7 +17,7 @@ export const useExchangeRequest = () => {
           e.proposerId === fromUserId &&
           e.recipientId === toUserId &&
           e.offerSkillId === skillId &&
-          e.status === "PENDING"
+          e.status === 'PENDING'
       )
     );
   };
@@ -26,10 +26,10 @@ export const useExchangeRequest = () => {
     try {
       setError(null);
       if (loading) {
-        throw new Error("Проверка авторизации в процессе...");
+        throw new Error('Проверка авторизации в процессе...');
       }
       if (!user) {
-        throw new Error("Пользователь не авторизован");
+        throw new Error('Пользователь не авторизован');
       }
 
       const fromUserId = user.id; // Предполагаем, что User имеет поле id
@@ -37,7 +37,7 @@ export const useExchangeRequest = () => {
       // Проверка дубликатов
       const isDuplicate = await checkDuplicateRequest(fromUserId, toUserId, skillId);
       if (isDuplicate) {
-        throw new Error("Такая заявка уже существует");
+        throw new Error('Такая заявка уже существует');
       }
 
       // Создание заявки
@@ -54,7 +54,7 @@ export const useExchangeRequest = () => {
       setError(
         err instanceof Error
           ? err.message
-          : authError || "Произошла ошибка при создании заявки"
+          : authError || 'Произошла ошибка при создании заявки'
       );
       return false;
     }
