@@ -1,4 +1,4 @@
-import styles from "./ListingCard.module.css";
+import styles from './ListingCard.module.css';
 import { LikeButton } from "../../shared/ui/like-button/likeButton.tsx";
 import { SkillTag } from "../../shared/ui/skill-tag/skillTag.tsx";
 import Button from "../../shared/ui/Button/Button.tsx";
