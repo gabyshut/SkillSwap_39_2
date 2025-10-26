@@ -4,21 +4,23 @@ import {
   type ReactElement,
   type ReactNode,
   useState,
-} from "react";
+} from 'react'
 
 import style from "./form-input.module.css";
-import EyeIcon from "../../../../public/assets/icons/eye.svg?react";
-import EyeSlashIcon from "../../../../public/assets/icons/eye-slash.svg?react";
+import EyeIcon from "../../../public/assets/icons/eye.svg?react";
+import EyeSlashIcon from "../../../public/assets/icons/eye-slash.svg?react";
 
 interface FormInputProps {
   label?: string;
   placeholder?: string;
   name?: string;
   value?: string | number;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => void;
   helperText?: string;
   error?: boolean;
-  type?: "text" | "number" | "password" | "email";
+  type?: "text" | "number" | "password" | "email" | "textarea";
   children?: ReactElement | ReactNode[];
   defaultValue?: string | number;
   icon?: ReactNode;
@@ -26,14 +28,14 @@ interface FormInputProps {
 
 export const FormInput: FC<FormInputProps> = memo(
   ({
-    label = "",
-    placeholder = "",
-    name = "",
+    label = '',
+    placeholder = '',
+    name = '',
     value,
     onChange,
-    helperText = "",
+    helperText = '',
     error = false,
-    type = "text",
+    type = 'text',
     children,
     defaultValue,
     icon,
@@ -45,40 +47,61 @@ export const FormInput: FC<FormInputProps> = memo(
     const [showPassword, setShowPassword] = useState(false);
     const inputId = name.trim();
     const isPasswordType = type === "password";
+    const isTextareaType = type === "textarea";
     const inputType = isPasswordType && showPassword ? "text" : type;
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (
+      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
       if (onChange) {
-        onChange(e);
+        onChange(e)
       } else {
-        setInnerValue(e.target.value);
+        setInnerValue(e.target.value)
       }
-    };
+    }
 
     return (
       <div className={style.wrapper}>
         <div className={style.inputContainer}>
           {label && (
-            <label htmlFor={inputId} className={style.label}>
+            <label
+              htmlFor={inputId}
+              className={style.label}
+            >
               {label}
             </label>
           )}
-          <input
-            id={inputId}
-            className={`${style.input} ${error ? style.error : ""}`}
-            type={inputType}
-            placeholder={placeholder}
-            value={inputValue}
-            onChange={handleChange}
-            name={name}
-            aria-describedby={
-              helperText && error ? `${name}--error` : undefined
-            }
-            aria-invalid={error}
-          />
+          {isTextareaType ? (
+            <textarea
+              id={inputId}
+              className={`${style.input} ${style.textarea} ${error ? style.error : ""}`}
+              placeholder={placeholder}
+              value={inputValue}
+              onChange={handleChange}
+              name={name}
+              aria-describedby={
+                helperText && error ? `${name}--error` : undefined
+              }
+              aria-invalid={error}
+            />
+          ) : (
+            <input
+              id={inputId}
+              className={`${style.input} ${error ? style.error : ""}`}
+              type={inputType as string}
+              placeholder={placeholder}
+              value={inputValue}
+              onChange={handleChange}
+              name={name}
+              aria-describedby={
+                helperText && error ? `${name}--error` : undefined
+              }
+              aria-invalid={error}
+            />
+          )}
           {isPasswordType ? (
             <button
-              type="button"
+              type='button'
               className={style.toggleIcon}
               onClick={() => setShowPassword(!showPassword)}
             >
@@ -94,7 +117,7 @@ export const FormInput: FC<FormInputProps> = memo(
         </div>
         {helperText && (
           <span
-            className={`${style.helperText} ${error ? style.errorText : ""}`}
+            className={`${style.helperText} ${error ? style.errorText : ''}`}
             id={helperText && error ? `${name}--error` : undefined}
           >
             {helperText}
@@ -102,6 +125,6 @@ export const FormInput: FC<FormInputProps> = memo(
         )}
         {children && <div className={style.children}>{children}</div>}
       </div>
-    );
-  },
-);
+    )
+  }
+)

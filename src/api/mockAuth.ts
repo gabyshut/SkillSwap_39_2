@@ -1,10 +1,10 @@
-const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 type MockUser = {
-    email: string;
-    password: string;
-    token: string;
-    id: number;
+  email: string;
+  password: string;
+  token: string;
+  id: number;
 } & User;
 
 let mock_users: MockUser[] = [
@@ -19,7 +19,7 @@ let mock_users: MockUser[] = [
         gender: 'Мужской',
         images: [],
         location: '123',
-        skillCanTeach: [],
+        skillCanTeach: [{ id: 9, name: 'Англ', description: '' }],
         subcategoriesWantToLearn: [],
     },
 ];
@@ -35,29 +35,29 @@ export const mockAuth = {
         return user;
     },
 
-    async register(
-        email: string,
-        password: string,
-        name?: string
-    ): Promise<MockUser> {
-        await delay(Math.random() * 200 + 300);
-        if (mock_users.some(u => u.email === email)) {
-            throw new Error('Этот email уже используется');
-        }
-        const newUser: MockUser = {
-            id: nextId++,
-            email,
-            name: name || 'New User',
-            age: '30 лет',
-            password,
-            avatarUrl: 'src/stories/assets/avatar.png',
-            gender: 'Мужской',
-            location: 'Москва',
-            token: `mock_token_${nextId}`,
-            skillCanTeach: [],
-            subcategoriesWantToLearn: [],
-            images: [],
-        };
+  async register(
+    email: string,
+    password: string,
+    name?: string,
+  ): Promise<MockUser> {
+    await delay(Math.random() * 200 + 300);
+    if (mock_users.some((u) => u.email === email)) {
+      throw new Error("Этот email уже используется");
+    }
+    const newUser: MockUser = {
+      id: nextId++,
+      email,
+      name: name || "New User",
+      age: "30 лет",
+      password,
+      avatarUrl: "src/stories/assets/avatar.png",
+      gender: "Мужской",
+      location: "Москва",
+      token: `mock_token_${nextId}`,
+      skillCanTeach: [],
+      subcategoriesWantToLearn: [],
+      images: [],
+    };
 
         mock_users.push(newUser);
         return newUser;
@@ -78,13 +78,13 @@ export const mockAuth = {
         await delay(100);
     },
 
-    readUsers() {
-        return mock_users;
-    },
+  readUsers() {
+    return mock_users;
+  },
 
     writeUsers(users: MockUser[]) {
         mock_users = [...users];
     },
 
-    delay,
+  delay,
 };

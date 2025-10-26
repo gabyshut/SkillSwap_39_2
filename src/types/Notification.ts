@@ -6,8 +6,9 @@ export type NotificatonUser = Pick<User, 'id' | 'gender' | 'name'>;
 
 export interface Notification {
     id: number;
+    recipientId: number;
     user: NotificatonUser;
     type: NotificationType;
-    date: string;
+    date: number;
     status: NotificationStatus;
 }

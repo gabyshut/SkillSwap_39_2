@@ -9,6 +9,7 @@ const mockUsers: User[] = [
         location: 'Москва',
         age: '29 лет',
         gender: 'Мужской',
+        email: 'test@email.com',
         skillCanTeach: [
             { id: 1, name: 'JavaScript' },
             { id: 2, name: 'HTML' },
@@ -27,6 +28,7 @@ const mockUsers: User[] = [
         location: 'Санкт-Петербург',
         age: '25 лет',
         gender: 'Женский',
+        email: 'test@email.com',
         skillCanTeach: [
             { id: 4, name: 'SQL' },
             { id: 5, name: 'Excel' },
@@ -44,6 +46,7 @@ const mockUsers: User[] = [
         location: 'Новосибирск',
         age: '32 года',
         gender: 'Мужской',
+        email: 'test@email.com',
         skillCanTeach: [
             { id: 6, name: 'Figma' },
             { id: 7, name: 'Illustrator' },

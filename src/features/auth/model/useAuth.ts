@@ -4,7 +4,7 @@ import { userModel } from "../register-wizard/userModel";
 
 export const useAuth = () => {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);https://github.com/PM-YandexPracticum/SkillSwap_39_2/pulls
   const [user, setUser] = useState<User | null>(userModel.get());
 
   const handleLogin = useCallback(async (email: string, password: string) => {

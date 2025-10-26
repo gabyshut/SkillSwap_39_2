@@ -1,38 +1,96 @@
 import type { Notification } from '../types/Notification';
 
-const mockData = [
+let id = 1;
+let currentUser: number;
+
+const mockData: Notification[] = [
     {
-        id: 1,
-        user: { name: 'Николай', gender: 'Мужской' },
+        id: id++,
+        recipientId: 2,
+        user: { id: 3, name: 'Николай', gender: 'Мужской' },
         type: 'ACCEPTED',
-        date: 'сегодня',
+        date: Date.now(),
         status: 'new',
     },
     {
-        id: 2,
-        user: { name: 'Татьяна', gender: 'Женский' },
+        id: id++,
+        recipientId: 1,
+        user: { id: 4, name: 'Татьяна', gender: 'Женский' },
         type: 'OFFER',
-        date: 'сегодня',
+        date: Date.now(),
         status: 'new',
     },
     {
-        id: 3,
-        user: { name: 'Олег', gender: 'Мужской' },
+        id: id++,
+        recipientId: 2,
+        user: { id: 4, name: 'Татьяна', gender: 'Женский' },
         type: 'OFFER',
-        date: 'вчера',
+        date: Date.now(),
+        status: 'new',
+    },
+    {
+        id: id++,
+        recipientId: 1,
+        user: { id: 5, name: 'Олег', gender: 'Мужской' },
+        type: 'OFFER',
+        date: Date.now() - 86400000, // вчера
         status: 'viewed',
     },
     {
         id: 4,
-        user: { name: 'Игорь', gender: 'Мужской' },
+        recipientId: 1,
+        user: { id: 6, name: 'Игорь', gender: 'Мужской' },
         type: 'ACCEPTED',
-        date: '23 мая',
+        date: new Date(2025, 4, 23).getTime(), //'23 мая',
         status: 'viewed',
     },
 ];
 
 export const mockNotifications = {
-    // post(n: Notification) {}, TODO
+    post(n: Omit<Notification, 'status' | 'id'>) {
+        const res = localStorage.getItem('notifications');
+        let parsed: Notification[];
+        try {
+            parsed = JSON.parse(res || '');
+        } catch {
+            console.error(
+                'cant parse notifications in Local Storate, return empty string'
+            );
+            return Promise.reject('Error');
+        }
+
+        const newNotificaton: Notification = { ...n, status: 'new', id: id++ };
+        console.log('🚀 ~ newNotificaton:', newNotificaton);
+
+        localStorage.setItem(
+            'notifications',
+            JSON.stringify([...parsed, newNotificaton])
+        );
+        return Promise.resolve(newNotificaton);
+    },
+    update(notification: Notification) {
+        const res = localStorage.getItem('notifications');
+        let parsed: Notification[];
+        try {
+            parsed = JSON.parse(res || '');
+        } catch {
+            console.error(
+                'cant parse notifications in Local Storate, return empty string'
+            );
+            return Promise.reject('Error');
+        }
+
+        const updated = parsed.map(n => {
+            if (n.id === notification.id) {
+                return { ...n, ...notification };
+            }
+
+            return n;
+        });
+
+        localStorage.setItem('notifications', JSON.stringify(updated));
+        return Promise.resolve(updated);
+    },
     // delete(id: string) {}, // TODO
     read(id: Notification['id']): Promise<Notification[]> {
         const res = localStorage.getItem('notifications');
@@ -70,7 +128,9 @@ export const mockNotifications = {
         }
 
         const updated = parsed.map(n => {
-            n.status = 'viewed';
+            if (n.recipientId === currentUser) {
+                n.status = 'viewed';
+            }
 
             return n;
         });
@@ -82,6 +142,10 @@ export const mockNotifications = {
         localStorage.removeItem('notifications');
     },
     get(): Promise<Notification[]> {
+        if (!currentUser) {
+            return Promise.reject('no user');
+        }
+
         const res = localStorage.getItem('notifications');
         let parsed: Notification[];
         try {
@@ -93,9 +157,16 @@ export const mockNotifications = {
             return Promise.reject('Error');
         }
 
-        return Promise.resolve(parsed as Notification[]);
+        return Promise.resolve(
+            (parsed as Notification[]).filter(
+                p => p.recipientId === currentUser
+            )
+        );
     },
     clearViewed() {
+        if (!currentUser) {
+            return Promise.reject('no user');
+        }
         const res = localStorage.getItem('notifications');
         let parsed: Notification[];
         try {
@@ -107,13 +178,16 @@ export const mockNotifications = {
             return Promise.reject('Error');
         }
 
-        const updated = parsed.filter(n => n.status !== 'viewed');
+        const updated = parsed.filter(
+            n => n.status !== 'viewed' && n.recipientId === currentUser
+        );
 
         localStorage.setItem('notifications', JSON.stringify(updated));
 
         return Promise.resolve(updated as Notification[]);
     },
-    init() {
+    init(id: number) {
+        currentUser = id;
         localStorage.setItem('notifications', JSON.stringify(mockData));
     },
 };
