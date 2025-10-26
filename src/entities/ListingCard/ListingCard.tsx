@@ -9,6 +9,7 @@ import skillsData from "../../public/db/skills.json";
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../app/providers/router/routers.tsx";
 type ListingCardProps = {
+  userId: number;
   avatarUrl: string;
   name: string;
   location: string;
@@ -20,6 +21,7 @@ type ListingCardProps = {
 };
 
 export const ListingCard: React.FC<ListingCardProps> = ({
+  userId,
   avatarUrl,
   name,
   location,
@@ -44,7 +46,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({
             {location}, {age}
           </p>
         </div>
-        {!inSkillPage && <LikeButton />}
+        {/* Передаем userId в LikeButton */}
+        { !inSkillPage && <LikeButton userId={userId} />}
       </div>
       {inSkillPage && description && (
         <p className={styles.description}>{description}</p>

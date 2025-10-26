@@ -27,7 +27,7 @@ export const ProfileMenuItems = [
   {
     id: "like",
     title: "Избранное",
-    path: "/profile/favourites",
+    path: "/profile/favorites",
     icon: like,
   },
   {

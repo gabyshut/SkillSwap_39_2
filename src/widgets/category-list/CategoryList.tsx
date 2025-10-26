@@ -10,9 +10,9 @@ type CategoryListProps = {
 };
 
 export const CategoryList = ({
-    items = [],
-    name,
-    onClick,
+  items = [],
+  name,
+  onClick,
 }: CategoryListProps) => {
   return (
     <CategoryGrid
@@ -30,6 +30,7 @@ export const CategoryList = ({
     >
       {items.map((user) => (
         <ListingCard
+          userId={user.id}
           key={user.id}
           avatarUrl={user.avatarUrl}
           name={user.name}
