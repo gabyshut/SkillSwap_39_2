@@ -1,10 +1,10 @@
 import styles from './tagList.module.css';
 import { useMemo, type FC } from 'react';
 import Button from '../Button/Button.tsx';
-import Cross from '../../../../public/assets/icons/cross.svg?react';
+import Cross from '../../../public/assets/icons/cross.svg?react';
 
 import { type FiltersState } from '../../hooks/useFilter.tsx';
-import skillsData from '../../../../public/db/skills.json';
+import skillsData from '../../../public/db/skills.json';
 import { findSubcategoryById } from '../../utils/findSubcategoryById.ts';
 
 export const TagList: FC<{

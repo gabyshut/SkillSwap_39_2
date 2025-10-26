@@ -1,7 +1,7 @@
 import { CategoryGrid } from "../../entities/category-grid/CategoryGrid";
 import { ListingCard } from "../../entities/ListingCard/ListingCard";
 import Button from "../../shared/ui/Button/Button";
-import ChevronRight from "../../../public/assets/icons/chevron-right.svg?react";
+import ChevronRight from "../../public/assets/icons/chevron-right.svg?react";
 
 type CategoryListProps = {
   items: User[];
@@ -10,9 +10,9 @@ type CategoryListProps = {
 };
 
 export const CategoryList = ({
-    items = [],
-    name,
-    onClick,
+  items = [],
+  name,
+  onClick,
 }: CategoryListProps) => {
   return (
     <CategoryGrid
@@ -30,6 +30,7 @@ export const CategoryList = ({
     >
       {items.map((user) => (
         <ListingCard
+          userId={user.id}
           key={user.id}
           avatarUrl={user.avatarUrl}
           name={user.name}

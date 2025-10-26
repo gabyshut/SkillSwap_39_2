@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./ModalFull.module.css";
+import styles from "./Modalfull.module.css";
 
 interface ModalFullProps {
   isOpen: boolean;

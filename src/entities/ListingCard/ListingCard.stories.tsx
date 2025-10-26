@@ -12,6 +12,7 @@ type Story = StoryObj<typeof ListingCard>;
 
 export const Default: Story = {
   args: {
+    userId: 1,
     avatarUrl: "src/stories/assets/avatar.png",
     name: "Иван Петров",
     location: "Москва",

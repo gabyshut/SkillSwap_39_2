@@ -13,9 +13,6 @@ export const SkillsPage: React.FC = () => {
     const { skillId } = useParams<{ skillId: string }>();
     const numericSkillId = Number(skillId);
 
-    {
-        /**TODO: вставить проверку пользователя по модели userModel для localStorage */
-    }
     const currentUser = userModel.get();
     const currentUserId = currentUser?.id ?? null;
 

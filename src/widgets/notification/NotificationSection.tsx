@@ -1,8 +1,9 @@
 import React from 'react';
 import styles from './Notifications.module.css';
-import IdeaIcon from '../../../public/assets/icons/hugeicons_idea.svg?react';
+import IdeaIcon from '../../public/assets/icons/hugeicons_idea.svg?react';
 import Button from '../../shared/ui/Button/Button';
 import type { Notification, NotificationType } from '../../types/Notification';
+import { formatDate } from '../../shared/utils/formatDate';
 
 interface NotificationSectionProps {
     title: string;
@@ -84,7 +85,9 @@ const NotificationSection: React.FC<NotificationSectionProps> = ({
                                 Перейдите в профиль, чтобы обсудить детали
                             </p>
                         </div>
-                        <div className={styles.notificationDate}>{n.date}</div>
+                        <div className={styles.notificationDate}>
+                            {formatDate(n.date)}
+                        </div>
                     </div>
                     {variant === 'new' && (
                         <div>

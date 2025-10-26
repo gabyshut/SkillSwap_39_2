@@ -1,7 +1,7 @@
 import style from '../filters.module.css';
 import { RoleFilter } from '../RoleFilter.tsx';
 import { SkillsFilter } from '../SkillsFilter.tsx';
-import Cross from '../../../../../public/assets/icons/cross.svg?react';
+import Cross from '../../../../public/assets/icons/cross.svg?react';
 import { GenderFilter } from '../GenderFilter.tsx';
 import { LocationFilter } from '../LocationFilter.tsx';
 import {
