@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Notification } from '../../../types/Notification';
 import { mockNotifications } from '../../../api/mockNotification';
+import { useAuthContext } from '../../../app/providers/auth/authProvider';
 
 interface UseNotificationsReturn {
     notifications: Notification[];
@@ -13,9 +14,11 @@ interface UseNotificationsReturn {
 export const useNotifications = (): UseNotificationsReturn => {
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const [loading, setLoading] = useState(true);
+    const { user } = useAuthContext();
 
     useEffect(() => {
-        mockNotifications.init();
+        if (user === null) return;
+        mockNotifications.init(user.id);
 
         mockNotifications.get().then(data => {
             setNotifications(data);

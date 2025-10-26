@@ -19,7 +19,7 @@ let mock_users: MockUser[] = [
         gender: 'Мужской',
         images: [],
         location: '123',
-        skillCanTeach: [],
+        skillCanTeach: [{ id: 9, name: 'Англ', description: '' }],
         subcategoriesWantToLearn: [],
     },
 ];
@@ -74,6 +74,10 @@ export const mockAuth = {
     getCurrentUser() {
         const token = localStorage.getItem('token');
         return mock_users.find(u => u.token === token) || null;
+    },
+
+    getUser(id: number) {
+        return mock_users.find(u => u.id === id) || null;
     },
 
     logout() {
