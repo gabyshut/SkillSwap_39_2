@@ -26,14 +26,14 @@ let mock_users: MockUser[] = [
 let nextId = 2;
 
 export const mockAuth = {
-  async login(email: string, password: string) {
-    await delay(Math.random() * 200 + 300);
-    const user = mock_users.find(
-      (u) => u.email === email && u.password === password
-    );
-    if (!user) throw new Error("Неверный email или пароль");
-    return user;
-  },
+    async login(email: string, password: string) {
+        await delay(Math.random() * 200 + 300);
+        const user = mock_users.find(
+            u => u.email === email && u.password === password
+        );
+        if (!user) throw new Error('Неверный email или пароль');
+        return user;
+    },
 
   async register(
     email: string,
