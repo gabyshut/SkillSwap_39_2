@@ -16,16 +16,12 @@
 
 .logo {
     display: flex;
-    flex-direction: row;
     gap: 12px;
     align-items: center;
-    width: 147px;
-    height: 40px;
 }
 
 .logoIcon {
     color: #abd27a;
-    padding-top: 0.45rem;
 }
 
 .textLogo {
@@ -63,6 +59,7 @@ ul {
 a {
     cursor: pointer;
     text-decoration: none;
+    display: contents;
 }
 
 a:hover {
