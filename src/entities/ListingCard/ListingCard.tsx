@@ -6,6 +6,8 @@ import React from "react";
 import { tagColors } from "../../shared/lib/constants/constants.ts";
 import { findSkillBySubcategoryId } from "../../shared/utils/findSkillBySubcategoryID.ts";
 import skillsData from "../../public/db/skills.json";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../app/providers/router/routers.tsx";
 type ListingCardProps = {
   userId: number;
   avatarUrl: string;
@@ -29,6 +31,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
   description = '',
   inSkillPage = false
 }: ListingCardProps) => {
+  const navigate = useNavigate()
   return (
     <div className={styles.card}>
       <div className={styles.user}>
@@ -131,8 +134,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({
           </ul>
         </div>
       </div>
-      {!inSkillPage && <Button className={styles.button} text={"Подробнее"} />}
-
+      {!inSkillPage && <Button className={styles.button} onClick={() => navigate(routes.skills(`${skillCanTeach[0].id}`)) }text={"Подробнее"} />}
+      
     </div>
   );
 };
