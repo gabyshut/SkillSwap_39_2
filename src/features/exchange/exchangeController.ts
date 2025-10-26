@@ -50,7 +50,7 @@ export const ExchangeController = {
             throw new Error('cant find exchange');
         }
 
-        const user = mockAuth.getUser(updated.proposerId);
+        const user = mockAuth.getUserById(updated.proposerId);
         if (!user) {
             throw new Error('no user found');
         }

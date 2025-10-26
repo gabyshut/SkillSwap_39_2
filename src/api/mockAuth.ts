@@ -8,40 +8,37 @@ type MockUser = {
 } & User;
 
 let mock_users: MockUser[] = [
-    {
-        id: 1,
-        email: 'user@example.com',
-        password: 'password123',
-        name: 'Иван Иванов',
-        token: 'mock_token_1',
-        age: '25',
-        avatarUrl: 'src/stories/assets/avatar.png',
-        gender: 'Мужской',
-        images: [],
-        location: '123',
-        skillCanTeach: [{ id: 9, name: 'Англ', description: '' }],
-        subcategoriesWantToLearn: [],
-    },
+  {
+    id: 1,
+    email: "user@example.com",
+    password: "password123",
+    name: "Иван Иванов",
+    token: "mock_token_1",
+    age: "25",
+    avatarUrl: "src/stories/assets/avatar.png",
+    gender: "Мужской",
+    images: [],
+    location: "123",
+    skillCanTeach: [{ id: 9, name: "Англ", description: "" }],
+    subcategoriesWantToLearn: [],
+  },
 ];
 let nextId = 2;
 
 export const mockAuth = {
-  async login(email: string, password: string) {
-    await delay(Math.random() * 200 + 300);
-    const user = mock_users.find(
-      (u) => u.email === email && u.password === password,
-    );
-    if (user) {
-      localStorage.setItem("token", user.token);
-      return user;
-    }
-    throw new Error("Неверный email или пароль");
-  },
+    async login(email: string, password: string) {
+        await delay(Math.random() * 200 + 300);
+        const user = mock_users.find(
+            u => u.email === email && u.password === password
+        );
+        if (!user) throw new Error('Неверный email или пароль');
+        return user;
+    },
 
   async register(
     email: string,
     password: string,
-    name?: string,
+    name?: string
   ): Promise<MockUser> {
     await delay(Math.random() * 200 + 300);
     if (mock_users.some((u) => u.email === email)) {
@@ -63,34 +60,34 @@ export const mockAuth = {
     };
 
     mock_users.push(newUser);
-    localStorage.setItem("token", newUser.token);
     return newUser;
   },
 
-  isAuthenticated() {
-    return !!localStorage.getItem("token");
+  isAuthenticated(token?: string): boolean {
+    return !!mock_users.find((u) => u.token === token);
   },
 
-  getCurrentUser() {
-    const token = localStorage.getItem("token");
+  getCurrentUser(token?: string): MockUser | null {
+    if (!token) return null;
     return mock_users.find((u) => u.token === token) || null;
   },
 
-    getUser(id: number) {
-        return mock_users.find(u => u.id === id) || null;
-    },
+  getUserById(id: number): MockUser | null {
+    return mock_users.find((u) => u.id === id) || null;
+  },
 
-    logout() {
-        localStorage.removeItem('token');
-    },
+  async logout(): Promise<void> {
+    // В моковой версии ничего не делаем.
+    await delay(100);
+  },
 
   readUsers() {
     return mock_users;
   },
 
-  writeUsers(users: any[]) {
+  writeUsers(users: MockUser[]) {
     mock_users.length = 0;
-    mock_users.push(...users);
+    mock_users = [...users];
   },
 
   delay,

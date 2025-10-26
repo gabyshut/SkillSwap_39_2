@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { mockAuth } from '../../../api/mockAuth';
+import { userModel } from '../register-wizard/userModel';
 
 export const useAuth = () => {
     const [loading, setLoading] = useState(true);
@@ -10,7 +11,7 @@ export const useAuth = () => {
     async function refreshUser() {
         setLoading(true);
         try {
-            const currentUser = await mockAuth.getCurrentUser();
+            const currentUser = userModel.get();
 
             if (currentUser) {
                 setUser(currentUser);
@@ -30,6 +31,7 @@ export const useAuth = () => {
         try {
             const res = await mockAuth.login(email, password);
             setUser(res);
+            userModel.set(res);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Ошибка авторизации');
         } finally {
@@ -37,25 +39,26 @@ export const useAuth = () => {
         }
     }, []);
 
-    const handleRegister = useCallback(
-        async (email: string, password: string, name?: string) => {
-            setLoading(true);
-            setError(null);
-            try {
-                await mockAuth.register(email, password, name);
-            } catch (err) {
-                setError(
-                    err instanceof Error ? err.message : 'Ошибка регистрации'
-                );
-            } finally {
-                setLoading(false);
-            }
-        },
-        []
-    );
+  const handleRegister = useCallback(
+    async (email: string, password: string, name?: string) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await mockAuth.register(email, password, name);
+        setUser(res);
+        userModel.set(res);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Ошибка регистрации");
+      } finally {
+        setLoading(false);
+      }
+    },
+    []
+  );
 
     const logout = () => {
         mockAuth.logout();
+        userModel.clear();
         setUser(null);
     };
 
