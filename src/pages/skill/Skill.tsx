@@ -1,5 +1,5 @@
 import { ListingCard } from "../../entities/ListingCard/ListingCard";
-import Button from "../../shared/ui/Button";
+import ExchangeButton from "../../features/exchange/model/ui/ExchangeButton";
 import styles from "./Skill.module.css";
 
 type SkillPageUIProps = {
@@ -87,7 +87,7 @@ export default function SkillsPageUI({
                 </button>
               </div>
             ) : (
-              <Button text="Предложить обмен"></Button>
+             <ExchangeButton toUserId={mainUser.id} skillId={Number(skillId)} />
             )}
           </div>
         </div>
