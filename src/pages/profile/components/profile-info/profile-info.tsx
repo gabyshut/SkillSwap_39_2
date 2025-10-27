@@ -15,6 +15,7 @@ import {
   validateRequired,
 } from "../../../../shared/utils/validators.ts";
 import { convertFileToBase64 } from "../../../../shared/utils/convertFileToBase64.ts";
+import { DayPickerUI } from "../../../../shared/ui/date-picker/date-picker.tsx";
 
 export const ProfileInfo = () => {
   const [showChangePasswordField, setChangePasswordField] = useState(false);
@@ -157,8 +158,7 @@ export const ProfileInfo = () => {
         <div className={style.birthday_gender_block}>
           <div className={style.birthday}>
             <label className={style.label}>Дата рождения</label>
-            <FormInput placeholder="Здесь DataPicker"></FormInput>{" "}
-            {/* TODO: добавить DataPicker */}
+            <DayPickerUI />
           </div>
           <div className={style.gender}>
             <label className={style.label}>Пол</label>
@@ -171,8 +171,11 @@ export const ProfileInfo = () => {
           <FormInput placeholder="Здесь Select выбора Города"></FormInput>{" "}
           {/* TODO: добавить Select */}
         </div>
-        <textarea value={"Здесь TextArea для информации О себе"}></textarea>{" "}
-        {/* TODO: добавить FormTextArea */}
+        <FormInput
+          type={"textarea"}
+          placeholder="Расскажите немного о себе"
+          icon={<EditIcon />}
+        />
         <Button
           text={"Сохранить"}
           color={"primary"}
