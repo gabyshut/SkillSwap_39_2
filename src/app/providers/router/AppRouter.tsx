@@ -27,10 +27,10 @@ const router = createBrowserRouter([
         ],
       },
       { path: routes.errorpage, element: <ErrorPage errorType="404" /> },
-      { path: routes.auth.register, element: <RegistrationPage /> },
     ],
   },
   { path: routes.auth.login, element: <LoginPage /> },
+  { path: routes.auth.register, element: <RegistrationPage/>}
 ]);
 
 export function AppRouter() {

@@ -13,7 +13,7 @@ export const SkillsPage: React.FC = () => {
     const { skillId } = useParams<{ skillId: string }>();
     const numericSkillId = Number(skillId);
 
-    const currentUser = userModel.get();
+    const currentUser = userModel.getCurrent();
     const currentUserId = currentUser?.id ?? null;
 
     const mainUser = useMemo<User | undefined>(() => {

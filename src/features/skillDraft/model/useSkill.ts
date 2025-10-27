@@ -13,42 +13,27 @@ export const useSkill = () => {
   const loadSkill = useCallback(async () => {
     setLoading(true);
 
-    try {
+     try {
       if (currentSkill) {
         return currentSkill;
       }
-      // заглушка для даннных, получаемых с предыдущего шага регистрации
-      const mockSkill: SkillDraft = {
-        title: "Игра на барабанах",
-        category: "Творчество и искусство",
-        subcategory: "Музыка и звук",
-        description: `Привет! Я играю на барабанах уже больше 10 лет — от репетиций в гараже до выступлений на сцене с живыми группами. Научу основам техники (и как не отбить себе пальцы), играть любимые ритмы и разбирать песни, импровизировать и звучать уверенно даже без партитуры`,
-        imageURL: [
-          "/assets/skills/img1.png",
-          "/assets/skills/img2.jpg",
-          "/assets/skills/img3.jpg",
-          "/assets/skills/img4.jpg",
-          "/assets/skills/img5.jpg",
-          "/assets/skills/img6.jpg",
-          "/assets/skills/img7.jpg",
-        ],
-      };
 
-      setSkills([mockSkill]);
-      return mockSkill;
+      // ❌ убрали мок — теперь просто возвращаем null
+      return null;
     } catch (error) {
       console.error("Error loading skill:", error);
       return null;
     } finally {
       setLoading(false);
     }
-  }, [currentSkill, setSkills]);
+  }, [currentSkill]);
 
-  const saveSkill = useCallback(
+const saveSkill = useCallback(
     async (skillData: SkillDraft) => {
       setLoading(true);
       try {
-        setSkills([skillData]);
+        setSkills([skillData]); // сохраняем в localStorage
+        
         return true;
       } catch (error) {
         console.error("Error saving skill:", error);
