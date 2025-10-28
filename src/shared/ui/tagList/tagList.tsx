@@ -67,11 +67,22 @@ export const TagList: FC<{
               }))
             : [];
 
+             const searchItems = filters.searchQuery
+            ? [
+                  {
+                      key: 'search',
+                      label: `Поиск: "${filters.searchQuery}"`,
+                      onRemove: () => onRemove('searchQuery', ''),
+                  },
+              ]
+            : [];
+
         return [
             ...typeItems,
             ...genderItems,
             ...skillItems,
             ...locationItems,
+            ...searchItems,
         ] as {
             key: string;
             label: string;
