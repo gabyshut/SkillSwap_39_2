@@ -1,207 +1,238 @@
-import style from "./profile-info.module.css";
-import { FormInput } from "../../../../shared/ui/form-input/form-input";
-import EditIcon from "../../../../public/assets/icons/edit.svg?react";
-import IconEditGallery from "../../../../public/assets/icons/gallery-edit.svg?react";
-import defaultUserIcon from "../../../../public/assets/icons/default-user-icon.png";
-import { useEffect, useRef, useState } from "react";
-import Button from "../../../../shared/ui/Button/Button.tsx";
+import style from './profile-info.module.css'
+import { FormInput } from '../../../../shared/ui/form-input/form-input'
+import EditIcon from '../../../../public/assets/icons/edit.svg?react'
+import IconEditGallery from '../../../../public/assets/icons/gallery-edit.svg?react'
+import defaultUserIcon from '../../../../public/assets/icons/default-user-icon.png'
+import { useRef, useState } from 'react'
+import Button from '../../../../shared/ui/Button/Button.tsx'
 import {
   getUserLocalStorage,
   updateUserInStorage,
-} from "../../../../shared/utils/getDataLocalStorage.ts";
-import {
-  validateEmail,
-  validatePassword,
-  validateRequired,
-} from "../../../../shared/utils/validators.ts";
-import { convertFileToBase64 } from "../../../../shared/utils/convertFileToBase64.ts";
-import { DayPickerUI } from "../../../../shared/ui/date-picker/date-picker.tsx";
+} from '../../../../shared/utils/getDataLocalStorage.ts'
+import { convertFileToBase64 } from '../../../../shared/utils/convertFileToBase64.ts'
+import { DayPickerUI } from '../../../../shared/ui/date-picker/date-picker.tsx'
+
+import * as yup from 'yup'
+import { Controller, type SubmitHandler, useForm } from 'react-hook-form'
+import { yupResolver } from '@hookform/resolvers/yup'
+
+interface FormValues {
+  name: string
+  email: string
+  password?: string
+  gender?: string
+  location?: string
+  description?: string
+  birthDay?: Date | null
+  avatarUrl?: string
+}
+
+const schema: yup.ObjectSchema<FormValues> = yup.object({
+  name: yup.string().required('Имя обязательно'),
+  email: yup
+    .string()
+    .email('Введите корректный email')
+    .required('Почта обязательна'),
+  password: yup.string().min(6, 'Минимум 6 символов').optional(),
+  description: yup.string().max(500, 'Не более 500 символов').optional(),
+  gender: yup.string().optional(),
+  location: yup.string().optional(),
+  birthDay: yup.date().nullable().optional(),
+  avatarUrl: yup.string().optional(),
+}) as yup.ObjectSchema<FormValues>
 
 export const ProfileInfo = () => {
-  const [showChangePasswordField, setChangePasswordField] = useState(false);
-  const handleChangePasswordField = () => {
-    setChangePasswordField(
-      (showChangePasswordField) => !showChangePasswordField,
-    );
-  };
-  const [formValue, setFormValue] = useState<UserProfileInLocalStorage>(() => {
-    const user = getUserLocalStorage();
-    return user
-      ? {
-          ...user,
-          birthDay: user.birthDay ? new Date(user.birthDay) : null,
-        }
-      : ({} as UserProfileInLocalStorage);
-  });
+  const user = getUserLocalStorage()
+  const fileRef = useRef<HTMLInputElement | null>(null)
+  const initialAvatar = user?.avatarUrl || defaultUserIcon
+  const [avatar, setAvatar] = useState<string>(initialAvatar)
+  const [showChangePasswordField, setChangePasswordField] = useState(false)
 
-  const [isDisabled, setIsDisabled] = useState(false);
-  const fileRef = useRef<HTMLInputElement | null>(null);
+  const buildDefaultValues = (
+    u: UserProfileInLocalStorage | null
+  ): FormValues => ({
+    name: u?.name || '',
+    email: u?.email || '',
+    password: '',
+    gender: u?.gender || '',
+    location: u?.location || '',
+    description: u?.description || '',
+    birthDay: u?.birthDay ? new Date(u.birthDay) : null,
+    avatarUrl: u?.avatarUrl || '',
+  })
 
-  const [errors, setErrors] = useState({
-    name: "",
-    email: "",
-    password: "",
-    gender: "",
-    location: "",
-    description: "",
-    birthDay: "",
-  });
+  const {
+    control,
+    handleSubmit,
+    formState: { isValid },
+    setValue,
+  } = useForm<FormValues>({
+    resolver: yupResolver(schema),
+    mode: 'onChange',
+    defaultValues: buildDefaultValues(user),
+  })
 
-  const setData = <K extends keyof UserProfileInLocalStorage>(
-    field: K,
-    value: UserProfileInLocalStorage[K],
-  ) => {
-    setFormValue((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
-  };
-
-  const handleChange =
-    (
-      field: keyof UserProfileInLocalStorage,
-      validator: (value: string) => string | null,
-    ) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const value = e.target.value;
-      const message = validator(value);
-      setErrors((prev) => ({ ...prev, [field]: message || "" }));
-      setData(field, value);
-    };
-
-  // const handleDropdownChange =
-  //   (field: keyof UserProfileInLocalStorage, validator: (value: string) => { message: string | null }) =>
-  //     (value: string | string[]) => {
-  //       if (typeof value === 'string') {
-  //         const {message} = validator(value);
-  //         setErrors(prev => ({...prev, [field]: message || ''}));
-  //         setData(field, value);
-  //       }
-  //     };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const onSubmit: SubmitHandler<FormValues> = data => {
     try {
-      updateUserInStorage(formValue);
-      setIsDisabled(true);
+      updateUserInStorage({ ...user, ...data, avatarUrl: avatar })
+      console.log('Сохранено:', data)
     } catch (error) {
-      console.log("Ошибка при сохранении данных в localStorage:", error);
+      console.error('Ошибка при сохранении данных:', error)
     }
-  };
-
-  const handleIconClick = () => {
-    if (fileRef.current) {
-      fileRef.current.click();
-    }
-  };
+  }
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      try {
-        const changeAvatar = await convertFileToBase64(file);
-        setData("avatarUrl", changeAvatar);
-      } catch (error) {
-        console.error("Ошибка при преобразовании файла в base64:", error);
-      }
-    }
-  };
-
-  useEffect(() => {
-    const isDisabled = Object.values(errors).some((error) => error !== "");
-    setIsDisabled(isDisabled);
-  }, [errors]);
+    const file = e.target.files?.[0]
+    if (!file) return
+    const base64 = await convertFileToBase64(file)
+    setAvatar(base64)
+    setValue('avatarUrl', base64)
+  }
 
   return (
     <div className={style.profile_info}>
-      <form className={style.form} onSubmit={handleSubmit}>
-        <FormInput
-          label="Почта"
+      <form className={style.form} onSubmit={handleSubmit(onSubmit)}>
+        <Controller
+          control={control}
           name="email"
-          type="email"
-          placeholder="Введите email"
-          value={formValue.email}
-          onChange={handleChange("email", validateEmail)}
-          error={!!errors.email}
-          helperText={errors.email}
-          icon={<EditIcon />}
+          render={({ field, fieldState }) => (
+            <FormInput
+              label="Почта"
+              type="email"
+              placeholder="Введите email"
+              {...field}
+              error={!!fieldState.error}
+              helperText={fieldState.isTouched ? fieldState.error?.message : ''}
+              icon={<EditIcon />}
+            />
+          )}
         />
         <span
           className={style.change_password}
-          onClick={handleChangePasswordField}
+          onClick={() => setChangePasswordField(prev => !prev)}
         >
           Изменить пароль
         </span>
         {showChangePasswordField && (
-          <FormInput
-            label="Пароль"
+          <Controller
+            control={control}
             name="password"
-            type="password"
-            placeholder="Введите ваш пароль"
-            value={formValue.password}
-            onChange={handleChange("password", validatePassword)}
-            error={!!errors.password}
-            helperText={errors.password}
+            render={({ field, fieldState }) => (
+              <FormInput
+                label="Пароль"
+                type="password"
+                placeholder="Введите ваш пароль"
+                {...field}
+                error={!!fieldState.error}
+                helperText={
+                  fieldState.isTouched ? fieldState.error?.message : ''
+                }
+              />
+            )}
           />
         )}
-        <FormInput
-          label="Имя"
+        <Controller
+          control={control}
           name="name"
-          type="text"
-          placeholder="Введите имя"
-          value={formValue.name}
-          onChange={handleChange("name", validateRequired)}
-          error={!!errors.name}
-          helperText={errors.name}
-          icon={<EditIcon />}
+          render={({ field, fieldState }) => (
+            <FormInput
+              label="Имя"
+              type="text"
+              placeholder="Введите имя"
+              {...field}
+              error={!!fieldState.error}
+              helperText={fieldState.isTouched ? fieldState.error?.message : ''}
+              icon={<EditIcon />}
+            />
+          )}
         />
         <div className={style.birthday_gender_block}>
           <div className={style.birthday}>
             <label className={style.label}>Дата рождения</label>
-            <DayPickerUI />
+            <Controller
+              control={control}
+              name="birthDay"
+              render={({ field, fieldState }) => (
+                <DayPickerUI
+                  date={field.value}
+                  onChange={field.onChange}
+                  error={!!fieldState.error}
+                  helperText={fieldState.error?.message}
+                />
+              )}
+            />
           </div>
           <div className={style.gender}>
             <label className={style.label}>Пол</label>
-            <FormInput placeholder="Здесь Select выбора пола"></FormInput>{" "}
-            {/* TODO: добавить Select */}
+            <Controller
+              control={control}
+              name="gender"
+              render={({ field, fieldState }) => (
+                <FormInput
+                  placeholder="Здесь Select выбора пола"
+                  {...field}
+                  error={!!fieldState.error}
+                  helperText={
+                    fieldState.isTouched ? fieldState.error?.message : ''
+                  }
+                />
+              )}
+            />
           </div>
         </div>
         <div>
           <label className={style.label}>Город</label>
-          <FormInput placeholder="Здесь Select выбора Города"></FormInput>{" "}
-          {/* TODO: добавить Select */}
+          <Controller
+            control={control}
+            name="location"
+            render={({ field, fieldState }) => (
+              <FormInput
+                placeholder="Здесь Select выбора города"
+                {...field}
+                error={!!fieldState.error}
+                helperText={
+                  fieldState.isTouched ? fieldState.error?.message : ''
+                }
+              />
+            )}
+          />
         </div>
-        <FormInput
-          type={"textarea"}
-          placeholder="Расскажите немного о себе"
-          icon={<EditIcon />}
+        <Controller
+          control={control}
+          name="description"
+          render={({ field, fieldState }) => (
+            <FormInput
+              type="textarea"
+              placeholder="Расскажите немного о себе"
+              {...field}
+              error={!!fieldState.error}
+              helperText={fieldState.isTouched ? fieldState.error?.message : ''}
+              icon={<EditIcon />}
+            />
+          )}
         />
         <Button
-          text={"Сохранить"}
-          color={"primary"}
+          text="Сохранить"
+          color="primary"
           className={style.save_button}
-          disabled={isDisabled}
+          disabled={!isValid}
+          type={'submit'}
         />
       </form>
       <div className={style.card}>
-        <img
-          src={formValue.avatarUrl || defaultUserIcon}
-          alt="Аватар пользователя"
-          className={style.avatar}
-        />
+        <img src={avatar} alt="Аватар пользователя" className={style.avatar} />
         <IconEditGallery
           className={style.icon_edit_gallery}
-          onClick={handleIconClick}
+          onClick={() => fileRef.current?.click()}
         />
         <input
           type="file"
-          id="avatar"
           onChange={handleFileChange}
           accept="image/*"
-          style={{ display: "none" }}
+          style={{ display: 'none' }}
           ref={fileRef}
         />
       </div>
     </div>
-  );
-};
+  )
+}

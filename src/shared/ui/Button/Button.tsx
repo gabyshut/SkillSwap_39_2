@@ -1,43 +1,45 @@
-import type { ReactNode } from 'react';
-import './Button.css';
+import type { ReactNode } from 'react'
+import './Button.css'
 
 type ButtonProps = {
-    text: string;
-    onClick?: () => void;
-    color?: 'primary' | 'secondary' | 'tertiary';
-    disabled?: boolean;
-    className?: string;
-    endIcon?: ReactNode;
-};
+  text: string
+  onClick?: () => void
+  color?: 'primary' | 'secondary' | 'tertiary'
+  disabled?: boolean
+  className?: string
+  endIcon?: ReactNode
+  type?: 'button' | 'submit' | 'reset'
+}
 
 export default function Button({
-    text,
-    onClick,
-    color = 'primary',
-    disabled,
-    className = '',
-    endIcon,
+  text,
+  onClick,
+  color = 'primary',
+  disabled,
+  className = '',
+  endIcon,
 }: ButtonProps) {
-    const colorClass = `button--${color}`;
+  const colorClass = `button--${color}`
 
-    return (
-        <button
-            disabled={disabled}
-            className={`button ${colorClass} ${className}`}
-            onClick={onClick}
+  return (
+    <button
+      disabled={disabled}
+      className={`button ${colorClass} ${className}`}
+      onClick={onClick}
+      type="button"
+    >
+      {text}
+      {endIcon && (
+        <div
+          style={{
+            paddingLeft: '8px',
+            display: 'flex',
+            alignItems: 'center',
+          }}
         >
-            {text}
-            {endIcon && (
-                <div
-                    style={{
-                        paddingLeft: '8px',
-                        display: 'flex',
-                        alignItems: 'center',
-                    }}
-                >
-                    {endIcon}
-                </div>
-            )}
-        </button>
-    );
+          {endIcon}
+        </div>
+      )}
+    </button>
+  )
 }
