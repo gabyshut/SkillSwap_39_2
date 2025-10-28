@@ -1,4 +1,4 @@
-import styles from "./ListingCard.module.css";
+import styles from './ListingCard.module.css';
 import { LikeButton } from "../../shared/ui/like-button/likeButton.tsx";
 import { SkillTag } from "../../shared/ui/skill-tag/skillTag.tsx";
 import Button from "../../shared/ui/Button/Button.tsx";
@@ -8,6 +8,7 @@ import { findSkillBySubcategoryId } from "../../shared/utils/findSkillBySubcateg
 import skillsData from "../../public/db/skills.json";
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../app/providers/router/routers.tsx";
+
 type ListingCardProps = {
   userId: number;
   avatarUrl: string;
@@ -18,6 +19,8 @@ type ListingCardProps = {
   subcategoriesWantToLearn: Subcategory[];
   description?: string;
   inSkillPage?: boolean;
+  isCurrentUser?: boolean;
+  skillId?: number;
 };
 
 export const ListingCard: React.FC<ListingCardProps> = ({
@@ -28,10 +31,11 @@ export const ListingCard: React.FC<ListingCardProps> = ({
   age,
   skillCanTeach = [],
   subcategoriesWantToLearn = [],
-  description = '',
-  inSkillPage = false
+  description = "",
+  inSkillPage = false,
 }: ListingCardProps) => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+
   return (
     <div className={styles.card}>
       <div className={styles.user}>
@@ -39,15 +43,13 @@ export const ListingCard: React.FC<ListingCardProps> = ({
           className={styles.userImage}
           src={avatarUrl}
           alt="Аватар пользователя"
-        ></img>
+        />
         <div className={styles.userDescription}>
           <h3>{name}</h3>
           <p>
             {location}, {age}
           </p>
         </div>
-        {/* Передаем userId в LikeButton */}
-        { !inSkillPage && <LikeButton userId={userId} />}
       </div>
       {inSkillPage && description && (
         <p className={styles.description}>{description}</p>
@@ -134,8 +136,16 @@ export const ListingCard: React.FC<ListingCardProps> = ({
           </ul>
         </div>
       </div>
-      {!inSkillPage && <Button className={styles.button} onClick={() => navigate(routes.skills(`${skillCanTeach[0].id}`)) }text={"Подробнее"} />}
-      
+      {!inSkillPage && (
+        <>
+          <LikeButton userId={userId} />
+          <Button
+            className={styles.button}
+            onClick={() => navigate(routes.skills(`${skillCanTeach[0]?.id}`))}
+            text={"Подробнее"}
+          />
+        </>
+      )}
     </div>
   );
 };
