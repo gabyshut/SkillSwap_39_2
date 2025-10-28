@@ -56,13 +56,3 @@ input::-webkit-search-cancel-button {
     appearance: none;
     display: none;
 }
-
-.error {
-  color: red;
-  font-size: 12px;
-  margin-top: 4px;
-}
-
-.inputError {
-  border-color: red
-}
