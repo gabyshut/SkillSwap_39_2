@@ -9,14 +9,14 @@
 .header {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 60px;
+  margin-bottom: 0;
   max-width: 1440px;
   width: 100%;
   margin-top: 40px;
 }
 
 .colorSvg {
-  background-color: #ABD27A;
+  background-color: #abd27a;
 }
 
 .logo {
@@ -35,7 +35,7 @@
   align-items: center;
   padding: 12px 24px;
   gap: 8px;
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 12px;
   font-size: 16px;
   color: #253017;
@@ -49,6 +49,7 @@
   display: flex;
   justify-content: center;
   margin-bottom: 32px;
+  margin-top: 0;
 }
 
 .content {
@@ -62,10 +63,9 @@
 .left {
   padding: 85px 60px;
   align-items: center;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   border-radius: 12px;
 }
-
 
 .buttonWrapper {
   display: flex;
@@ -83,8 +83,8 @@
   gap: 13px;
   min-width: 436px;
   width: 100%;
-  background-color: #FFFFFF;
-  border: 1px solid #69735D;
+  background-color: #ffffff;
+  border: 1px solid #69735d;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
   border-radius: 12px;
   color: #253017;
@@ -101,7 +101,7 @@
 
 .divider::before,
 .divider::after {
-  content: "";
+  content: '';
   flex: 1;
   height: 1px;
   background-color: #ccc;
@@ -114,7 +114,7 @@
   padding: 12px 24px;
   gap: 8px;
   width: 100%;
-  background: #ABD27A;
+  background: #abd27a;
   border-radius: 12px;
   font-weight: 400;
   font-size: 16px;
@@ -138,7 +138,7 @@
   flex-direction: column;
   align-items: center;
   padding: 132px 60px;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   border-radius: 12px;
 }
 
@@ -177,5 +177,5 @@
   background-color: #fff;
   color: #253017;
   font-size: 16px;
-  color: #69735D;
+  color: #69735d;
 }
