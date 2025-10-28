@@ -1,94 +1,116 @@
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+import { LocalStorageDb } from './utilis/db';
+import { delay } from './utilis/delay';
 
-type MockUser = {
-  email: string;
+const STORAGE_KEY = 'mock_users';
+
+type DbUser = {
   password: string;
   token: string;
-  id: number;
 } & User;
 
-let mock_users: MockUser[] = [
-  {
-    id: 1,
-    email: "user@example.com",
-    password: "password123",
-    name: "Иван Иванов",
-    token: "mock_token_1",
-    age: "25",
-    avatarUrl: "src/stories/assets/avatar.png",
-    gender: "Мужской",
-    images: [],
-    location: "123",
-    skillCanTeach: [{ id: 9, name: "Англ", description: "" }],
-    subcategoriesWantToLearn: [],
-  },
-];
-let nextId = 2;
+export type UserRegistrationRequest = Omit<
+  DbUser,
+  'id' | 'subcategoriesWantToLearn'
+>;
 
-export const mockAuth = {
-    async login(email: string, password: string) {
-        await delay(Math.random() * 200 + 300);
-        const user = mock_users.find(
-            u => u.email === email && u.password === password
-        );
-        if (!user) throw new Error('Неверный email или пароль');
-        return user;
-    },
+const mockUser: DbUser = {
+  email: 'user@example.com',
+  password: 'password123',
+  name: 'Иван Иванов',
+  token: 'mock_token_1',
+  age: '25',
+  avatarUrl: 'src/stories/assets/avatar.png',
+  gender: 'Мужской',
+  images: [],
+  location: '123',
+  skillCanTeach: [{ id: 9, name: 'Англ', description: '' }],
+  id: 1,
+  subcategoriesWantToLearn: [],
+};
 
-  async register(
-    email: string,
-    password: string,
-    name?: string
-  ): Promise<MockUser> {
-    await delay(Math.random() * 200 + 300);
-    if (mock_users.some((u) => u.email === email)) {
-      throw new Error("Этот email уже используется");
-    }
-    const newUser: MockUser = {
-      id: nextId++,
-      email,
-      name: name || "New User",
-      age: "30 лет",
-      password,
-      avatarUrl: "src/stories/assets/avatar.png",
-      gender: "Мужской",
-      location: "Москва",
-      token: `mock_token_${nextId}`,
-      skillCanTeach: [],
-      subcategoriesWantToLearn: [],
-      images: [],
+class UserService {
+  private static instance: UserService;
+  private db: LocalStorageDb;
+
+  constructor(model: LocalStorageDb) {
+    this.db = model;
+  }
+
+  addMockUser() {
+    const newUser: DbUser = {
+      ...mockUser,
     };
 
-    mock_users.push(newUser);
-    return newUser;
-  },
+    this.db.saveDB([newUser]);
 
-  isAuthenticated(token?: string): boolean {
-    return !!mock_users.find((u) => u.token === token);
-  },
+    return this;
+  }
 
-  getCurrentUser(token?: string): MockUser | null {
+  static getInstance() {
+    if (!UserService.instance) {
+      UserService.instance = new UserService(new LocalStorageDb(STORAGE_KEY));
+    }
+    return UserService.instance;
+  }
+
+  async login(email: string, password: string): Promise<User> {
+    let users: DbUser[] = this.db.loadDB() || [];
+
+    const user = users.find(u => u.email === email && u.password === password);
+
+    return user ? delay(user) : Promise.reject('Неверный email или пароль');
+  }
+
+  async register(user: UserRegistrationRequest): Promise<User> {
+    let users: DbUser[] = this.db.loadDB() || [];
+
+    if (users.some(u => u.email === user.email)) {
+      return Promise.reject('Этот email уже используется');
+    }
+
+    let id = this.db.loadId();
+    const newUser: DbUser = {
+      id: id++,
+      subcategoriesWantToLearn: [],
+      ...user,
+    };
+
+    this.db.saveId(String(id));
+    this.db.saveDB([...users, newUser]);
+
+    return delay(newUser);
+  }
+
+  isAuthenticated(token: string): boolean {
+    let users: DbUser[] = this.db.loadDB() || [];
+    return !!users.find(u => u.token === token);
+  }
+
+  getCurrentUser(token?: string): DbUser | null {
+    let users: DbUser[] = this.db.loadDB() || [];
     if (!token) return null;
-    return mock_users.find((u) => u.token === token) || null;
-  },
+    return users.find(u => u.token === token) || null;
+  }
 
-  getUserById(id: number): MockUser | null {
-    return mock_users.find((u) => u.id === id) || null;
-  },
+  getUserById(id: number): DbUser | null {
+    let users: DbUser[] = this.db.loadDB() || [];
+
+    return users.find(u => u.id === id) || null;
+  }
 
   async logout(): Promise<void> {
     // В моковой версии ничего не делаем.
     await delay(100);
-  },
+  }
 
   readUsers() {
-    return mock_users;
-  },
+    let users: DbUser[] = this.db.loadDB() || [];
+    return users;
+  }
 
-  writeUsers(users: MockUser[]) {
-    mock_users.length = 0;
-    mock_users = [...users];
-  },
+  writeUsers(users: DbUser[]) {
+    this.db.saveDB(users);
+  }
+}
 
-  delay,
-};
+export const mockAuth = UserService.getInstance().addMockUser();
