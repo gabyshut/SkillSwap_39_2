@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import headerStyles from './Header.module.css';
-import { SearchInput } from '../../shared/ui/search/search-input';
+import { InputSearch } from '../../features/search/ui/SearchInput';
 import Button from '../../shared/ui/Button/Button';
 import SkillListPopup from '../../entities/skill/ui/skill-list-popup/SkillListPopup';
 import { AuthHeader } from './AuthHeader';
@@ -8,10 +8,11 @@ import { useNavigate } from 'react-router-dom';
 import { useClickOutside } from '../../shared/hooks/useClickOutside';
 import { routes } from '../../app/providers/router/routers';
 import { useAuthContext } from '../../app/providers/auth/authProvider';
+import { useSearchParams } from 'react-router-dom';
 
 export const Header = () => {
   const navigate = useNavigate();
-  const [search, setSearch] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
   const [isSkillListOpen, setIsSkillListOpen] = useState(false);
 
   const dropdownRef = useClickOutside(() => {
@@ -25,6 +26,15 @@ export const Header = () => {
 
     setIsSkillListOpen(prev => !prev);
   };
+
+   const handleSearchChange = (query: string) => {
+        if (query) {
+            searchParams.set('search', query);
+        } else {
+            searchParams.delete('search');
+        }
+        setSearchParams(searchParams);
+    };
 
   /** Close select on ESC */
   useEffect(() => {
@@ -100,7 +110,7 @@ export const Header = () => {
         </ul>
       </div>
 
-      <SearchInput value={search} onChange={setSearch} />
+      <InputSearch onSearchChange={handleSearchChange} />
 
       {user ? (
         <>
