@@ -1,25 +1,25 @@
 // features/exchange/model/useExchangeRequest.ts
-import { useAuth } from '../../auth/model/useAuth';
 import { ExchangeController } from '../exchangeController';
 import { mockExchange } from '../../../api/mockExchange';
 import type { ExchangeRequest } from '../../../api/mockExchange';
 import { useState } from 'react';
+import { useAuthContext } from '../../../app/providers/auth/authProvider';
 
 export const useExchangeRequest = () => {
-  const { user, loading, error: authError } = useAuth();
+  const { user, loading, error: authError } = useAuthContext();
   const [error, setError] = useState<string | null>(null);
 
   // Проверка существующих заявок
   const checkDuplicateRequest = (fromUserId: number, toUserId: number, skillId: number): Promise<boolean> => {
     return mockExchange.getAll().then((exchanges) =>
-      exchanges.some(
+        exchanges.some(
         (e) =>
-          e.proposerId === fromUserId &&
-          e.recipientId === toUserId &&
-          e.offerSkillId === skillId &&
-          e.status === 'PENDING'
-      )
-    );
+            e.proposerId === fromUserId &&
+            e.recipientId === toUserId &&
+            e.offerSkillId === skillId &&
+            e.status === 'PENDING'
+        )
+      );
   };
 
   const createExchangeRequest = async (toUserId: number, skillId: number) => {
@@ -45,7 +45,7 @@ export const useExchangeRequest = () => {
         proposerId: fromUserId,
         recipientId: toUserId,
         offerSkillId: skillId,
-        requestSkillId: skillId, 
+        requestSkillId: skillId,
       };
       await ExchangeController.createExchange(exchangeRequest);
 

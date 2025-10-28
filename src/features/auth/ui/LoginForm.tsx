@@ -1,12 +1,15 @@
 // src/features/auth/ui/LoginForm.tsx
-import React, { useState } from "react";
-import { useAuth } from "../model/useAuth";
-import { validateEmail, validatePassword } from "../../../shared/utils/validators";
-import { useNavigate, useLocation } from "react-router-dom";
-import "./LoginForm.css";
+import React, { useState } from 'react';
+import {
+  validateEmail,
+  validatePassword,
+} from '../../../shared/utils/validators';
+import { useNavigate, useLocation } from 'react-router-dom';
+import './LoginForm.css';
+import { useAuthContext } from '../../../app/providers/auth/authProvider';
 
 const LoginForm = () => {
-  const { loading, error, handleLogin } = useAuth();
+  const { loading, error, login } = useAuthContext();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState("");
@@ -23,14 +26,14 @@ const LoginForm = () => {
       return;
     }
     setFormErrors({});
-    await handleLogin(email, password);
+    await login(email, password);
     if (!error) {
       const from = location.state?.from?.pathname || "/";
       navigate(from); // Редирект на предыдущий URL или корень
     }
   };
 
-const handleRegisterClick = () => {
+  const handleRegisterClick = () => {
     navigate("/register"); // Переход на страницу регистрации
   };
 
@@ -65,8 +68,8 @@ const handleRegisterClick = () => {
         {loading ? "Вход..." : "Войти"}
       </button>
       <a href="#" onClick={handleRegisterClick} className="register-link">
-          Зарегистрироваться
-        </a>
+        Зарегистрироваться
+      </a>
     </form>
   );
 };
