@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { SearchInput } from '../../../shared/ui/search/search-input';
-import { useSearch } from '../model/useSearch';
 import { useSearchParams } from 'react-router-dom';
 
 interface InputSearchProps {
