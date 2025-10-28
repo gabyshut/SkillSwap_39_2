@@ -6,12 +6,21 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { isEqual } from '../../shared/utils/isEqual';
 import styles from './CatalogPage.module.css';
 import { TagList } from '../../shared/ui/tagList/tagList';
+import { useSearchParams } from 'react-router-dom';
 
 export const CatalogPage = () => {
+  const [searchParams] = useSearchParams();
+   const searchQuery = searchParams.get('search') || '';
     const [visibleCount, setVisibleCount] = useState(6);
     const loaderRef = useRef<HTMLDivElement | null>(null);
 
     const { filters, updateFilter, clearFilter } = useFilters(undefined);
+
+    useEffect(() => {
+        if (filters.searchQuery !== searchQuery) {
+            updateFilter('searchQuery', searchQuery);
+        }
+    }, [searchQuery, filters.searchQuery, updateFilter]);
 
     const filteredUsers = useMemo(() => {
         return users.filter(user => {
@@ -35,6 +44,25 @@ export const CatalogPage = () => {
                 return user.skillCanTeach.some(s =>
                     filters.skills.includes(s.id)
                 );
+            }
+
+            if (filters.searchQuery.trim()) {
+                const searchTerm = filters.searchQuery.toLowerCase().trim();
+                
+              
+                const matchesTeachSkills = user.skillCanTeach.some(skill =>
+                    skill.name.toLowerCase().includes(searchTerm)
+                );
+                
+            
+                const matchesLearnSkills = user.subcategoriesWantToLearn.some(skill =>
+                    skill.name.toLowerCase().includes(searchTerm)
+                );
+                
+             
+                if (!matchesTeachSkills && !matchesLearnSkills) {
+                    return false;
+                }
             }
 
             return true; // если режим "всё"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import headerStyles from './Header.module.css';
-import { SearchInput } from '../../shared/ui/search/search-input';
+import { InputSearch } from '../../features/search/ui/InputSearch';
 import Button from '../../shared/ui/Button/Button';
 import SkillListPopup from '../../entities/skill/ui/skill-list-popup/SkillListPopup';
 import { AuthHeader } from './AuthHeader';
@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { useClickOutside } from '../../shared/hooks/useClickOutside';
 import { routes } from '../../app/providers/router/routers';
 import { useAuthContext } from '../../app/providers/auth/authProvider';
+import { useSearchParams } from 'react-router-dom';
 
 export const Header = () => {
   const navigate = useNavigate();
