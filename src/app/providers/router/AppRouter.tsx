@@ -5,7 +5,7 @@ import ProfilePage from "../../../pages/profile/ProfilePage";
 import RegistrationPage from "../../../pages/registration/RegistrationPage";
 import { CatalogPage } from "../../../pages/catalog/CatalogPage";
 import ErrorPage from "../../../pages/error/ErrorPage";
-import { SkillsPage } from "../../../pages/skill";
+import { SkillsPage } from "../../../pages/skills";
 import { ProtectedRoute } from "./ProtectedRoute";
 import LoginPage from "../../../pages/login/ui/LoginPage";
 import { FavoritesPage } from "../../../pages/favorites/FavoritesPage";
