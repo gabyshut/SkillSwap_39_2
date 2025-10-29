@@ -1,8 +1,4 @@
-@import "../../lib/constants/variables.css";
-
-body {
-  padding-bottom: 232px;
-}
+@import '../../lib/constants/variables.css';
 
 .footer {
   position: fixed;
@@ -12,7 +8,7 @@ body {
   height: 232px;
   background: #fff;
   color: #222;
-  z-index: 100;
+  z-index: 3;
   padding-bottom: env(safe-area-inset-bottom);
   transform: translateY(100%);
   opacity: 0;
