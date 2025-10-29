@@ -12,7 +12,7 @@ export const useAuth = () => {
   async function refreshUser() {
     setLoading(true);
     try {
-      const currentUser = userModel.get();
+      const currentUser = userModel.getCurrent();
 
       if (currentUser) {
         setUser(currentUser);
@@ -32,7 +32,7 @@ export const useAuth = () => {
     try {
       const res = await mockAuth.login(email, password);
       setUser(res);
-      userModel.set(res);
+      userModel.setCurrent(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Ошибка авторизации');
     } finally {
@@ -46,7 +46,8 @@ export const useAuth = () => {
     try {
       const res = await mockAuth.register(user);
       setUser(res);
-      userModel.set(res);
+      userModel.setCurrent(res);
+      userModel.add(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Ошибка регистрации');
     } finally {
@@ -56,7 +57,7 @@ export const useAuth = () => {
 
   const logout = () => {
     mockAuth.logout();
-    userModel.clear();
+    userModel.clearCurrent();
     setUser(null);
   };
 

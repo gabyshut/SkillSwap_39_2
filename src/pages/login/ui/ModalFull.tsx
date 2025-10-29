@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./Modalfull.module.css";
+import ReactDOM from "react-dom";
 
 interface ModalFullProps {
   isOpen: boolean;
@@ -14,11 +15,10 @@ export const ModalFull: React.FC<ModalFullProps> = ({ isOpen, onClose, children 
     if (e.target === e.currentTarget) onClose();
   };
 
-  return (
+  return ReactDOM.createPortal(
     <div className={styles.overlayFull} onClick={handleOverlayClick}>
-      <div className={styles.modalFull}>
-        {children}
-      </div>
-    </div>
+      <div className={styles.modalFull}>{children}</div>
+    </div>,
+    document.body
   );
 };
