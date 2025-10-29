@@ -1,13 +1,13 @@
-import styles from './AuthHeader.module.css';
-import Notifications from '../notification/Notifications';
-import { useClickOutside } from '../../shared/hooks/useClickOutside';
-import { useEffect, useState } from 'react';
-import { flip, offset, shift, size, useFloating } from '@floating-ui/react';
-import LogoutIcon from '../../../public/assets/icons/logout.svg?react';
-import { useNotifications } from '../../features/notifications/model/useNotifications';
-import { Link } from 'react-router-dom';
-import { routes } from '../../app/providers/router/routers';
-import { useAuthContext } from '../../app/providers/auth/authProvider';
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import Notifications from "../notification/Notifications";
+import { useClickOutside } from "../../shared/hooks/useClickOutside";
+import { flip, offset, shift, size, useFloating } from "@floating-ui/react";
+import LogoutIcon from "../../../public/assets/icons/logout.svg?react";
+import { useNotifications } from "../../features/notifications/model/useNotifications";
+import { routes } from "../../app/providers/router/routers";
+import { useAuthContext } from "../../app/providers/auth/authProvider";
+import styles from "./AuthHeader.module.css";
 
 const PropfilePopup = ({
   onExitClick,
@@ -25,7 +25,7 @@ const PropfilePopup = ({
       >
         Личный кабинет
       </Link>
-      <Link className={styles.profileLink} onClick={onExitClick} to={''}>
+      <Link className={styles.profileLink} onClick={onExitClick} to={""}>
         Выйти из аккаунта <LogoutIcon />
       </Link>
     </div>
@@ -49,6 +49,7 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
   onOpenProfile,
 }) => {
   const { logout } = useAuthContext();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useClickOutside(() => setIsOpen(false));
   const [isProfilePopupOpen, setIsProfilePopupOpen] = useState(false);
@@ -59,7 +60,7 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
   const { refs, floatingStyles } = useFloating({
     open: isProfilePopupOpen,
     onOpenChange: setIsProfilePopupOpen,
-    placement: 'bottom-end',
+    placement: "bottom-end",
     middleware: [
       size({
         apply({ elements }) {
@@ -76,23 +77,29 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
     ],
   });
 
+  const handleLikesClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate(routes.profile.favorites);
+    onOpenLikes?.();
+  };
+
   const toggleNotificationList = (e: React.MouseEvent) => {
     e.preventDefault();
-    setIsOpen(prev => !prev);
+    setIsOpen((prev) => !prev);
   };
 
   /** Close select on ESC */
   useEffect(() => {
     const closeOnEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setIsOpen(false);
       }
     };
 
-    window.addEventListener('keydown', closeOnEsc);
+    window.addEventListener("keydown", closeOnEsc);
 
     return () => {
-      window.removeEventListener('keydown', closeOnEsc);
+      window.removeEventListener("keydown", closeOnEsc);
     };
   }, []);
 
@@ -111,22 +118,22 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
 
       <button
         className={`${styles.authHeaderButton} ${styles.authHeaderButtonLikes}`}
-        onClick={onOpenLikes}
+        onClick={handleLikesClick}
       ></button>
 
       <button
         ref={refs.setReference}
         className={styles.authHeaderProfile}
         onClick={() => {
-          setIsProfilePopupOpen(s => !s);
+          setIsProfilePopupOpen((s) => !s);
           onOpenProfile?.();
         }}
       >
         <span className={styles.authHeaderName}>{name}</span>
         <img
-          width='48'
-          height='48'
-          alt='User picture'
+          width="48"
+          height="48"
+          alt="User picture"
           className={styles.authHeaderAvatar}
           src={avatar}
         />
@@ -139,7 +146,7 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
 
       {isProfilePopupOpen && (
         <div
-          ref={el => {
+          ref={(el) => {
             refs.setFloating(el);
             profilePopupRef.current = el;
           }}
