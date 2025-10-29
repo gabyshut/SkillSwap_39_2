@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { Modal } from '../modal/Modal';
-import { useSkill } from '../../../features/skillDraft/model/useSkill';
-import styles from './SkillModal.module.css';
-import Button from '../Button/Button';
+import React, { useState, useEffect } from "react";
+import { Modal } from "../../../shared/ui/modal/Modal";
+import { useSkill } from "../../../features/skillDraft/model/useSkill";
+import styles from "./Modal.module.css";
+import Button from "../Button/Button";
 
 const EditIcon = () => (
-  <img
-    src='/assets/skills/edit.png'
-    alt='Редактировать'
-    width='24'
-    height='24'
+  <img 
+    src="/assets/skills/edit.png" 
+    alt="Редактировать" 
+    width="24" 
+    height="24" 
   />
 );
 
@@ -26,11 +26,11 @@ export const SkillModal: React.FC<SkillModalProps> = ({
 }) => {
   const { skill, loading, loadSkill, saveSkill } = useSkill();
   const [isEditing, setIsEditing] = useState(false);
-  const [editedDescription, setEditedDescription] = useState('');
+  const [editedDescription, setEditedDescription] = useState("");
 
   useEffect(() => {
     if (isOpen) {
-      loadSkill().then(loadedSkill => {
+      loadSkill().then((loadedSkill) => {
         if (loadedSkill) {
           setEditedDescription(loadedSkill.description);
         }
@@ -61,8 +61,8 @@ export const SkillModal: React.FC<SkillModalProps> = ({
   };
 
   if (!skill) return null;
-  console.log('Skill data:', skill);
-  console.log('Image URLs:', skill.imageURL);
+  console.log("Skill data:", skill);
+  console.log("Image URLs:", skill.imageURL);
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
@@ -83,10 +83,10 @@ export const SkillModal: React.FC<SkillModalProps> = ({
               {isEditing ? (
                 <textarea
                   value={editedDescription}
-                  onChange={e => setEditedDescription(e.target.value)}
+                  onChange={(e) => setEditedDescription(e.target.value)}
                   className={styles.descriptionTextarea}
                   rows={6}
-                  placeholder='Опишите ваш навык...'
+                  placeholder="Опишите ваш навык..."
                 />
               ) : (
                 <div className={styles.descriptionText}>
@@ -96,24 +96,24 @@ export const SkillModal: React.FC<SkillModalProps> = ({
 
               <div className={styles.modalActions}>
                 <Button
-                  endIcon={<EditIcon />}
+                 endIcon={<EditIcon />}
                   text={
                     loading
-                      ? 'Сохранение...'
+                      ? "Сохранение..."
                       : isEditing
-                        ? 'Применить'
-                        : 'Редактировать'
+                        ? "Применить"
+                        : "Редактировать"
                   }
                   onClick={handleEditToggle}
                   disabled={loading}
-                  color={isEditing ? 'primary' : 'secondary'}
+                  color={isEditing ? "primary" : "secondary"}
                 />
 
                 <Button
-                  text='Готово'
+                  text="Готово"
                   onClick={handleComplete}
                   disabled={loading}
-                  color='primary'
+                  color="primary"
                 />
               </div>
             </div>
@@ -122,22 +122,25 @@ export const SkillModal: React.FC<SkillModalProps> = ({
             {skill.imageURL.slice(0, 4).map((imageUrl, index) => (
               <div
                 key={index}
-                className={`${styles.imageItem} ${index === 3 && skill.imageURL.length > 4 ? styles.lastWithOverlay : ''}`}
+                className={`
+  ${styles.imageItem} 
+  ${index === 3 && skill.imageURL.length > 4 ? styles.lastWithOverlay : ""}
+`}
               >
                 <img
                   src={imageUrl}
                   alt={`${skill.title} ${index + 1}`}
-                  onError={e => {
-                    e.currentTarget.style.display = 'none';
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
                   }}
-                />{' '}
+                />{" "}
                 {index === 4 - 1 && skill.imageURL.length > 4 && (
                   <div className={styles.imageOverlay}>
                     <span className={styles.imagesCount}>
                       +{skill.imageURL.length - 4}
                     </span>
                   </div>
-                )}{' '}
+                )}{" "}
               </div>
             ))}
           </div>

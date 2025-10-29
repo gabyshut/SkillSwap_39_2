@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { RegistrationStepFirst } from './RegistrationStepFirst/RegistrationStepFirst';
-import { RegistrationStepSecond } from './RegistrationStepSecond/RegistrationStepSecond';
-import { RegistrationStepThird } from './RegistrationStepThird/RegistrationStepThird';
-import { RegistrationLayout } from './ui/RegistrationLayout';
-import { userModel } from '../../features/auth/register-wizard/userModel';
-import type { SkillDraft } from '../../types/registration';
-import { SkillModal } from '../../shared/ui/ModalEditRegistration/SkillModal';
-import { useSkill } from '../../features/skillDraft/model/useSkill';
-import { StatusModal } from '../../shared/ui/modal/StatusModal';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { RegistrationStepFirst } from "./RegistrationStepFirst/RegistrationStepFirst";
+import { RegistrationStepSecond } from "./RegistrationStepSecond/RegistrationStepSecond";
+import { RegistrationStepThird } from "./RegistrationStepThird/RegistrationStepThird";
+import { RegistrationLayout } from "./ui/RegistrationLayout";
+import { userModel } from "../../features/auth/register-wizard/userModel";
+import type { SkillDraft } from "../../types/registration";
+import { SkillModal } from "../../shared/ui/ModalEditRegistration/Modal";
+import { useSkill } from "../../features/skillDraft/model/useSkill";
+import { StatusModal } from "../../shared/ui/modal/StatusModal";
 
 // Тип формы регистрации
 type RegistrationForm = {
@@ -27,17 +27,17 @@ export default function RegistrationPage() {
   const { saveSkill } = useSkill();
 
   const [formData, setFormData] = useState<RegistrationForm>({
-    email: '',
-    password: '',
-    name: '',
-    birthday: '',
-    gender: '',
-    city: '',
+    email: "",
+    password: "",
+    name: "",
+    birthday: "",
+    gender: "",
+    city: "",
     skillCanTeach: {
-      title: '',
-      description: '',
-      category: '',
-      subcategory: '',
+      title: "",
+      description: "",
+      category: "",
+      subcategory: "",
       imageURL: [],
     },
   });
@@ -46,9 +46,9 @@ export default function RegistrationPage() {
   const [isStatusModalOpen, setStatusModalOpen] = useState(false);
 
   const handleChange = (field: string, value: string | string[]) => {
-    if (field.startsWith('skillCanTeach.')) {
-      const key = field.split('.')[1] as keyof SkillDraft;
-      setFormData(prev => ({
+    if (field.startsWith("skillCanTeach.")) {
+      const key = field.split(".")[1] as keyof SkillDraft;
+      setFormData((prev) => ({
         ...prev,
         skillCanTeach: {
           ...prev.skillCanTeach,
@@ -56,7 +56,7 @@ export default function RegistrationPage() {
         },
       }));
     } else {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         [field]: value,
       }));
@@ -68,11 +68,11 @@ export default function RegistrationPage() {
       await saveSkill(formData.skillCanTeach);
       setSkillModalOpen(true);
     } else {
-      setStep(prev => prev + 1);
+      setStep((prev) => prev + 1);
     }
   };
 
-  const handleBack = () => setStep(prev => prev - 1);
+  const handleBack = () => setStep((prev) => prev - 1);
 
   const handleSkillModalClose = () => {
     setSkillModalOpen(false);
@@ -87,11 +87,11 @@ export default function RegistrationPage() {
     const newUser: User = {
       id: Date.now(),
       email: formData.email,
-      avatarUrl: '',
+      avatarUrl: "",
       name: formData.name,
       location: formData.city,
       age: formData.birthday,
-      gender: formData.gender as 'Мужской' | 'Женский',
+      gender: formData.gender as "Мужской" | "Женский",
       about: formData.skillCanTeach.description,
       skillCanTeach: [skill],
       images: formData.skillCanTeach.imageURL,
@@ -107,36 +107,34 @@ export default function RegistrationPage() {
 
   const handleStatusModalClose = () => {
     setStatusModalOpen(false);
-    navigate('/catalog'); // после закрытия переходим в каталог
+    navigate("/catalog"); // после закрытия переходим в каталог
   };
 
   const existingUsers = userModel.getAll();
-  const existingEmails = existingUsers.map(u => u.email);
+  const existingEmails = existingUsers.map((u) => u.email);
 
   const rightContent = [
     {
-      image: '../../../public/assets/registration/registration1.svg',
-      title: 'Добро пожаловать в SkillSwap!',
+      image: "../../../public/assets/registration/registration1.svg",
+      title: "Добро пожаловать в SkillSwap!",
       subtitle:
-        'Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми',
+        "Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми",
     },
     {
-      image: '../../../public/assets/registration/registration2.svg',
-      title: 'Расскажите о себе',
-      subtitle:
-        'Добавьте немного информации, чтобы пользователи могли вас найти',
+      image: "../../../public/assets/registration/registration2.svg",
+      title: "Расскажите о себе",
+      subtitle: "Добавьте немного информации, чтобы пользователи могли вас найти",
     },
     {
-      image: '../../public/assets/registration/registration3.svg',
-      title: 'Укажите, чем вы готовы поделиться',
-      subtitle:
-        'Так другие люди смогут увидеть ваши предложения и предложить вам обмен!',
+      image: "../../public/assets/registration/registration3.svg",
+      title: "Укажите, чем вы готовы поделиться",
+      subtitle: "Так другие люди смогут увидеть ваши предложения и предложить вам обмен!",
     },
   ];
 
   const leftContent = [
     <RegistrationStepFirst
-      key='step1'
+      key="step1"
       email={formData.email}
       password={formData.password}
       existingEmails={existingEmails}
@@ -144,7 +142,7 @@ export default function RegistrationPage() {
       onNext={handleNext}
     />,
     <RegistrationStepSecond
-      key='step2'
+      key="step2"
       name={formData.name}
       birthday={formData.birthday}
       gender={formData.gender}
@@ -156,7 +154,7 @@ export default function RegistrationPage() {
       onBack={handleBack}
     />,
     <RegistrationStepThird
-      key='step3'
+      key="step3"
       skillTitle={formData.skillCanTeach.title}
       skillCategory={formData.skillCanTeach.category}
       skillSubcategory={formData.skillCanTeach.subcategory}
@@ -171,7 +169,7 @@ export default function RegistrationPage() {
     <>
       <RegistrationLayout
         title={`Шаг ${step} из 3`}
-        onClose={() => navigate('/catalog')}
+        onClose={() => navigate("/catalog")}
         left={leftContent[step - 1]}
         right={rightContent[step - 1]}
       />
@@ -185,7 +183,7 @@ export default function RegistrationPage() {
       <StatusModal
         isOpen={isStatusModalOpen}
         onClose={handleStatusModalClose}
-        type='success'
+        type="success"
         onButtonClick={handleStatusModalClose}
       />
     </>

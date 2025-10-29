@@ -20,7 +20,7 @@ const PropfilePopup = ({
     <div className={styles.propfilePopup}>
       <Link
         className={styles.profileLink}
-        to={routes.profile.private}
+        to={routes.profile.public()}
         onClick={onProfileClick}
       >
         Личный кабинет
