@@ -27,14 +27,14 @@ export const Header = () => {
     setIsSkillListOpen(prev => !prev);
   };
 
-   const handleSearchChange = (query: string) => {
-        if (query) {
-            searchParams.set('search', query);
-        } else {
-            searchParams.delete('search');
-        }
-        setSearchParams(searchParams);
-    };
+  const handleSearchChange = (query: string) => {
+    if (query) {
+      searchParams.set('search', query);
+    } else {
+      searchParams.delete('search');
+    }
+    setSearchParams(searchParams);
+  };
 
   /** Close select on ESC */
   useEffect(() => {

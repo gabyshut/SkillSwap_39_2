@@ -1,9 +1,10 @@
 import { ListingCard } from '../../entities/ListingCard/ListingCard';
 import ExchangeButton from '../../features/exchange/model/ui/ExchangeButton';
-import styles from './Skill.module.css';
+import styles from './SkillsPageUI.module.css';
 
 type SkillPageUIProps = {
   skillId: string | number;
+  fromUserId?: number;
   mainUser: User;
   similarUsers: User[];
   isCurrentUser?: boolean;
@@ -14,6 +15,7 @@ type SkillPageUIProps = {
 export default function SkillsPageUI({
   skillId,
   mainUser,
+  fromUserId,
   similarUsers = [],
   isCurrentUser = false,
 }: SkillPageUIProps) {
@@ -78,7 +80,8 @@ export default function SkillsPageUI({
           <div className={styles.skillBlock}>
             {/**TODO: вставить верстку навыка */}
             <h2 className={styles.skillTitle}>Навык #{skillId}</h2>
-            <p>Информация о навыке — заглушка</p>
+            <p>{mainUser.skillCanTeach[0].name}</p>
+            <p>{mainUser.skillCanTeach[0].description}</p>
 
             {isCurrentUser ? (
               <div className={styles.editBlock}>
@@ -87,7 +90,11 @@ export default function SkillsPageUI({
                 </button>
               </div>
             ) : (
-             <ExchangeButton toUserId={mainUser.id} skillId={Number(skillId)} />
+              <ExchangeButton
+                toUserId={mainUser.id}
+                skillId={Number(skillId)}
+                fromUserId={fromUserId}
+              />
             )}
           </div>
         </div>

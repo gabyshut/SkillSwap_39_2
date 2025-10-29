@@ -1,64 +1,69 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import usersJson from '../../../public/db/users.json';
 import skillsJson from '../../../public/db/skills.json';
 import { findSkillBySubcategoryId } from '../../shared/utils/findSkillBySubcategoryID';
-import SkillsPageUI from './Skill';
+import SkillsPageUI from './SkillsPageUI';
 import { useParams } from 'react-router-dom';
-import { userModel } from '../../features/auth/register-wizard/userModel';
+import { useAuthContext } from '../../app/providers/auth/authProvider';
+import { usersController } from '../../features/auth/usersController';
 
 const usersData = usersJson as { users: User[] };
 const skillsData = skillsJson as { skills: Skill[] };
 
 export const SkillsPage: React.FC = () => {
-    const { skillId } = useParams<{ skillId: string }>();
-    const numericSkillId = Number(skillId);
+  const { id: userId } = useParams<{ id: string }>();
+  const { user: currentUser } = useAuthContext();
+  const [user, setUser] = useState<User | null>(null);
 
-    const currentUser = userModel.getCurrent();
-    const currentUserId = currentUser?.id ?? null;
+  useEffect(() => {
+    if (!userId) return;
 
-    const mainUser = useMemo<User | undefined>(() => {
-        return usersData.users.find((user: User) =>
-            user.skillCanTeach.some(skill => skill.id === numericSkillId)
-        );
-    }, [skillId]);
+    const user = usersController.getUserById(+userId);
 
-    if (!mainUser) {
-        return <div>Навык не найден</div>;
-    }
+    setUser(user);
+  }, [userId]);
 
-    const isCurrentUser = mainUser.id === currentUserId;
-    const skill = findSkillBySubcategoryId(skillsData.skills, numericSkillId);
+  const numericSkillId = user?.skillCanTeach[0].id || 0;
 
-    const similarUsers = useMemo<User[]>(() => {
-        if (!skill) return [];
-        return usersData.users.filter(
-            (user: User) =>
-                user.id !== mainUser.id &&
-                user.skillCanTeach.some(s =>
-                    skill.subcategories.some(sub => s.id === sub.id)
-                )
-        );
-    }, [mainUser.id, skill]);
+  const isCurrentUser = currentUser?.id === user?.id;
 
-    {
-        /**TODO: вставить реальные функции для обработки скила */
-    }
-    const handleEdit = (id: number) => {
-        console.log(`Редактировать навык с id=${id}`);
-    };
+  const skill = findSkillBySubcategoryId(skillsData.skills, numericSkillId);
 
-    const handleProposeExchange = (skillId: number, ownerId: number) => {
-        console.log(`Предложить обмен навыком ${skillId} владельцу ${ownerId}`);
-    };
-
-    return (
-        <SkillsPageUI
-            skillId={numericSkillId}
-            mainUser={mainUser}
-            similarUsers={similarUsers.slice(0, 4)}
-            isCurrentUser={isCurrentUser}
-            onProposeExchange={handleProposeExchange}
-            onEdit={handleEdit}
-        />
+  const similarUsers = useMemo<User[]>(() => {
+    if (!skill) return [];
+    return usersData.users.filter(
+      (user: User) =>
+        user.id !== currentUser?.id &&
+        user.skillCanTeach.some(s =>
+          skill.subcategories.some(sub => s.id === sub.id)
+        )
     );
+  }, [currentUser?.id, skill]);
+
+  {
+    /**TODO: вставить реальные функции для обработки скила */
+  }
+  const handleEdit = (id: number) => {
+    console.log(`Редактировать навык с id=${id}`);
+  };
+
+  const handleProposeExchange = (skillId: number, ownerId: number) => {
+    console.log(`Предложить обмен навыком ${skillId} владельцу ${ownerId}`);
+  };
+
+  if (!user) {
+    return <div>Навык не найден</div>;
+  }
+
+  return (
+    <SkillsPageUI
+      fromUserId={currentUser?.id}
+      skillId={numericSkillId}
+      mainUser={user}
+      similarUsers={similarUsers.slice(0, 4)}
+      isCurrentUser={isCurrentUser}
+      onProposeExchange={handleProposeExchange}
+      onEdit={handleEdit}
+    />
+  );
 };
