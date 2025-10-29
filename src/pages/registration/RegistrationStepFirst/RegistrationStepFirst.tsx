@@ -1,10 +1,11 @@
-import React, { useState } from "react";
-import { FormInput } from "../../../shared/ui/form-input/form-input";
+import React, { useEffect, useState } from 'react';
+import { FormInput } from '../../../shared/ui/form-input/form-input';
 import {
   validateEmail,
   validatePassword,
-} from "../../../shared/utils/validators";
-import styles from "./RegistrationStepFirst.module.css";
+  validateEmailUnique,
+} from '../../../shared/utils/validators';
+import styles from './RegistrationStepFirst.module.css';
 
 type RegistrationStepFirstProps = {
   email: string;
@@ -21,18 +22,37 @@ export const RegistrationStepFirst: React.FC<RegistrationStepFirstProps> = ({
   onNext,
   existingEmails = [],
 }) => {
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>(
+    {}
+  );
+  const [touched, setTouched] = useState<{
+    email?: boolean;
+    password?: boolean;
+  }>({});
+
+  useEffect(() => {
+    const newErrors: { email?: string; password?: string } = {};
+
+    if (touched.email || email) {
+      const emailError =
+        validateEmail(email) || validateEmailUnique(email, existingEmails);
+      if (emailError) newErrors.email = emailError;
+    }
+
+    if (touched.password || password) {
+      const passwordError = validatePassword(password);
+      if (passwordError) newErrors.password = passwordError;
+    }
+
+    setErrors(newErrors);
+  }, [email, password, touched, existingEmails]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const emailError = validateEmail(email);
+    const emailError =
+      validateEmail(email) || validateEmailUnique(email, existingEmails);
     const passwordError = validatePassword(password);
-
-    if (existingEmails.includes(email)) {
-      setErrors({ email: "Email уже используется" });
-      return;
-    }
 
     if (emailError || passwordError) {
       setErrors({
@@ -42,11 +62,22 @@ export const RegistrationStepFirst: React.FC<RegistrationStepFirstProps> = ({
       return;
     }
 
-
     setErrors({});
-    console.log("✅ Email:", email, "Password:", password);
+    console.log('✅ Email:', email, 'Password:', password);
 
     onNext?.();
+  };
+
+  const handleFieldChange = (field: string, value: string) => {
+    onChange(field, value);
+  };
+
+  const handleFieldBlur = (field: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+  };
+
+  const getHelperText = (field: 'email' | 'password') => {
+    return errors[field] || '';
   };
 
   return (
@@ -100,34 +131,40 @@ export const RegistrationStepFirst: React.FC<RegistrationStepFirstProps> = ({
         <div className={styles.divider}>или</div>
 
         <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.formGroup}>
+          <div className={styles.fieldWrapper}>
             <FormInput
               label="Email"
               name="email"
               type="email"
               placeholder="Введите email"
               value={email}
-              onChange={(e) => onChange("email", e.target.value)}
+              onChange={(e) => handleFieldChange('email', e.target.value)}
+              onBlur={() => handleFieldBlur('email')}
+              hasError={!!errors.email}
+              helperText={getHelperText('email')}
             />
-            {errors.email && <p className={styles.errorText}>{errors.email}</p>}
           </div>
+          <div className={styles.fieldWrapper}>
+            {/* Password */}
 
-          {/* Password */}
-          <div className={styles.formGroup}>
             <FormInput
               label="Пароль"
               name="password"
               type="password"
               placeholder="Придумайте надежный пароль"
               value={password}
-              onChange={(e) => onChange("password", e.target.value)}
+              onChange={(e) => onChange('password', e.target.value)}
+              onBlur={() => handleFieldBlur('password')}
+              hasError={!!errors.password}
+              helperText={getHelperText('password')}
             />
-            {errors.password && (
-              <p className={styles.errorText}>{errors.password}</p>
-            )}
           </div>
 
-          <button type="submit" className={styles.loginButton}>
+          <button
+            type="submit"
+            className={styles.loginButton}
+            disabled={!!errors.email || !!errors.password}
+          >
             Далее
           </button>
         </form>

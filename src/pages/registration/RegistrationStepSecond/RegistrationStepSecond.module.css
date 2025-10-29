@@ -16,11 +16,25 @@
   gap: 16px;
   box-sizing: border-box;
   inline-size: 100%;
-  max-inline-size: 460px;
+  max-inline-size: 436px;
+  margin: 40px 60px;
+}
+
+.avatarButton {
+  width: 72px;
+  height: 72px;
+  background-image: url('/assets/icons/user-circle.svg');
+  background-color: #ffffff;
+  background-size: cover;
+}
+
+.avatarBlock {
+  display: flex;
+  justify-content: center;
 }
 
 .change_password {
-  color: var(--text-link, #508826FF);
+  color: var(--text-link, #508826ff);
   font-family: var(--text-primary, sans-serif);
   font-weight: 500;
   font-size: 16px;
@@ -29,19 +43,21 @@
 }
 .birthday_gender_block {
   display: flex;
+  gap: 20px;
+  width: 100%;
   justify-content: space-between;
-  box-sizing: border-box;
-  inline-size: 100%;
 }
-.birthday {
+.birthday, .gender {
   display: flex;
   flex-direction: column;
-  inline-size: 218px;
+  flex: 1; 
+  min-width: 0; 
 }
-.gender {
+
+.categorySelect {
   display: flex;
   flex-direction: column;
-  inline-size: 218px;
+  row-gap: 16px;
 }
 .save_button {
   display: flex;
@@ -70,11 +86,19 @@
   height: auto;
   border-radius: 100px;
   padding: 16px;
-  background-color: var(--button-hover,#DEEBC5FF);
+  background-color: var(--button-hover, #deebc5ff);
   cursor: pointer;
 }
 
 .buttons {
-    display: flex;
-    gap: 20px;
+  display: flex;
+  gap: 20px;
+  flex-grow: 1;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.buttons > * {
+  flex: 1;
+  justify-content: center;
 }
