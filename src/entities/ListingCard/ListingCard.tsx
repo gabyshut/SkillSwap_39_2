@@ -1,4 +1,4 @@
-import styles from './ListingCard.module.css';
+import styles from "./ListingCard.module.css";
 import { LikeButton } from "../../shared/ui/like-button/likeButton.tsx";
 import { SkillTag } from "../../shared/ui/skill-tag/skillTag.tsx";
 import Button from "../../shared/ui/Button/Button.tsx";
@@ -38,6 +38,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
 
   return (
     <div className={styles.card}>
+      <LikeButton userId={userId} className={styles.likeButton} />
       <div className={styles.user}>
         <img
           className={styles.userImage}
@@ -138,7 +139,6 @@ export const ListingCard: React.FC<ListingCardProps> = ({
       </div>
       {!inSkillPage && (
         <>
-          <LikeButton userId={userId} />
           <Button
             className={styles.button}
             onClick={() => navigate(routes.skills(`${skillCanTeach[0]?.id}`))}
