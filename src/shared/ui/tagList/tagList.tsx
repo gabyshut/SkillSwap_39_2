@@ -1,15 +1,15 @@
-import styles from './tagList.module.css'
-import { useMemo, type FC } from 'react'
-import Button from '../Button/Button.tsx'
-import Cross from '../../../public/assets/icons/cross.svg?react'
+import styles from './tagList.module.css';
+import { useMemo, type FC } from 'react';
+import Button from '../Button/Button.tsx';
+import Cross from '../../../public/assets/icons/cross.svg?react';
 
-import { type FiltersState } from '../../hooks/useFilter.tsx'
-import skillsData from '../../../public/db/skills.json'
-import { findSubcategoryById } from '../../utils/findSubcategoryById.ts'
+import { type FiltersState } from '../../hooks/useFilter.tsx';
+import skillsData from '../../../public/db/skills.json';
+import { findSubcategoryById } from '../../utils/findSubcategoryById.ts';
 
 export const TagList: FC<{
-  filters: Partial<FiltersState>
-  onRemove: (key: keyof FiltersState, value: any) => void
+  filters: Partial<FiltersState>;
+  onRemove: (key: keyof FiltersState, value: any) => void;
 }> = ({ filters, onRemove }) => {
   const items = useMemo(() => {
     const typeItems =
@@ -22,7 +22,7 @@ export const TagList: FC<{
               onRemove: () => onRemove('role', 'all'),
             },
           ]
-        : []
+        : [];
 
     const genderItems = filters.gender
       ? [
@@ -32,12 +32,12 @@ export const TagList: FC<{
             onRemove: () => onRemove('gender', ''),
           },
         ]
-      : []
+      : [];
 
     const skillItems = filters.skills?.length
       ? filters.skills
-          .map(id => {
-            const skill = findSubcategoryById(skillsData.skills, id)
+          .map((id) => {
+            const skill = findSubcategoryById(skillsData.skills, id);
             return skill
               ? {
                   key: `skill-${id}`,
@@ -45,36 +45,52 @@ export const TagList: FC<{
                   onRemove: () =>
                     onRemove(
                       'skills',
-                      filters.skills?.filter(s => s !== id)
+                      filters.skills?.filter((s) => s !== id)
                     ),
                 }
-              : null
+              : null;
           })
           .filter(Boolean)
-      : []
+      : [];
 
     const locationItems = filters.location?.length
-      ? filters.location.map(city => ({
+      ? filters.location.map((city) => ({
           key: `location-${city}`,
           label: city,
           onRemove: () =>
             onRemove(
               'location',
-              filters.location?.filter(c => c !== city)
+              filters.location?.filter((c) => c !== city)
             ),
         }))
-      : []
+      : [];
 
-    return [...typeItems, ...genderItems, ...skillItems, ...locationItems] as {
-      key: string
-      label: string
-      onRemove: () => void
-    }[]
-  }, [filters, onRemove])
+    const searchItems = filters.searchQuery
+      ? [
+          {
+            key: 'search',
+            label: `Поиск: "${filters.searchQuery}"`,
+            onRemove: () => onRemove('searchQuery', ''),
+          },
+        ]
+      : [];
+
+    return [
+      ...typeItems,
+      ...genderItems,
+      ...skillItems,
+      ...locationItems,
+      ...searchItems,
+    ] as {
+      key: string;
+      label: string;
+      onRemove: () => void;
+    }[];
+  }, [filters, onRemove]);
 
   return (
     <div className={styles['tag-list']}>
-      {items.map(item => (
+      {items.map((item) => (
         <Button
           key={item.key}
           onClick={item.onRemove}
@@ -85,5 +101,5 @@ export const TagList: FC<{
         />
       ))}
     </div>
-  )
-}
+  );
+};

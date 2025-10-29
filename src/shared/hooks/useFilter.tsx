@@ -5,6 +5,7 @@ export const defaultFilterValues = {
     gender: '',
     skills: [] as number[],
     location: [] as string[],
+    searchQuery: "",
 };
 
 export type UserRole = 'all' | 'teach' | 'learn';
@@ -14,6 +15,7 @@ export interface FiltersState {
     gender: string;
     skills: number[];
     location: string[];
+    searchQuery:string;
 }
 
 export function useFilters(
