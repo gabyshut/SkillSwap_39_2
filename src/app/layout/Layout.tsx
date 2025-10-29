@@ -5,15 +5,15 @@ import Header from '../../widgets/header/Header';
 import styles from './Layout.module.css';
 
 export function Layout() {
-    return (
-        <div>
-            <div className={styles.container}>
-                <Header />
-                <div className={styles.containerPage}>
-                    <Outlet />
-                </div>
-            </div>
-            <Footer />
+  return (
+    <div>
+      <div className={styles.container}>
+        <Header />
+        <div className={styles.layoutPage}>
+          <Outlet />
         </div>
-    );
+      </div>
+      <Footer />
+    </div>
+  );
 }
