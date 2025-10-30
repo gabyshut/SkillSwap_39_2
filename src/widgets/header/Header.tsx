@@ -55,7 +55,7 @@ export const Header = () => {
     <header className={headerStyles.header} ref={dropdownRef}>
       <div>
         <div className={headerStyles.logo}>
-          <a href="#" className="">
+          <a onClick={() => navigate("/")} className="">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="40"
@@ -69,8 +69,8 @@ export const Header = () => {
                 d="M20 10s.552 5.15 2.7 7.3C24.85 19.447 30 20 30 20s-5.15.552-7.3 2.7C20.553 24.85 20 30 20 30s-.552-5.15-2.7-7.3C15.15 20.553 10 20 10 20s5.15-.552 7.3-2.7C19.447 15.15 20 10 20 10Z"
               />
             </svg>
+            <span className={headerStyles.textLogo}>SkillSwap</span>
           </a>
-          <span className={headerStyles.textLogo}>SkillSwap</span>
         </div>
       </div>
 
@@ -119,7 +119,9 @@ export const Header = () => {
             avatar={user.avatarUrl}
             onOpenProfile={() => {
               setIsSkillListOpen(false);
+              navigate("/profile");
             }}
+            onOpenLikes={() => navigate("/profile/favorites")}
             onOpenNotifications={() => alert("Notification")}
             onToggleTheme={() => alert("togge theme")}
           />

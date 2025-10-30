@@ -6,7 +6,7 @@ import RegistrationPage from "../../../pages/registration/RegistrationPage";
 import { CatalogPage } from "../../../pages/catalog/CatalogPage";
 import ErrorPage from "../../../pages/error/ErrorPage";
 import { SkillsPage } from "../../../pages/skills";
-import { ProtectedRoute } from "./ProtectedRoute";
+import { ProfileProtectedRoute } from "./ProfileProtectedRoute";
 import LoginPage from "../../../pages/login/ui/LoginPage";
 import { FavoritesPage } from "../../../pages/favorites/FavoritesPage";
 
@@ -20,7 +20,7 @@ const router = createBrowserRouter([
       { path: routes.skills(), element: <SkillsPage /> },
       { path: routes.profile.public(), element: <ProfilePage /> },
       {
-        element: <ProtectedRoute />,
+        element: <ProfileProtectedRoute />,
         children: [
           { path: routes.profile.private, element: <ProfilePage /> },
           { path: routes.profile.favorites, element: <FavoritesPage /> },
@@ -30,7 +30,7 @@ const router = createBrowserRouter([
     ],
   },
   { path: routes.auth.login, element: <LoginPage /> },
-  { path: routes.auth.register, element: <RegistrationPage/>}
+  { path: routes.auth.register, element: <RegistrationPage /> },
 ]);
 
 export function AppRouter() {

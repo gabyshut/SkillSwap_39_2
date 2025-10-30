@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import styles from "./AuthHeader.module.css";
 import Notifications from "../notification/Notifications";
 import { useClickOutside } from "../../shared/hooks/useClickOutside";
+import { useEffect, useState } from "react";
 import { flip, offset, shift, size, useFloating } from "@floating-ui/react";
 import LogoutIcon from "../../../public/assets/icons/logout.svg?react";
 import { useNotifications } from "../../features/notifications/model/useNotifications";
+import { Link } from "react-router-dom";
 import { routes } from "../../app/providers/router/routers";
 import { useAuthContext } from "../../app/providers/auth/authProvider";
-import styles from "./AuthHeader.module.css";
 
 const PropfilePopup = ({
   onExitClick,
@@ -135,7 +135,7 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
           height="48"
           alt="User picture"
           className={styles.authHeaderAvatar}
-          src={avatar}
+          src={`/${avatar}`}
         />
       </button>
       {isOpen && (
