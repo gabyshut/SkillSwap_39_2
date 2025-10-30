@@ -19,7 +19,7 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
 }) => {
   const navigate = useNavigate();
   const { createExchangeRequest, checkDuplicateRequest } = useExchangeRequest();
-  const [hasBeenCreated, setHasBeenCreated] = useState(true);
+  const [hasBeenCreated, setHasBeenCreated] = useState(false);
   const [isStatusModalOpen, setStatusModalOpen] = useState(false);
 
   const handleClick = async () => {
@@ -50,7 +50,7 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
 
   useEffect(() => {
     if (!fromUserId) return;
-    checkDuplicateRequest(fromUserId, toUserId, skillId).then(res => {
+    checkDuplicateRequest(fromUserId, toUserId, skillId).then((res) => {
       setHasBeenCreated(res);
     });
   }, [toUserId, fromUserId, skillId]);
@@ -59,7 +59,7 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
     <div>
       <Button
         onClick={handleClick}
-        className='exchange-button'
+        className="exchange-button"
         disabled={hasBeenCreated}
         text={hasBeenCreated ? 'Обмен предложен' : 'Предложить обмен'}
       />
@@ -67,7 +67,7 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
       <StatusModal
         isOpen={isStatusModalOpen}
         onClose={() => setStatusModalOpen(false)}
-        type='info'
+        type="info"
         onButtonClick={() => setStatusModalOpen(false)}
       />
     </div>
