@@ -1,4 +1,5 @@
 import type { Notification } from '../types/Notification';
+import { mockUser } from './mockAuth';
 import { LocalStorageDb } from './utilis/db';
 import { delay } from './utilis/delay';
 
@@ -9,7 +10,7 @@ let currentUser: number;
 const mockData: Notification[] = [
   {
     id: 1000,
-    recipientId: 2,
+    recipientId: mockUser.id,
     user: { id: 3, name: 'Николай', gender: 'Мужской' },
     type: 'ACCEPTED',
     date: Date.now(),
@@ -17,7 +18,7 @@ const mockData: Notification[] = [
   },
   {
     id: 10001,
-    recipientId: 1,
+    recipientId: mockUser.id,
     user: { id: 4, name: 'Татьяна', gender: 'Женский' },
     type: 'OFFER',
     date: Date.now(),
@@ -25,7 +26,7 @@ const mockData: Notification[] = [
   },
   {
     id: 1111,
-    recipientId: 2,
+    recipientId: mockUser.id,
     user: { id: 4, name: 'Татьяна', gender: 'Женский' },
     type: 'OFFER',
     date: Date.now(),
@@ -33,7 +34,7 @@ const mockData: Notification[] = [
   },
   {
     id: 111111,
-    recipientId: 1,
+    recipientId: mockUser.id,
     user: { id: 5, name: 'Олег', gender: 'Мужской' },
     type: 'OFFER',
     date: Date.now() - 86400000, // вчера
@@ -41,7 +42,7 @@ const mockData: Notification[] = [
   },
   {
     id: 1111111,
-    recipientId: 1,
+    recipientId: mockUser.id,
     user: { id: 6, name: 'Игорь', gender: 'Мужской' },
     type: 'ACCEPTED',
     date: new Date(2025, 4, 23).getTime(), //'23 мая',
@@ -65,7 +66,7 @@ export const mockNotifications = {
   },
   update(notification: Notification) {
     const db: Notification[] = localStorageDb.loadDB() || [];
-    const updated = db.map(n => {
+    const updated = db.map((n) => {
       if (n.id === notification.id) {
         return { ...n, ...notification };
       }
@@ -79,7 +80,7 @@ export const mockNotifications = {
   read(id: Notification['id']): Promise<Notification[]> {
     const db: Notification[] = localStorageDb.loadDB() || [];
 
-    const updated = db.map(n => {
+    const updated = db.map((n) => {
       if (n.id === id) {
         n.status = 'viewed';
       }
@@ -92,7 +93,7 @@ export const mockNotifications = {
   },
   readAll(): Promise<Notification[]> {
     const db: Notification[] = localStorageDb.loadDB() || [];
-    const updated = db.map(n => {
+    const updated = db.map((n) => {
       if (n.recipientId === currentUser) {
         n.status = 'viewed';
       }
@@ -101,7 +102,9 @@ export const mockNotifications = {
 
     localStorageDb.saveDB(updated);
 
-    return Promise.resolve(updated.filter(p => p.recipientId === currentUser));
+    return Promise.resolve(
+      updated.filter((p) => p.recipientId === currentUser),
+    );
   },
   deleteAll() {
     localStorage.removeItem('notifications');
@@ -113,7 +116,7 @@ export const mockNotifications = {
 
     const db: Notification[] = localStorageDb.loadDB() || [];
 
-    return Promise.resolve(db.filter(p => p.recipientId === currentUser));
+    return Promise.resolve(db.filter((p) => p.recipientId === currentUser));
   },
   clearViewed() {
     if (!currentUser) {
@@ -123,7 +126,7 @@ export const mockNotifications = {
     const db: Notification[] = localStorageDb.loadDB() || [];
 
     const updated = db.filter(
-      n => n.status !== 'viewed' && n.recipientId === currentUser
+      (n) => n.status !== 'viewed' && n.recipientId === currentUser,
     );
 
     localStorageDb.saveDB(updated);

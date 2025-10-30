@@ -13,7 +13,7 @@ export type UserRegistrationRequest = Omit<
   'id' | 'subcategoriesWantToLearn'
 >;
 
-const mockUser: DbUser = {
+export const mockUser: DbUser = {
   email: 'user@example.com',
   password: 'password123',
   name: 'Иван Иванов',
@@ -24,7 +24,7 @@ const mockUser: DbUser = {
   images: [],
   location: '123',
   skillCanTeach: [{ id: 9, name: 'Англ', description: '' }],
-  id: 99999999999999999999999999,
+  id: 9999999999,
   subcategoriesWantToLearn: [],
 };
 
