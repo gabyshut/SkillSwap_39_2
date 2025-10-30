@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Modal } from '../modal/Modal';
-import { useSkill } from '../../../features/skillDraft/model/useSkill';
+import { Modal } from '../../../shared/ui/modal/Modal';
+// import { useSkill } from "../../../features/skillDraft/model/useSkill"; // сохраняем только описание — хук не нужен
 import styles from './SkillModal.module.css';
 import Button from '../Button/Button';
 
 const EditIcon = () => (
   <img
-    src='/assets/skills/edit.png'
-    alt='Редактировать'
-    width='24'
-    height='24'
+    src="/assets/skills/edit.png"
+    alt="Редактировать"
+    width="24"
+    height="24"
   />
 );
 
@@ -17,52 +17,75 @@ type SkillModalProps = {
   isOpen: boolean;
   onClose: () => void;
   onComplete?: () => void;
+
+  // новое: поднимаем только описание
+  onApplyDescription?: (description: string) => void;
+
+  prefill?: {
+    title: string;
+    description: string;
+    category: string;
+    subcategory: string;
+    imageURL: string[];
+  };
 };
 
 export const SkillModal: React.FC<SkillModalProps> = ({
   isOpen,
   onClose,
   onComplete,
+  onApplyDescription,
+  prefill,
 }) => {
-  const { skill, loading, loadSkill, saveSkill } = useSkill();
+  // const { saveSkill } = useSkill();
   const [isEditing, setIsEditing] = useState(false);
-  const [editedDescription, setEditedDescription] = useState('');
+  const [viewSkill, setViewSkill] = useState<null | {
+    title: string;
+    description: string;
+    category: string;
+    subcategory: string;
+    imageURL: string[];
+  }>(null);
 
   useEffect(() => {
-    if (isOpen) {
-      loadSkill().then(loadedSkill => {
-        if (loadedSkill) {
-          setEditedDescription(loadedSkill.description);
-        }
-      });
-      setIsEditing(false);
-    }
-  }, [isOpen, loadSkill]);
+    if (!isOpen) return;
+    setIsEditing(false);
 
-  const handleEditToggle = async () => {
+    const v = prefill ?? {
+      title: '',
+      description: '',
+      category: '',
+      subcategory: '',
+      imageURL: [],
+    };
+    setViewSkill({
+      title: v.title || '',
+      description: v.description || '',
+      category: v.category || '',
+      subcategory: v.subcategory || '',
+      imageURL: Array.isArray(v.imageURL) ? v.imageURL : [],
+    });
+  }, [isOpen, prefill]);
+
+  const handleEditToggle = () => {
+    if (!viewSkill) return;
+
     if (isEditing) {
-      if (skill) {
-        const success = await saveSkill({
-          ...skill,
-          description: editedDescription,
-        });
-        if (success) {
-          setIsEditing(false);
-        }
-      }
+      // применяем только описание наверх
+      onApplyDescription?.(viewSkill.description);
+      setIsEditing(false);
     } else {
       setIsEditing(true);
     }
   };
 
-  const handleComplete = () => {
+  const handleCompleteClick = () => {
+    if (isEditing) return; // не завершаем, если правки не применены
     onComplete?.();
     onClose();
   };
 
-  if (!skill) return null;
-  console.log('Skill data:', skill);
-  console.log('Image URLs:', skill.imageURL);
+  if (!isOpen || !viewSkill) return null;
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
@@ -74,70 +97,70 @@ export const SkillModal: React.FC<SkillModalProps> = ({
 
         <div className={styles.skillContent}>
           <div className={styles.skillLeftPart}>
-            <h2 className={styles.skillTitle}>{skill.title}</h2>
+            <h2 className={styles.skillTitle}>{viewSkill.title}</h2>
             <div className={styles.skillCategory}>
-              {skill.category} / {skill.subcategory}
+              {viewSkill.category} / {viewSkill.subcategory}
             </div>
 
             <div className={styles.skillDescriptionSection}>
               {isEditing ? (
                 <textarea
-                  value={editedDescription}
-                  onChange={e => setEditedDescription(e.target.value)}
+                  value={viewSkill.description}
+                  onChange={(e) =>
+                    setViewSkill({ ...viewSkill, description: e.target.value })
+                  }
                   className={styles.descriptionTextarea}
                   rows={6}
-                  placeholder='Опишите ваш навык...'
+                  placeholder="Опишите ваш навык..."
                 />
               ) : (
                 <div className={styles.descriptionText}>
-                  {skill.description}
+                  {viewSkill.description}
                 </div>
               )}
 
               <div className={styles.modalActions}>
                 <Button
                   endIcon={<EditIcon />}
-                  text={
-                    loading
-                      ? 'Сохранение...'
-                      : isEditing
-                        ? 'Применить'
-                        : 'Редактировать'
-                  }
+                  text={isEditing ? 'Применить' : 'Редактировать'}
                   onClick={handleEditToggle}
-                  disabled={loading}
                   color={isEditing ? 'primary' : 'secondary'}
                 />
 
                 <Button
-                  text='Готово'
-                  onClick={handleComplete}
-                  disabled={loading}
-                  color='primary'
+                  text="Готово"
+                  onClick={handleCompleteClick}
+                  color="primary"
+                  disabled={isEditing}
                 />
               </div>
             </div>
           </div>
+
           <div className={styles.imagesGrid}>
-            {skill.imageURL.slice(0, 4).map((imageUrl, index) => (
+            {viewSkill.imageURL.slice(0, 4).map((imageUrl, index) => (
               <div
                 key={index}
-                className={`${styles.imageItem} ${index === 3 && skill.imageURL.length > 4 ? styles.lastWithOverlay : ''}`}
+                className={`${styles.imageItem} ${
+                  index === 3 && viewSkill.imageURL.length > 4
+                    ? styles.lastWithOverlay
+                    : ''
+                }`}
               >
                 <img
                   src={imageUrl}
-                  alt={`${skill.title} ${index + 1}`}
-                  onError={e => {
+                  alt={`${viewSkill.title} ${index + 1}`}
+                  onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
-                />{' '}
-                {index === 4 - 1 && skill.imageURL.length > 4 && (
+                />
+                {index === 3 && viewSkill.imageURL.length > 4 && (
                   <div className={styles.imageOverlay}>
                     <span className={styles.imagesCount}>
-                      +{skill.imageURL.length - 4}
+                      +{viewSkill.imageURL.length - 4}
                     </span>
                   </div>
-                )}{' '}
+                )}
               </div>
             ))}
           </div>

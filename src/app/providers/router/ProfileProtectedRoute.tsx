@@ -1,17 +1,17 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuthContext } from '../auth/authProvider';
+import { useAuthContext } from '../auth/authProvider.tsx';
+import { ProfileMenu } from '../../../widgets/profile_menu/profile_menu.tsx';
 import { routes } from './routers';
-import { ProfileMenu } from '../../../pages/profile/components/profile_menu/profile_menu';
-import styles from './ProtectedRoute.module.css';
+import styles from './ProfileProtectedRoute.module.css';
 
-export function ProtectedRoute() {
+export function ProfileProtectedRoute() {
   const { user, loading } = useAuthContext();
 
   if (loading) return <div>Loading...</div>;
   if (!user) return <Navigate to={routes.auth.login} replace />;
 
   return (
-    <div className={styles.profile_nav}>
+    <div className={styles.container}>
       <ProfileMenu />
       <Outlet />
     </div>

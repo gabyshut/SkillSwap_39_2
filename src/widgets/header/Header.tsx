@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
-import headerStyles from "./Header.module.css";
-import { InputSearch } from "../../features/search/ui/SearchInput";
-import Button from "../../shared/ui/Button/Button";
-import SkillListPopup from "../../entities/skill/ui/skill-list-popup/SkillListPopup";
-import { AuthHeader } from "./AuthHeader";
-import { useNavigate } from "react-router-dom";
-import { useClickOutside } from "../../shared/hooks/useClickOutside";
-import { routes } from "../../app/providers/router/routers";
-import { useAuthContext } from "../../app/providers/auth/authProvider";
-import { useSearchParams } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import headerStyles from './Header.module.css';
+import { InputSearch } from '../../features/search/ui/SearchInput';
+import Button from '../../shared/ui/Button/Button';
+import SkillListPopup from '../../entities/skill/ui/skill-list-popup/SkillListPopup';
+import { AuthHeader } from './AuthHeader';
+import { useNavigate } from 'react-router-dom';
+import { useClickOutside } from '../../shared/hooks/useClickOutside';
+import { routes } from '../../app/providers/router/routers';
+import { useAuthContext } from '../../app/providers/auth/authProvider';
+import { useSearchParams } from 'react-router-dom';
 
 export const Header = () => {
   const navigate = useNavigate();
@@ -29,9 +29,9 @@ export const Header = () => {
 
   const handleSearchChange = (query: string) => {
     if (query) {
-      searchParams.set("search", query);
+      searchParams.set('search', query);
     } else {
-      searchParams.delete("search");
+      searchParams.delete('search');
     }
     setSearchParams(searchParams);
   };
@@ -39,15 +39,15 @@ export const Header = () => {
   /** Close select on ESC */
   useEffect(() => {
     const closeOnEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === 'Escape') {
         setIsSkillListOpen(false);
       }
     };
 
-    window.addEventListener("keydown", closeOnEsc);
+    window.addEventListener('keydown', closeOnEsc);
 
     return () => {
-      window.removeEventListener("keydown", closeOnEsc);
+      window.removeEventListener('keydown', closeOnEsc);
     };
   }, []);
 
@@ -55,7 +55,7 @@ export const Header = () => {
     <header className={headerStyles.header} ref={dropdownRef}>
       <div>
         <div className={headerStyles.logo}>
-          <a href="#" className="">
+          <a onClick={() => navigate('/')} className="">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="40"
@@ -69,8 +69,8 @@ export const Header = () => {
                 d="M20 10s.552 5.15 2.7 7.3C24.85 19.447 30 20 30 20s-5.15.552-7.3 2.7C20.553 24.85 20 30 20 30s-.552-5.15-2.7-7.3C15.15 20.553 10 20 10 20s5.15-.552 7.3-2.7C19.447 15.15 20 10 20 10Z"
               />
             </svg>
+            <span className={headerStyles.textLogo}>SkillSwap</span>
           </a>
-          <span className={headerStyles.textLogo}>SkillSwap</span>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ export const Header = () => {
                   viewBox="0 0 16 8"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  className={`${headerStyles.chevronDown} ${isSkillListOpen ? headerStyles.open : ""}`}
+                  className={`${headerStyles.chevronDown} ${isSkillListOpen ? headerStyles.open : ''}`}
                 >
                   <path
                     d="M8 7.93539C7.35391 7.93539 6.70782 7.68618 6.21863 7.197L0.20075 1.17912C-0.0669166 0.91145 -0.0669166 0.468416 0.20075 0.20075C0.468416 -0.0669166 0.911451 -0.0669166 1.17912 0.20075L7.197 6.21863C7.64003 6.66167 8.35997 6.66167 8.803 6.21863L14.8209 0.20075C15.0885 -0.0669166 15.5316 -0.0669166 15.7992 0.20075C16.0669 0.468416 16.0669 0.91145 15.7992 1.17912L9.78137 7.197C9.29218 7.68618 8.64609 7.93539 8 7.93539Z"
@@ -120,8 +120,9 @@ export const Header = () => {
             onOpenProfile={() => {
               setIsSkillListOpen(false);
             }}
-            onOpenNotifications={() => alert("Notification")}
-            onToggleTheme={() => alert("togge theme")}
+            onOpenLikes={() => navigate('/profile/favorites')}
+            onOpenNotifications={() => alert('Notification')}
+            onToggleTheme={() => alert('togge theme')}
           />
         </>
       ) : (
