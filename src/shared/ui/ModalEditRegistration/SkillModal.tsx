@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from "react";
-import { Modal } from "../../../shared/ui/modal/Modal";
+import React, { useState, useEffect } from 'react';
+import { Modal } from '../../../shared/ui/modal/Modal';
 // import { useSkill } from "../../../features/skillDraft/model/useSkill"; // сохраняем только описание — хук не нужен
-import styles from "./Modal.module.css";
-import Button from "../Button/Button";
+import styles from './SkillModal.module.css';
+import Button from '../Button/Button';
 
 const EditIcon = () => (
-  <img 
-    src="/assets/skills/edit.png" 
-    alt="Редактировать" 
-    width="24" 
-    height="24" 
+  <img
+    src="/assets/skills/edit.png"
+    alt="Редактировать"
+    width="24"
+    height="24"
   />
 );
 
@@ -52,17 +52,17 @@ export const SkillModal: React.FC<SkillModalProps> = ({
     setIsEditing(false);
 
     const v = prefill ?? {
-      title: "",
-      description: "",
-      category: "",
-      subcategory: "",
+      title: '',
+      description: '',
+      category: '',
+      subcategory: '',
       imageURL: [],
     };
     setViewSkill({
-      title: v.title || "",
-      description: v.description || "",
-      category: v.category || "",
-      subcategory: v.subcategory || "",
+      title: v.title || '',
+      description: v.description || '',
+      category: v.category || '',
+      subcategory: v.subcategory || '',
       imageURL: Array.isArray(v.imageURL) ? v.imageURL : [],
     });
   }, [isOpen, prefill]);
@@ -122,9 +122,9 @@ export const SkillModal: React.FC<SkillModalProps> = ({
               <div className={styles.modalActions}>
                 <Button
                   endIcon={<EditIcon />}
-                  text={isEditing ? "Применить" : "Редактировать"}
+                  text={isEditing ? 'Применить' : 'Редактировать'}
                   onClick={handleEditToggle}
-                  color={isEditing ? "primary" : "secondary"}
+                  color={isEditing ? 'primary' : 'secondary'}
                 />
 
                 <Button
@@ -144,14 +144,14 @@ export const SkillModal: React.FC<SkillModalProps> = ({
                 className={`${styles.imageItem} ${
                   index === 3 && viewSkill.imageURL.length > 4
                     ? styles.lastWithOverlay
-                    : ""
+                    : ''
                 }`}
               >
                 <img
                   src={imageUrl}
                   alt={`${viewSkill.title} ${index + 1}`}
                   onError={(e) => {
-                    e.currentTarget.style.display = "none";
+                    e.currentTarget.style.display = 'none';
                   }}
                 />
                 {index === 3 && viewSkill.imageURL.length > 4 && (

@@ -3,7 +3,7 @@ import { useAuth } from '../../../features/auth/model/useAuth';
 
 interface AuthContextValue {
   user: User | null;
-  login: (email: string, password: string) => void;
+  login: (email: string, password: string) => Promise<User>;
   logout: () => void;
   loading: boolean;
   error: string | null;

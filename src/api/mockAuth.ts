@@ -1,6 +1,6 @@
 import { LocalStorageDb } from './utilis/db';
 import { delay } from './utilis/delay';
-
+import { users } from '../../public/db/users.json';
 const STORAGE_KEY = 'mock_users';
 
 type DbUser = {
@@ -24,7 +24,7 @@ const mockUser: DbUser = {
   images: [],
   location: '123',
   skillCanTeach: [{ id: 9, name: 'Англ', description: '' }],
-  id: 1,
+  id: 99999999999999999999999999,
   subcategoriesWantToLearn: [],
 };
 
@@ -41,7 +41,7 @@ class UserService {
       ...mockUser,
     };
 
-    this.db.saveDB([newUser]);
+    this.db.saveDB([...users, newUser]);
 
     return this;
   }
@@ -56,7 +56,9 @@ class UserService {
   async login(email: string, password: string): Promise<User> {
     let users: DbUser[] = this.db.loadDB() || [];
 
-    const user = users.find(u => u.email === email && u.password === password);
+    const user = users.find(
+      (u) => u.email === email && u.password === password,
+    );
 
     return user ? delay(user) : Promise.reject('Неверный email или пароль');
   }
@@ -64,7 +66,7 @@ class UserService {
   async register(user: UserRegistrationRequest): Promise<User> {
     let users: DbUser[] = this.db.loadDB() || [];
 
-    if (users.some(u => u.email === user.email)) {
+    if (users.some((u) => u.email === user.email)) {
       return Promise.reject('Этот email уже используется');
     }
 
@@ -81,21 +83,10 @@ class UserService {
     return delay(newUser);
   }
 
-  isAuthenticated(token: string): boolean {
-    let users: DbUser[] = this.db.loadDB() || [];
-    return !!users.find(u => u.token === token);
-  }
-
-  getCurrentUser(token?: string): DbUser | null {
-    let users: DbUser[] = this.db.loadDB() || [];
-    if (!token) return null;
-    return users.find(u => u.token === token) || null;
-  }
-
   getUserById(id: number): DbUser | null {
     let users: DbUser[] = this.db.loadDB() || [];
 
-    return users.find(u => u.id === id) || null;
+    return users.find((u) => u.id === id) || null;
   }
 
   async logout(): Promise<void> {
@@ -103,9 +94,15 @@ class UserService {
     await delay(100);
   }
 
-  readUsers() {
+  readUsers(): Record<number, DbUser> {
     let users: DbUser[] = this.db.loadDB() || [];
-    return users;
+    return users.reduce(
+      (acc, user) => {
+        acc[user.id] = user;
+        return acc;
+      },
+      {} as Record<number, DbUser>,
+    );
   }
 
   writeUsers(users: DbUser[]) {

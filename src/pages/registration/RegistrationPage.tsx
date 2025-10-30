@@ -5,7 +5,7 @@ import { RegistrationStepSecond } from './RegistrationStepSecond/RegistrationSte
 import { RegistrationStepThird } from './RegistrationStepThird/RegistrationStepThird';
 import { RegistrationLayout } from './ui/RegistrationLayout';
 import type { SkillDraft } from '../../types/registration';
-import { SkillModal } from '../../shared/ui/ModalEditRegistration/Modal';
+import { SkillModal } from '../../shared/ui/ModalEditRegistration/SkillModal';
 import { useSkill } from '../../features/skillDraft/model/useSkill';
 import { useAuthContext } from '../../app/providers/auth/authProvider';
 import { mockAuth } from '../../api/mockAuth';

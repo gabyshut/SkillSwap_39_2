@@ -1,12 +1,5 @@
-import { ProfileInfo } from "./components/profile-info/profile-info.tsx";
-import style from "./Profile.module.css";
+import { ProfileInfo } from './components/profile-info/profile-info.tsx';
 
 export default function ProfilePage() {
-  return (
-    <>
-      <div className={style.profile_page}>
-        <ProfileInfo />
-      </div>
-    </>
-  );
+  return <ProfileInfo />;
 }

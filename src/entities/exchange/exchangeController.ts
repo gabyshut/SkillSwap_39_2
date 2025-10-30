@@ -5,8 +5,37 @@ import {
   type Exchange,
 } from '../../api/mockExchange';
 import { mockNotifications } from '../../api/mockNotification';
+import { userModel } from '../../features/auth/register-wizard/userModel';
 
-export const ExchangeController = {
+export type ExchangeControllerResponse = Exchange & {
+  proposer: User;
+  recipient: User;
+};
+
+export const exchangeController = {
+  /**
+   * Get All exchanges
+   */
+
+  async getAll(): Promise<ExchangeControllerResponse[]> {
+    let exchanges: Exchange[];
+    try {
+      const result = await mockExchange.getAll();
+      exchanges = [...result];
+    } catch (error) {
+      return Promise.reject('cant get exchanges');
+    }
+    const users = await mockAuth.readUsers();
+
+    const excWithUserData = exchanges.map(el => {
+      return {
+        ...el,
+        proposer: users[el.proposerId],
+        recipient: users[el.recipientId],
+      };
+    });
+    return Promise.resolve(excWithUserData);
+  },
   /**
    * Create a new exchange and notify the recipient
    */
@@ -15,12 +44,13 @@ export const ExchangeController = {
     try {
       exchange = await mockExchange.post(req);
     } catch (error) {
-      throw new Error('cant create exchange:');
+      return Promise.reject('cant create exchange:');
     }
 
-    const user = mockAuth.getCurrentUser();
+    const user = userModel.getCurrent();
+
     if (!user) {
-      throw new Error('no user found');
+      return Promise.reject('no user found');
     }
     await mockNotifications.post({
       type: 'OFFER',
