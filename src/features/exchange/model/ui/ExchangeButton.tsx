@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useExchangeRequest } from '../useExchangeRequest';
 import './ExchangeButton.css';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { routes } from '../../../../app/providers/router/routers';
 import Button from '../../../../shared/ui/Button/Button';
 import { StatusModal } from '../../../../shared/ui/modal/StatusModal';
@@ -18,13 +18,15 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
   fromUserId,
 }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+
   const { createExchangeRequest, checkDuplicateRequest } = useExchangeRequest();
   const [hasBeenCreated, setHasBeenCreated] = useState(false);
   const [isStatusModalOpen, setStatusModalOpen] = useState(false);
 
   const handleClick = async () => {
     if (!fromUserId) {
-      navigate(routes.auth.login);
+      navigate(routes.auth.login, { state: { from: location.pathname } });
     }
 
     try {
@@ -36,7 +38,7 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
       }
     } catch (e) {
       if (e === 'Пользователь не авторизован') {
-        navigate(routes.auth.login);
+        navigate(routes.auth.login, { state: { from: location.pathname } });
         return;
       }
       if (e === 'Такая заявка уже существует') {

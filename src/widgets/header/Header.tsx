@@ -4,7 +4,7 @@ import { InputSearch } from '../../features/search/ui/SearchInput';
 import Button from '../../shared/ui/Button/Button';
 import SkillListPopup from '../../entities/skill/ui/skill-list-popup/SkillListPopup';
 import { AuthHeader } from './AuthHeader';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useClickOutside } from '../../shared/hooks/useClickOutside';
 import { routes } from '../../app/providers/router/routers';
 import { useAuthContext } from '../../app/providers/auth/authProvider';
@@ -12,6 +12,7 @@ import { useSearchParams } from 'react-router-dom';
 
 export const Header = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [isSkillListOpen, setIsSkillListOpen] = useState(false);
 
@@ -146,7 +147,11 @@ export const Header = () => {
 
           <div className={headerStyles.button}>
             <Button
-              onClick={() => navigate(routes.auth.login)}
+              onClick={() =>
+                navigate(routes.auth.login, {
+                  state: { from: location.pathname },
+                })
+              }
               text="Войти"
               color="secondary"
             />

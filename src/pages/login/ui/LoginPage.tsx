@@ -1,38 +1,40 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import styles from "./LoginPage.module.css";
-import { FormInput } from "../../../shared/ui/form-input/form-input";
+import React, { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import styles from './LoginPage.module.css';
+import { FormInput } from '../../../shared/ui/form-input/form-input';
 import {
   validateEmail,
   validatePassword,
-} from "../../../shared/utils/validators";
-import { ModalFull } from "./ModalFull";
-import { useAuthContext } from "../../../app/providers/auth/authProvider";
-import { routes } from "../../../app/providers/router/routers";
+} from '../../../shared/utils/validators';
+import { ModalFull } from './ModalFull';
+import { useAuthContext } from '../../../app/providers/auth/authProvider';
+import { routes } from '../../../app/providers/router/routers';
 interface Props {
   onClose?: () => void;
 }
 
 const LoginPage: React.FC<Props> = ({ onClose }) => {
   const [isOpen, setIsOpen] = useState(true);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
-    {}
+    {},
   );
-  const { login, user } = useAuthContext();
+  const { login } = useAuthContext();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as { from?: string })?.from || '/catalog';
 
   const handleClose = () => {
     setIsOpen(false);
     if (onClose) {
       onClose();
     } else {
-      navigate("/catalog");
+      navigate('/catalog');
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const emailError = validateEmail(email);
@@ -46,17 +48,17 @@ const LoginPage: React.FC<Props> = ({ onClose }) => {
       return;
     }
 
-    login(email, password);
-
-    setErrors({});
-    console.log("✅ Email:", email, "Password:", password);
-  };
-
-  useEffect(() => {
-    if (user) {
-      navigate(routes.home);
+    try {
+      const res = await login(email, password);
+      if (res.id) {
+        navigate(from, { replace: true });
+      }
+    } catch (error) {
+      alert('Неверный пароль или логин');
     }
-  }, [user]);
+
+    console.log('✅ Email:', email, 'Password:', password);
+  };
 
   return (
     <ModalFull isOpen={isOpen} onClose={handleClose}>
@@ -170,7 +172,7 @@ const LoginPage: React.FC<Props> = ({ onClose }) => {
           <span
             onClick={() => navigate(routes.auth.register)}
             className={styles.registerLink}
-            style={{ cursor: "pointer" }}
+            style={{ cursor: 'pointer' }}
           >
             Зарегистрироваться
           </span>

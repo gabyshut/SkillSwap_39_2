@@ -24,7 +24,7 @@ const mockUser: DbUser = {
   images: [],
   location: '123',
   skillCanTeach: [{ id: 9, name: 'Англ', description: '' }],
-  id: 1,
+  id: 99999999999999999999999999,
   subcategoriesWantToLearn: [],
 };
 
@@ -56,7 +56,9 @@ class UserService {
   async login(email: string, password: string): Promise<User> {
     let users: DbUser[] = this.db.loadDB() || [];
 
-    const user = users.find(u => u.email === email && u.password === password);
+    const user = users.find(
+      (u) => u.email === email && u.password === password,
+    );
 
     return user ? delay(user) : Promise.reject('Неверный email или пароль');
   }
@@ -64,7 +66,7 @@ class UserService {
   async register(user: UserRegistrationRequest): Promise<User> {
     let users: DbUser[] = this.db.loadDB() || [];
 
-    if (users.some(u => u.email === user.email)) {
+    if (users.some((u) => u.email === user.email)) {
       return Promise.reject('Этот email уже используется');
     }
 
@@ -84,7 +86,7 @@ class UserService {
   getUserById(id: number): DbUser | null {
     let users: DbUser[] = this.db.loadDB() || [];
 
-    return users.find(u => u.id === id) || null;
+    return users.find((u) => u.id === id) || null;
   }
 
   async logout(): Promise<void> {
@@ -99,7 +101,7 @@ class UserService {
         acc[user.id] = user;
         return acc;
       },
-      {} as Record<number, DbUser>
+      {} as Record<number, DbUser>,
     );
   }
 

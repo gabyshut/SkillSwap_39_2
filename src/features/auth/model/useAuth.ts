@@ -26,19 +26,24 @@ export const useAuth = () => {
     }
   }
 
-  const handleLogin = useCallback(async (email: string, password: string) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await mockAuth.login(email, password);
-      setUser(res);
-      userModel.setCurrent(res);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Ошибка авторизации');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const handleLogin = useCallback(
+    async (email: string, password: string): Promise<User> => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await mockAuth.login(email, password);
+        setUser(res);
+        userModel.setCurrent(res);
+        return Promise.resolve(res);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Ошибка авторизации');
+        return Promise.reject(err);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [],
+  );
 
   const handleRegister = useCallback(async (user: UserRegistrationRequest) => {
     setLoading(true);
