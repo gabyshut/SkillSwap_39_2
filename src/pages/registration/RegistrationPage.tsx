@@ -4,13 +4,14 @@ import { RegistrationStepFirst } from './RegistrationStepFirst/RegistrationStepF
 import { RegistrationStepSecond } from './RegistrationStepSecond/RegistrationStepSecond';
 import { RegistrationStepThird } from './RegistrationStepThird/RegistrationStepThird';
 import { RegistrationLayout } from './ui/RegistrationLayout';
-import { userModel } from '../../features/auth/register-wizard/userModel';
 import type { SkillDraft } from '../../types/registration';
 import { SkillModal } from '../../shared/ui/ModalEditRegistration/Modal';
 import { useSkill } from '../../features/skillDraft/model/useSkill';
-import { StatusModal } from '../../shared/ui/modal/StatusModal';
+import { useAuthContext } from '../../app/providers/auth/authProvider';
+import { mockAuth } from '../../api/mockAuth';
+import { userModel } from '../../features/auth/register-wizard/userModel';
+import { setUserLocalStorage } from '../../shared/utils/getDataLocalStorage';
 
-// Тип формы регистрации
 type RegistrationForm = {
   email: string;
   password: string;
@@ -25,6 +26,7 @@ export default function RegistrationPage() {
   const [step, setStep] = useState(1);
   const navigate = useNavigate();
   const { saveSkill } = useSkill();
+  const { login } = useAuthContext();
 
   const [formData, setFormData] = useState<RegistrationForm>({
     email: '',
@@ -43,119 +45,129 @@ export default function RegistrationPage() {
   });
 
   const [isSkillModalOpen, setSkillModalOpen] = useState(false);
-  const [isStatusModalOpen, setStatusModalOpen] = useState(false);
 
   const handleChange = (field: string, value: string | string[]) => {
     if (field.startsWith('skillCanTeach.')) {
       const key = field.split('.')[1] as keyof SkillDraft;
       setFormData((prev) => ({
         ...prev,
-        skillCanTeach: {
-          ...prev.skillCanTeach,
-          [key]: value,
-        },
-      }));
-    } else if (field === 'skillCategory') {
-      setFormData((prev) => ({
-        ...prev,
-        skillCanTeach: {
-          ...prev.skillCanTeach,
-          category: value as string,
-        },
-      }));
-    } else if (field === 'skillSubcategory') {
-      setFormData((prev) => ({
-        ...prev,
-        skillCanTeach: {
-          ...prev.skillCanTeach,
-          subcategory: value as string,
-        },
+        skillCanTeach: { ...prev.skillCanTeach, [key]: value },
       }));
     } else {
-      setFormData((prev) => ({
-        ...prev,
-        [field]: value,
-      }));
+      setFormData((prev) => ({ ...prev, [field]: value }));
     }
+  };
+
+  
+  const handleSkillDescriptionApply = (nextDescription: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      skillCanTeach: {
+        ...prev.skillCanTeach,
+        description: nextDescription,
+      },
+    }));
   };
 
   const handleNext = async () => {
     if (step === 3) {
       await saveSkill(formData.skillCanTeach);
-      setSkillModalOpen(true);
+      setSkillModalOpen(true); 
     } else {
-      setStep((prev) => prev + 1);
+      setStep((p) => p + 1);
     }
   };
 
-  const handleBack = () => setStep((prev) => prev - 1);
+  const handleBack = () => setStep((p) => p - 1);
+  const handleSkillModalClose = () => setSkillModalOpen(false);
 
-  const handleSkillModalClose = () => {
-    setSkillModalOpen(false);
-  };
-
-  const handleComplete = () => {
-    const skill: Category = {
-      id: Date.now(),
-      name: formData.skillCanTeach.title,
-    };
-
-    const newUser: User = {
-      id: Date.now(),
+  const handleComplete = async () => {
+  
+    await mockAuth.register({
       email: formData.email,
-      avatarUrl: '',
+      password: formData.password,
+      token: '',
       name: formData.name,
+      avatarUrl: '',
       location: formData.city,
       age: formData.birthday,
       gender: formData.gender as 'Мужской' | 'Женский',
       about: formData.skillCanTeach.description,
-      skillCanTeach: [skill],
+      skillCanTeach: [{ id: Date.now(), name: formData.skillCanTeach.title }],
       images: formData.skillCanTeach.imageURL,
-      subcategoriesWantToLearn: [],
-    };
+    });
 
-    userModel.add(newUser);
-    userModel.setCurrent(newUser);
+    
+    await login(formData.email, formData.password);
 
+   
+    try {
+      const users = (mockAuth as any).readUsers?.() as any[] | undefined;
+      const me = users?.find((u) => u?.email === formData.email);
+      if (me) {
+        const all = userModel.getAll();
+        if (!all.some((u) => u.email === me.email)) {
+          userModel.add(me as unknown as User);
+        }
+        userModel.setCurrent(me as unknown as User);
+      }
+    } catch {}
+
+    
+    const birth = formData.birthday
+      ? (() => {
+          const parts = formData.birthday.split('.');
+          if (parts.length === 3) {
+            const [dd, mm, yyyy] = parts;
+            const d = new Date(Number(yyyy), Number(mm) - 1, Number(dd));
+            return isNaN(d.getTime()) ? null : d;
+          }
+          const d = new Date(formData.birthday);
+          return isNaN(d.getTime()) ? null : d;
+        })()
+      : null;
+
+    setUserLocalStorage({
+      id: String(Date.now()),
+      email: formData.email,
+      password: formData.password,
+      name: formData.name,
+      birthDay: birth,
+      gender: formData.gender,
+      location: formData.city,
+      description: formData.skillCanTeach.description,
+      avatarUrl: formData.skillCanTeach.imageURL?.[0] || '',
+    });
+
+   
     setSkillModalOpen(false);
-    setStatusModalOpen(true); // открываем StatusModal
+    navigate('/', { replace: true });
   };
 
-  const handleStatusModalClose = () => {
-    setStatusModalOpen(false);
-    navigate('/catalog'); // после закрытия переходим в каталог
-  };
-
-  const existingUsers = userModel.getAll();
-  const existingEmails = existingUsers.map((u) => u.email);
-
-  const rightContent = [
+  const right = [
     {
       image: '../../../public/assets/registration/registration1.svg',
       title: 'Добро пожаловать в SkillSwap!',
-      subtitle:
-        'Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми',
+      subtitle: 'Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми',
     },
     {
       image: '../../../public/assets/registration/registration2.svg',
       title: 'Расскажите о себе',
-      subtitle:
-        'Добавьте немного информации, чтобы пользователи могли вас найти',
+      subtitle: 'Добавьте немного информации, чтобы пользователи могли вас найти',
     },
     {
       image: '../../public/assets/registration/registration3.svg',
       title: 'Укажите, чем вы готовы поделиться',
-      subtitle:
-        'Так другие люди смогут увидеть ваши предложения и предложить вам обмен!',
+      subtitle: 'Так другие люди смогут увидеть ваши предложения и предложить вам обмен!',
     },
   ];
 
-  const leftContent = [
+  const left = [
     <RegistrationStepFirst
       key="step1"
       email={formData.email}
       password={formData.password}
-      existingEmails={existingEmails}
+      existingEmails={[]}
       onChange={handleChange}
       onNext={handleNext}
     />,
@@ -171,14 +183,13 @@ export default function RegistrationPage() {
       onNext={handleNext}
       onBack={handleBack}
     />,
-
     <RegistrationStepThird
       key="step3"
       skillTitle={formData.skillCanTeach.title}
       skillCategory={formData.skillCanTeach.category}
       skillSubcategory={formData.skillCanTeach.subcategory}
       skillDescription={formData.skillCanTeach.description}
-      onChange={handleChange}
+      onChange={(field, value) => handleChange(field, value)}
       onNext={handleNext}
       onBack={handleBack}
     />,
@@ -188,22 +199,23 @@ export default function RegistrationPage() {
     <>
       <RegistrationLayout
         title={`Шаг ${step} из 3`}
-        onClose={() => navigate('/catalog')}
-        left={leftContent[step - 1]}
-        right={rightContent[step - 1]}
+        left={left[step - 1]}
+        right={right[step - 1]}
+        onClose={() => navigate(-1)}
       />
 
       <SkillModal
         isOpen={isSkillModalOpen}
         onClose={handleSkillModalClose}
         onComplete={handleComplete}
-      />
-
-      <StatusModal
-        isOpen={isStatusModalOpen}
-        onClose={handleStatusModalClose}
-        type="success"
-        onButtonClick={handleStatusModalClose}
+        onApplyDescription={handleSkillDescriptionApply}
+        prefill={{
+          title: formData.skillCanTeach.title,
+          description: formData.skillCanTeach.description,
+          category: formData.skillCanTeach.category,
+          subcategory: formData.skillCanTeach.subcategory,
+          imageURL: Array.isArray(formData.skillCanTeach.imageURL) ? formData.skillCanTeach.imageURL : [],
+        }}
       />
     </>
   );

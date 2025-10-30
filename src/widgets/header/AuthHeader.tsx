@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import styles from "./AuthHeader.module.css";
 import Notifications from "../notification/Notifications";
 import { useClickOutside } from "../../shared/hooks/useClickOutside";
