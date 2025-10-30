@@ -1,13 +1,13 @@
 import styles from './ListingCard.module.css';
-import { LikeButton } from '../../shared/ui/like-button/likeButton.tsx';
-import { SkillTag } from '../../shared/ui/skill-tag/skillTag.tsx';
-import Button from '../../shared/ui/Button/Button.tsx';
-import React from 'react';
-import { tagColors } from '../../shared/lib/constants/constants.ts';
-import { findSkillBySubcategoryId } from '../../shared/utils/findSkillBySubcategoryID.ts';
-import skillsData from '../../public/db/skills.json';
-import { useNavigate } from 'react-router-dom';
-import { routes } from '../../app/providers/router/routers.tsx';
+import { LikeButton } from "../../shared/ui/like-button/likeButton.tsx";
+import { SkillTag } from "../../shared/ui/skill-tag/skillTag.tsx";
+import Button from "../../shared/ui/Button/Button.tsx";
+import React from "react";
+import { tagColors } from "../../shared/lib/constants/constants.ts";
+import { findSkillBySubcategoryId } from "../../shared/utils/findSkillBySubcategoryID.ts";
+import skillsData from "../../public/db/skills.json";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../app/providers/router/routers.tsx";
 
 type ListingCardProps = {
   userId: number;
@@ -31,7 +31,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
   age,
   skillCanTeach = [],
   subcategoriesWantToLearn = [],
-  description = '',
+  description = "",
   inSkillPage = false,
 }: ListingCardProps) => {
   const navigate = useNavigate();
@@ -42,7 +42,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
         <img
           className={styles.userImage}
           src={avatarUrl}
-          alt='Аватар пользователя'
+          alt="Аватар пользователя"
         />
         <div className={styles.userDescription}>
           <h3>{name}</h3>
@@ -67,7 +67,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
                         tagColors[
                           findSkillBySubcategoryId(skillsData.skills, id)?.id ??
                             id
-                        ] || 'var(--tag-plus)'
+                        ] || "var(--tag-plus)"
                       }
                     />
                   </li>
@@ -80,7 +80,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
                         tagColors[
                           findSkillBySubcategoryId(skillsData.skills, id)?.id ??
                             id
-                        ] || 'var(--tag-plus)'
+                        ] || "var(--tag-plus)"
                       }
                     />
                   </li>
@@ -89,7 +89,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
               <li>
                 <SkillTag
                   label={`+${skillCanTeach.length - 2}`}
-                  backgroundColor={'var(--tag-plus)'}
+                  backgroundColor={"var(--tag-plus)"}
                 />
               </li>
             )}
@@ -107,7 +107,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
                         tagColors[
                           findSkillBySubcategoryId(skillsData.skills, id)?.id ??
                             id
-                        ] || 'var(--tag-plus)'
+                        ] || "var(--tag-plus)"
                       }
                     />
                   </li>
@@ -120,7 +120,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
                         tagColors[
                           findSkillBySubcategoryId(skillsData.skills, id)?.id ??
                             id
-                        ] || 'var(--tag-plus)'
+                        ] || "var(--tag-plus)"
                       }
                     />
                   </li>
@@ -129,7 +129,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({
               <li>
                 <SkillTag
                   label={`+${subcategoriesWantToLearn.length - 2}`}
-                  backgroundColor={'var(--tag-plus)'}
+                  backgroundColor={"var(--tag-plus)"}
                 />
               </li>
             )}
@@ -141,8 +141,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({
           <LikeButton userId={userId} />
           <Button
             className={styles.button}
-            onClick={() => navigate(routes.users(`${userId}`))}
-            text={'Подробнее'}
+            onClick={() => navigate(routes.skills(`${skillCanTeach[0]?.id}`))}
+            text={"Подробнее"}
           />
         </>
       )}

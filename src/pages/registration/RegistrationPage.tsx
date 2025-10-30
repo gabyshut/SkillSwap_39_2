@@ -72,7 +72,7 @@ export default function RegistrationPage() {
         },
       }));
     } else {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         [field]: value,
       }));
@@ -84,11 +84,11 @@ export default function RegistrationPage() {
       await saveSkill(formData.skillCanTeach);
       setSkillModalOpen(true);
     } else {
-      setStep(prev => prev + 1);
+      setStep((prev) => prev + 1);
     }
   };
 
-  const handleBack = () => setStep(prev => prev - 1);
+  const handleBack = () => setStep((prev) => prev - 1);
 
   const handleSkillModalClose = () => {
     setSkillModalOpen(false);
@@ -127,7 +127,7 @@ export default function RegistrationPage() {
   };
 
   const existingUsers = userModel.getAll();
-  const existingEmails = existingUsers.map(u => u.email);
+  const existingEmails = existingUsers.map((u) => u.email);
 
   const rightContent = [
     {
@@ -152,7 +152,7 @@ export default function RegistrationPage() {
 
   const leftContent = [
     <RegistrationStepFirst
-      key='step1'
+      key="step1"
       email={formData.email}
       password={formData.password}
       existingEmails={existingEmails}
@@ -160,7 +160,7 @@ export default function RegistrationPage() {
       onNext={handleNext}
     />,
     <RegistrationStepSecond
-      key='step2'
+      key="step2"
       name={formData.name}
       birthday={formData.birthday}
       gender={formData.gender}
@@ -173,7 +173,7 @@ export default function RegistrationPage() {
     />,
 
     <RegistrationStepThird
-      key='step3'
+      key="step3"
       skillTitle={formData.skillCanTeach.title}
       skillCategory={formData.skillCanTeach.category}
       skillSubcategory={formData.skillCanTeach.subcategory}
@@ -202,7 +202,7 @@ export default function RegistrationPage() {
       <StatusModal
         isOpen={isStatusModalOpen}
         onClose={handleStatusModalClose}
-        type='success'
+        type="success"
         onButtonClick={handleStatusModalClose}
       />
     </>

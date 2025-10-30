@@ -1,6 +1,6 @@
 import { LocalStorageDb } from './utilis/db';
 import { delay } from './utilis/delay';
-import { users } from '../../public/db/users.json';
+
 const STORAGE_KEY = 'mock_users';
 
 type DbUser = {
@@ -41,7 +41,7 @@ class UserService {
       ...mockUser,
     };
 
-    this.db.saveDB([...users, newUser]);
+    this.db.saveDB([newUser]);
 
     return this;
   }
@@ -81,6 +81,17 @@ class UserService {
     return delay(newUser);
   }
 
+  isAuthenticated(token: string): boolean {
+    let users: DbUser[] = this.db.loadDB() || [];
+    return !!users.find(u => u.token === token);
+  }
+
+  getCurrentUser(token?: string): DbUser | null {
+    let users: DbUser[] = this.db.loadDB() || [];
+    if (!token) return null;
+    return users.find(u => u.token === token) || null;
+  }
+
   getUserById(id: number): DbUser | null {
     let users: DbUser[] = this.db.loadDB() || [];
 
@@ -92,15 +103,9 @@ class UserService {
     await delay(100);
   }
 
-  readUsers(): Record<number, DbUser> {
+  readUsers() {
     let users: DbUser[] = this.db.loadDB() || [];
-    return users.reduce(
-      (acc, user) => {
-        acc[user.id] = user;
-        return acc;
-      },
-      {} as Record<number, DbUser>
-    );
+    return users;
   }
 
   writeUsers(users: DbUser[]) {
