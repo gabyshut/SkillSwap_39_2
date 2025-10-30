@@ -12,14 +12,6 @@ import {
 import { convertFileToBase64 } from '../../../../shared/utils/convertFileToBase64.ts'
 import { DayPickerUI } from '../../../../shared/ui/date-picker/date-picker.tsx'
 
-import { Dropdown } from '../../../../shared/ui/Dropdown/Dropdown'
-import genderAndCityData from '../../../../public/db/filtersParametrs.json'
-const genderOptions = genderAndCityData.gender.map((item) => item.name)
-const cityOptions = genderAndCityData.city.map((item) => item.name)
-
-// важно: обновляем того же пользователя, которого читает Header
-import { userModel } from '../../../../features/auth/register-wizard/userModel'
-
 import * as yup from 'yup'
 import { Controller, type SubmitHandler, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
@@ -51,15 +43,8 @@ const schema: yup.ObjectSchema<FormValues> = yup.object({
 
 export const ProfileInfo = () => {
   const user = getUserLocalStorage()
-  const currentAuthUser = userModel.getCurrent()
-
   const fileRef = useRef<HTMLInputElement | null>(null)
-  const initialAvatar =
-    (currentAuthUser?.avatarUrl ||
-      (currentAuthUser as any)?.avatar ||
-      user?.avatarUrl ||
-      defaultUserIcon) as string
-
+  const initialAvatar = user?.avatarUrl || defaultUserIcon
   const [avatar, setAvatar] = useState<string>(initialAvatar)
   const [showChangePasswordField, setChangePasswordField] = useState(false)
 
@@ -87,19 +72,9 @@ export const ProfileInfo = () => {
     defaultValues: buildDefaultValues(user),
   })
 
-  const syncAuthUser = (patch: Partial<User>) => {
-    const prev = userModel.getCurrent()
-    if (prev) {
-      userModel.setCurrent({ ...prev, ...patch } as User)
-    }
-  }
-
   const onSubmit: SubmitHandler<FormValues> = data => {
     try {
-      // обновляем профиль, который храните отдельно
       updateUserInStorage({ ...user, ...data, avatarUrl: avatar })
-      // и того же пользователя, которого читает Header
-      syncAuthUser({ avatarUrl: avatar } as Partial<User>)
       console.log('Сохранено:', data)
     } catch (error) {
       console.error('Ошибка при сохранении данных:', error)
@@ -112,10 +87,6 @@ export const ProfileInfo = () => {
     const base64 = await convertFileToBase64(file)
     setAvatar(base64)
     setValue('avatarUrl', base64)
-
-    // сразу синхронизируем и локальный профиль, и currentUser для хедера
-    updateUserInStorage({ ...user, avatarUrl: base64 })
-    syncAuthUser({ avatarUrl: base64 } as Partial<User>)
   }
 
   return (
@@ -196,13 +167,14 @@ export const ProfileInfo = () => {
             <Controller
               control={control}
               name="gender"
-              render={({ field }) => (
-                <Dropdown
-                  options={genderOptions}
-                  placeholder="Не указан"
-                  value={field.value ? [field.value] : []}
-                  onChange={(selected) => field.onChange(selected?.[0] || '')}
-                  multiple={false}
+              render={({ field, fieldState }) => (
+                <FormInput
+                  placeholder="Здесь Select выбора пола"
+                  {...field}
+                  error={!!fieldState.error}
+                  helperText={
+                    fieldState.isTouched ? fieldState.error?.message : ''
+                  }
                 />
               )}
             />
@@ -213,13 +185,14 @@ export const ProfileInfo = () => {
           <Controller
             control={control}
             name="location"
-            render={({ field }) => (
-              <Dropdown
-                options={cityOptions}
-                placeholder="Не указан"
-                value={field.value ? [field.value] : []}
-                onChange={(selected) => field.onChange(selected?.[0] || '')}
-                multiple={false}
+            render={({ field, fieldState }) => (
+              <FormInput
+                placeholder="Здесь Select выбора города"
+                {...field}
+                error={!!fieldState.error}
+                helperText={
+                  fieldState.isTouched ? fieldState.error?.message : ''
+                }
               />
             )}
           />
@@ -246,7 +219,6 @@ export const ProfileInfo = () => {
           type={'submit'}
         />
       </form>
-
       <div className={style.card}>
         <img src={avatar} alt="Аватар пользователя" className={style.avatar} />
         <IconEditGallery
