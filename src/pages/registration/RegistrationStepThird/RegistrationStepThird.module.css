@@ -17,6 +17,8 @@
   box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: 460px;
+  max-width: 436px;
+  margin: 50px 60px;
 }
 
 .change_password {
@@ -75,6 +77,14 @@
 }
 
 .buttons {
-    display: flex;
-    gap: 20px;
+  display: flex;
+  gap: 20px;
+  flex-grow: 1;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.buttons > * {
+  flex: 1;
+  justify-content: center;
 }

@@ -6,7 +6,7 @@ import { RegistrationStepThird } from './RegistrationStepThird/RegistrationStepT
 import { RegistrationLayout } from './ui/RegistrationLayout';
 import { userModel } from '../../features/auth/register-wizard/userModel';
 import type { SkillDraft } from '../../types/registration';
-import { SkillModal } from '../../shared/ui/ModalEditRegistration/SkillModal';
+import { SkillModal } from '../../shared/ui/ModalEditRegistration/Modal';
 import { useSkill } from '../../features/skillDraft/model/useSkill';
 import { StatusModal } from '../../shared/ui/modal/StatusModal';
 
@@ -48,11 +48,27 @@ export default function RegistrationPage() {
   const handleChange = (field: string, value: string | string[]) => {
     if (field.startsWith('skillCanTeach.')) {
       const key = field.split('.')[1] as keyof SkillDraft;
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
         skillCanTeach: {
           ...prev.skillCanTeach,
           [key]: value,
+        },
+      }));
+    } else if (field === 'skillCategory') {
+      setFormData((prev) => ({
+        ...prev,
+        skillCanTeach: {
+          ...prev.skillCanTeach,
+          category: value as string,
+        },
+      }));
+    } else if (field === 'skillSubcategory') {
+      setFormData((prev) => ({
+        ...prev,
+        skillCanTeach: {
+          ...prev.skillCanTeach,
+          subcategory: value as string,
         },
       }));
     } else {
@@ -155,6 +171,7 @@ export default function RegistrationPage() {
       onNext={handleNext}
       onBack={handleBack}
     />,
+
     <RegistrationStepThird
       key='step3'
       skillTitle={formData.skillCanTeach.title}
