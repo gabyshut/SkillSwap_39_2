@@ -11,11 +11,11 @@ export const routes = {
   },
 
   auth: {
-    register: '/auth/register',
-    login: '/auth/login',
+    register: "/auth/register",
+    login: "/auth/login",
   },
 
-  errorpage: '*',
+  errorpage: "*",
 } as const;
 
 export const legacy = {
