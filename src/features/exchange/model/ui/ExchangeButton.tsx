@@ -4,6 +4,7 @@ import './ExchangeButton.css';
 import { useNavigate } from 'react-router-dom';
 import { routes } from '../../../../app/providers/router/routers';
 import Button from '../../../../shared/ui/Button/Button';
+import { StatusModal } from '../../../../shared/ui/modal/StatusModal';
 
 interface ExchangeButtonProps {
   toUserId: number;
@@ -19,6 +20,7 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
   const navigate = useNavigate();
   const { createExchangeRequest, checkDuplicateRequest } = useExchangeRequest();
   const [hasBeenCreated, setHasBeenCreated] = useState(true);
+  const [isStatusModalOpen, setStatusModalOpen] = useState(false);
 
   const handleClick = async () => {
     if (!fromUserId) {
@@ -30,7 +32,7 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
 
       setHasBeenCreated(hasBeenCreated);
       if (hasBeenCreated) {
-        alert('Заявка на обмен успешно отправлена!');
+        setStatusModalOpen(true);
       }
     } catch (e) {
       if (e === 'Пользователь не авторизован') {
@@ -60,6 +62,13 @@ const ExchangeButton: React.FC<ExchangeButtonProps> = ({
         className='exchange-button'
         disabled={hasBeenCreated}
         text={hasBeenCreated ? 'Обмен предложен' : 'Предложить обмен'}
+      />
+
+      <StatusModal
+        isOpen={isStatusModalOpen}
+        onClose={() => setStatusModalOpen(false)}
+        type='info'
+        onButtonClick={() => setStatusModalOpen(false)}
       />
     </div>
   );
