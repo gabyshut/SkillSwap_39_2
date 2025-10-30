@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { SkillModal } from './Modal.tsx';
+import { SkillModal } from './SkillModal.tsx';
 
 const meta: Meta<typeof SkillModal> = {
   title: 'Features/SkillModal',
@@ -19,5 +19,3 @@ export const Default: Story = {
     onComplete: () => console.log('Registration completed'),
   },
 };
-
-

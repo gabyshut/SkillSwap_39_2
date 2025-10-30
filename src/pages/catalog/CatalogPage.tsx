@@ -30,35 +30,35 @@ export const CatalogPage = () => {
   }, [searchQuery, filters.searchQuery, updateFilter]);
 
   const filteredUsers = useMemo(() => {
-    return users.filter((user) => {
+    return users.filter(user => {
       if (filters.gender && user.gender !== filters.gender) return false;
 
       if (filters.location.length) {
         const isInLocation = filters.location.some(
-          (loc) => user.location === loc
+          loc => user.location === loc
         );
 
         if (!isInLocation) return false;
       }
 
       if (filters.role === 'learn' && filters.skills.length > 0) {
-        return user.subcategoriesWantToLearn.some((sub) =>
+        return user.subcategoriesWantToLearn.some(sub =>
           filters.skills.includes(sub.id)
         );
       }
 
       if (filters.role === 'teach' && filters.skills.length > 0) {
-        return user.skillCanTeach.some((s) => filters.skills.includes(s.id));
+        return user.skillCanTeach.some(s => filters.skills.includes(s.id));
       }
 
       if (filters.searchQuery.trim()) {
         const searchTerm = filters.searchQuery.toLowerCase().trim();
 
-        const matchesTeachSkills = user.skillCanTeach.some((skill) =>
+        const matchesTeachSkills = user.skillCanTeach.some(skill =>
           skill.name.toLowerCase().includes(searchTerm)
         );
 
-        const matchesLearnSkills = user.subcategoriesWantToLearn.some((skill) =>
+        const matchesLearnSkills = user.subcategoriesWantToLearn.some(skill =>
           skill.name.toLowerCase().includes(searchTerm)
         );
 
@@ -77,10 +77,10 @@ export const CatalogPage = () => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
+      entries => {
         const entry = entries[0];
         if (entry.isIntersecting) {
-          setVisibleCount((prev) => prev + 6);
+          setVisibleCount(prev => prev + 6);
         }
       },
       { threshold: 1.0 }
@@ -104,20 +104,23 @@ export const CatalogPage = () => {
             <CategoryList
               items={(users as User[]).slice(0, 3)}
               onClick={() => {}}
-              name="Популярное"
+              name='Популярное'
             />
             <CategoryList
               items={(users as User[]).slice(2, 5)}
               onClick={() => {}}
-              name="Новое"
+              name='Новое'
             />
             <CategoryList
               items={(users as User[]).slice(4, visibleCount)}
               // onClick={() => {}}
-              name="Рекомендуемое"
+              name='Рекомендуемое'
             />
             {/* // "триггер" для IntersectionObserver */}
-            <div ref={loaderRef} style={{ height: '50px' }} />
+            <div
+              ref={loaderRef}
+              style={{ height: '50px', backgroundColor: 'red' }}
+            />
           </>
         ) : (
           <>

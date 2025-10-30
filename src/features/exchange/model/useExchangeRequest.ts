@@ -1,64 +1,70 @@
-// features/exchange/model/useExchangeRequest.ts
-import { ExchangeController } from '../exchangeController';
+import { exchangeController } from '../../../entities/exchange';
 import { mockExchange } from '../../../api/mockExchange';
 import type { ExchangeRequest } from '../../../api/mockExchange';
 import { useState } from 'react';
 import { useAuthContext } from '../../../app/providers/auth/authProvider';
 
 export const useExchangeRequest = () => {
-  const { user, loading, error: authError } = useAuthContext();
+  const { user, error: authError } = useAuthContext();
   const [error, setError] = useState<string | null>(null);
 
   // Проверка существующих заявок
-  const checkDuplicateRequest = (fromUserId: number, toUserId: number, skillId: number): Promise<boolean> => {
-    return mockExchange.getAll().then((exchanges) =>
+  const checkDuplicateRequest = (
+    fromUserId: number,
+    toUserId: number,
+    skillId: number
+  ): Promise<boolean> => {
+    return mockExchange
+      .getAll()
+      .then(exchanges =>
         exchanges.some(
-        (e) =>
+          e =>
             e.proposerId === fromUserId &&
             e.recipientId === toUserId &&
-            e.offerSkillId === skillId &&
+            e.requestSkillId === skillId &&
             e.status === 'PENDING'
         )
       );
   };
 
   const createExchangeRequest = async (toUserId: number, skillId: number) => {
+    if (!user) {
+      return Promise.reject('Пользователь не авторизован');
+    }
+
     try {
       setError(null);
-      if (loading) {
-        throw new Error('Проверка авторизации в процессе...');
-      }
-      if (!user) {
-        throw new Error('Пользователь не авторизован');
-      }
-
-      const fromUserId = user.id; // Предполагаем, что User имеет поле id
 
       // Проверка дубликатов
-      const isDuplicate = await checkDuplicateRequest(fromUserId, toUserId, skillId);
+      const isDuplicate = await checkDuplicateRequest(
+        user.id,
+        toUserId,
+        skillId
+      );
+
       if (isDuplicate) {
-        throw new Error('Такая заявка уже существует');
+        return Promise.reject('Такая заявка уже существует');
       }
 
       // Создание заявки
       const exchangeRequest: ExchangeRequest = {
-        proposerId: fromUserId,
+        proposerId: user.id,
         recipientId: toUserId,
-        offerSkillId: skillId,
         requestSkillId: skillId,
+        offerSkillId: user.skillCanTeach[0].id,
       };
-      await ExchangeController.createExchange(exchangeRequest);
+      await exchangeController.createExchange(exchangeRequest);
 
-      return true;
+      return Promise.resolve(true);
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
           : authError || 'Произошла ошибка при создании заявки'
       );
-      return false;
+      return Promise.resolve(false);
     }
   };
 
-  return { createExchangeRequest, error };
+  return { createExchangeRequest, checkDuplicateRequest, error };
 };
