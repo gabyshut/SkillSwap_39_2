@@ -2,11 +2,12 @@ export const routes = {
   home: "/",
   catalog: "/catalog",
   skills: (skillId = ":skillId") => `/skills/${skillId}`,
+  favorites: "/favorites",
 
   profile: {
     public: (id = ":id") => `/profile/${id}`,
     private: "/profile",
-    favorites: "profile/favorites",
+    favorites: "/profile/favorites",
   },
 
   auth: {
