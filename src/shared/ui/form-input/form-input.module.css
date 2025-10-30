@@ -74,16 +74,19 @@
     line-height: 16px;
 }
 
+
+
 .error {
-    border: 1px solid var(--error, #bf3920);
+    border: 1px solid var(--error, #e40e0e);
 }
 
 .helperText.errorText {
-    color: var(--error, #bf3920);
+    color: #e40e0e;
     font-family: var(--font-roboto);
     font-weight: var(--weight-regular);
     font-size: 12px;
     line-height: 16px;
+    padding-top: 4px;
 }
 
 .textarea {

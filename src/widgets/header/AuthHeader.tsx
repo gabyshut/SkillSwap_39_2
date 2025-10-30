@@ -49,6 +49,7 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
   onOpenProfile,
 }) => {
   const { logout } = useAuthContext();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useClickOutside(() => setIsOpen(false));
   const [isProfilePopupOpen, setIsProfilePopupOpen] = useState(false);
@@ -75,6 +76,12 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
       shift(),
     ],
   });
+
+  const handleLikesClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate(routes.profile.favorites);
+    onOpenLikes?.();
+  };
 
   const toggleNotificationList = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -111,7 +118,7 @@ export const AuthHeader: React.FC<AuthHeaderProps> = ({
 
       <button
         className={`${styles.authHeaderButton} ${styles.authHeaderButtonLikes}`}
-        onClick={onOpenLikes}
+        onClick={handleLikesClick}
       ></button>
 
       <button
