@@ -41,7 +41,8 @@ export const Dropdown: React.FC<DropdownProps> = ({
     onChange?.(newValue);
   };
 
-  const clearSelection = () => {
+  const clearSelection = (e: React.MouseEvent) => {
+     e.stopPropagation();
     onChange?.([]);
     setIsOpen(false);
   };

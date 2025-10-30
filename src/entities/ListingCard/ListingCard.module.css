@@ -5,6 +5,7 @@
   background-color: var(--card-background, #fff);
   max-inline-size: 324px;
   max-block-size: 368px;
+    position: relative;
 }
 
 .user {
@@ -75,7 +76,9 @@
 }
 
 .likeButton {
-  align-self: start;
+    position: absolute;
+    top: 20px;
+    right: 20px;
 }
 
 .description {

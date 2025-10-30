@@ -57,21 +57,30 @@
   align-items: center;
   max-width: 1136px;
   align-items: stretch;
+  height: 100%; 
 }
 
 .left {
-  padding: 85px 60px;
-  align-items: center;
-  background-color: #FFFFFF;
+  padding: 123px 60px;
+  height: fit-content;
   border-radius: 12px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
+.form {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
 
 .buttonWrapper {
   display: flex;
   gap: 16px;
   flex-direction: column;
-  margin-bottom: 24px;
+  margin-bottom: 19px;
+  flex-shrink: 0;
 }
 
 .socialButton {
@@ -96,7 +105,8 @@
   text-align: center;
   color: #666;
   font-weight: 500;
-  margin: 16px 0;
+  margin: 0 0 16px 0;
+
 }
 
 .divider::before,
@@ -109,7 +119,7 @@
 }
 
 .loginButton {
-  margin-top: 32px;
+  margin-top: 10px;
   align-items: center;
   padding: 12px 24px;
   gap: 8px;
@@ -120,7 +130,6 @@
   font-size: 16px;
   line-height: 24px;
   color: #253017;
-  margin-bottom: 12px;
 }
 
 .registerLink {
@@ -146,6 +155,8 @@
   max-width: 300px;
   width: 100%;
   margin-bottom: 40px;
+  padding-right: 128px;
+  padding-left: 128px;
 }
 
 .right_title {
@@ -165,17 +176,16 @@
   color: #253017;
 }
 
-.errorText {
-  color: red;
-}
-
-.formGroup {
+.fieldWrapper {
   margin-bottom: 16px;
+  height: 93px; 
+  display: flex;
+  flex-direction: column;
 }
 
-.formGroup input {
-  background-color: #fff;
-  color: #253017;
-  font-size: 16px;
-  color: #69735D;
+.fieldWrapper::after {
+  content: '';
+  display: block;
+  height: 20px;
+  visibility: hidden;
 }

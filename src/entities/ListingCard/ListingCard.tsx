@@ -38,11 +38,12 @@ export const ListingCard: React.FC<ListingCardProps> = ({
 
   return (
     <div className={styles.card}>
+      <LikeButton userId={userId} className={styles.likeButton} />
       <div className={styles.user}>
         <img
           className={styles.userImage}
           src={avatarUrl}
-          alt='Аватар пользователя'
+          alt="Аватар пользователя"
         />
         <div className={styles.userDescription}>
           <h3>{name}</h3>
@@ -138,7 +139,6 @@ export const ListingCard: React.FC<ListingCardProps> = ({
       </div>
       {!inSkillPage && (
         <>
-          <LikeButton userId={userId} />
           <Button
             className={styles.button}
             onClick={() => navigate(routes.users(`${userId}`))}

@@ -24,6 +24,7 @@ interface FormInputProps {
   type?: 'text' | 'number' | 'password' | 'email' | 'textarea'
   children?: ReactElement | ReactNode[]
   icon?: ReactNode
+   hasError?: boolean;
 }
 
 export const FormInput: FC<FormInputProps> = memo(
@@ -39,12 +40,14 @@ export const FormInput: FC<FormInputProps> = memo(
     type = 'text',
     children,
     icon,
+    hasError = false,
   }) => {
     const [showPassword, setShowPassword] = useState(false)
     const inputId = name?.trim() || ''
     const isPasswordType = type === 'password'
     const isTextareaType = type === 'textarea'
     const inputType = isPasswordType && showPassword ? 'text' : type
+    const hasErrorState = error || hasError
 
     const handleChange = (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -69,21 +72,21 @@ export const FormInput: FC<FormInputProps> = memo(
           {isTextareaType ? (
             <textarea
               id={inputId}
-              className={`${style.input} ${style.textarea} ${error ? style.error : ''}`}
+              className={`${style.input} ${style.textarea} ${hasErrorState  ? style.error : ''}`}
               placeholder={placeholder}
               value={value}
               onChange={handleChange}
               onBlur={handleBlur}
               name={name}
               aria-describedby={
-                helperText && error ? `${name}--error` : undefined
+                helperText && hasErrorState  ? `${name}--error` : undefined
               }
-              aria-invalid={error}
+              aria-invalid={hasErrorState }
             />
           ) : (
             <input
               id={inputId}
-              className={`${style.input} ${error ? style.error : ''}`}
+              className={`${style.input} ${hasErrorState  ? style.error : ''}`}
               type={inputType as string}
               placeholder={placeholder}
               value={value}
@@ -91,9 +94,9 @@ export const FormInput: FC<FormInputProps> = memo(
               onBlur={handleBlur}
               name={name}
               aria-describedby={
-                helperText && error ? `${name}--error` : undefined
+                helperText && hasErrorState  ? `${name}--error` : undefined
               }
-              aria-invalid={error}
+              aria-invalid={hasErrorState }
             />
           )}
           {isPasswordType ? (
@@ -114,8 +117,8 @@ export const FormInput: FC<FormInputProps> = memo(
         </div>
         {helperText && (
           <span
-            className={`${style.helperText} ${error ? style.errorText : ''}`}
-            id={helperText && error ? `${name}--error` : undefined}
+            className={`${style.helperText} ${hasErrorState  ? style.errorText : ''}`}
+            id={helperText && hasErrorState  ? `${name}--error` : undefined}
           >
             {helperText}
           </span>

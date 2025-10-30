@@ -3,9 +3,10 @@ import { useFavorites } from "../../../features/model/useFavorites";
 
 interface LikeButtonProps {
   userId: number;
+  className?: string;
 }
 
-export const LikeButton = ({ userId }: LikeButtonProps) => {
+export const LikeButton = ({ userId, className }: LikeButtonProps) => {
   const { toggleFavorite, isFavorite, operationLoading } = useFavorites();
 
   const handleLikeClick = async () => {
@@ -16,7 +17,7 @@ export const LikeButton = ({ userId }: LikeButtonProps) => {
     <button
       className={`${styles["card__like-button"]} ${
         isFavorite(userId) ? styles["card__like-button_is-active"] : ""
-      }`}
+      } ${className || ""}`}
       onClick={handleLikeClick}
       disabled={operationLoading}
       type="button"

@@ -18,6 +18,7 @@ export default function Button({
   disabled,
   className = '',
   endIcon,
+  type = 'button'
 }: ButtonProps) {
   const colorClass = `button--${color}`
 
@@ -26,7 +27,7 @@ export default function Button({
       disabled={disabled}
       className={`button ${colorClass} ${className}`}
       onClick={onClick}
-      type="button"
+      type={type}
     >
       {text}
       {endIcon && (
