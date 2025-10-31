@@ -1,9 +1,8 @@
-export const roleFilterOptions = ["Всё", "Хочу научиться", "Могу научить"]
-export const genderFilterOptions = ["Не имеет значения", "Мужской", "Женский"]
-export const locationFilterOptions = ["Москва", "Санкт-Петербург", "Новосибирск", "Екатеринбург", "Казань"]
-export const defaultFilterValues = {
-  role: 'Всё',
-  gender: 'Не имеет значения',
-  skills: [] as number[],
-  location: [] as string[],
+export const tagColors: Record<number, string> = {
+  1: 'var(--tag-biznes-i-karera)',
+  4: 'var(--tag-tvorchestvo-i-iskusstvo)',
+  2: 'var(--tag-inostrannye-yazyki)',
+  5: 'var(--tag-obrazovanie-i-razvitie)',
+  3: 'var(--tag-dom-i-uyut)',
+  6: 'var(--tag-zdorove-i-layfstayl)',
 };

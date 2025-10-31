@@ -1,59 +1,65 @@
-import {
-  memo,
+import React, {
   type FC,
+  memo,
   type ReactElement,
   type ReactNode,
   useState,
-} from "react";
+} from 'react'
 
-import style from "./form-input.module.css";
-import EyeIcon from "../../../../public/assets/icons/eye.svg?react";
-import EyeSlashIcon from "../../../../public/assets/icons/eye-slash.svg?react";
+import style from './form-input.module.css'
+import EyeIcon from '../../../public/assets/icons/eye.svg?react'
+import EyeSlashIcon from '../../../public/assets/icons/eye-slash.svg?react'
 
 interface FormInputProps {
-  label?: string;
-  placeholder?: string;
-  name?: string;
-  value?: string | number;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  helperText?: string;
-  error?: boolean;
-  type?: "text" | "number" | "password" | "email";
-  children?: ReactElement | ReactNode[];
-  defaultValue?: string | number;
-  icon?: ReactNode;
+  label?: string
+  placeholder?: string
+  name?: string
+  value?: string | number
+  onChange?: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => void
+  onBlur?: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void
+  helperText?: string
+  error?: boolean
+  type?: 'text' | 'number' | 'password' | 'email' | 'textarea'
+  children?: ReactElement | ReactNode[]
+  icon?: ReactNode
+   hasError?: boolean;
 }
 
 export const FormInput: FC<FormInputProps> = memo(
   ({
-    label = "",
-    placeholder = "",
-    name = "",
+    label = '',
+    placeholder = '',
+    name = '',
     value,
     onChange,
-    helperText = "",
+    onBlur,
+    helperText = '',
     error = false,
-    type = "text",
+    type = 'text',
     children,
-    defaultValue,
     icon,
+    hasError = false,
   }) => {
-    const [innerValue, setInnerValue] = useState(
-      defaultValue?.toString() || "",
-    );
-    const inputValue = value !== undefined ? String(value) : innerValue;
-    const [showPassword, setShowPassword] = useState(false);
-    const inputId = name.trim();
-    const isPasswordType = type === "password";
-    const inputType = isPasswordType && showPassword ? "text" : type;
+    const [showPassword, setShowPassword] = useState(false)
+    const inputId = name?.trim() || ''
+    const isPasswordType = type === 'password'
+    const isTextareaType = type === 'textarea'
+    const inputType = isPasswordType && showPassword ? 'text' : type
+    const hasErrorState = error || hasError
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      if (onChange) {
-        onChange(e);
-      } else {
-        setInnerValue(e.target.value);
-      }
-    };
+    const handleChange = (
+      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+      if (onChange) onChange(e)
+    }
+
+    const handleBlur = (
+      e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+      if (onBlur) onBlur(e)
+    }
 
     return (
       <div className={style.wrapper}>
@@ -63,19 +69,36 @@ export const FormInput: FC<FormInputProps> = memo(
               {label}
             </label>
           )}
-          <input
-            id={inputId}
-            className={`${style.input} ${error ? style.error : ""}`}
-            type={inputType}
-            placeholder={placeholder}
-            value={inputValue}
-            onChange={handleChange}
-            name={name}
-            aria-describedby={
-              helperText && error ? `${name}--error` : undefined
-            }
-            aria-invalid={error}
-          />
+          {isTextareaType ? (
+            <textarea
+              id={inputId}
+              className={`${style.input} ${style.textarea} ${hasErrorState  ? style.error : ''}`}
+              placeholder={placeholder}
+              value={value}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              name={name}
+              aria-describedby={
+                helperText && hasErrorState  ? `${name}--error` : undefined
+              }
+              aria-invalid={hasErrorState }
+            />
+          ) : (
+            <input
+              id={inputId}
+              className={`${style.input} ${hasErrorState  ? style.error : ''}`}
+              type={inputType as string}
+              placeholder={placeholder}
+              value={value}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              name={name}
+              aria-describedby={
+                helperText && hasErrorState  ? `${name}--error` : undefined
+              }
+              aria-invalid={hasErrorState }
+            />
+          )}
           {isPasswordType ? (
             <button
               type="button"
@@ -94,14 +117,14 @@ export const FormInput: FC<FormInputProps> = memo(
         </div>
         {helperText && (
           <span
-            className={`${style.helperText} ${error ? style.errorText : ""}`}
-            id={helperText && error ? `${name}--error` : undefined}
+            className={`${style.helperText} ${hasErrorState  ? style.errorText : ''}`}
+            id={helperText && hasErrorState  ? `${name}--error` : undefined}
           >
             {helperText}
           </span>
         )}
         {children && <div className={style.children}>{children}</div>}
       </div>
-    );
-  },
-);
+    )
+  }
+)

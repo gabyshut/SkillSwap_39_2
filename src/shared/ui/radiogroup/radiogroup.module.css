@@ -1,5 +1,6 @@
 .container {
   color: var(--text-primary, #253017);
+  margin: 21px 0;
 }
 
 .title {
@@ -19,19 +20,36 @@
 }
 
 .label {
-  font-family: var(--font-roboto-regular, sans-serif);
+  font-family: var(--font-roboto);
+  font-weight: var(--weight-regular);
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
   cursor: pointer;
   display: flex;
   gap: 8px;
-  align-items: start;
+  align-items: center;
   flex-direction: row;
 }
 
 .input {
-  accent-color: var(--text-link, #508826);
   inline-size: 20px;
   aspect-ratio: 1/1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  background-image: url("../../../public/assets/radio/radioNot.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+  outline: none;
+  margin: 0;
+}
+
+.input:checked {
+  background-image: url("../../../public/assets/radio/radioCheck.png");
 }

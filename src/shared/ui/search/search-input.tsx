@@ -1,15 +1,17 @@
 import type { FC } from "react";
 import style from "./search-input.module.css";
-import SearchIcon from "../../../../public/assets/icons/search.svg?react";
-import Cross from "../../../../public/assets/icons/cross.svg?react";
+import SearchIcon from "../../../public/assets/icons/search.svg?react";
+import Cross from "../../../public/assets/icons/cross.svg?react";
 interface SearchInputUIProps {
   value: string;
   onChange: (value: string) => void;
+  error?: string;
 }
 
 export const SearchInput: FC<SearchInputUIProps> = ({
   value,
   onChange,
+  error,
 }: SearchInputUIProps) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange(e.target.value);
@@ -24,7 +26,7 @@ export const SearchInput: FC<SearchInputUIProps> = ({
           name="skillSearch"
           value={value}
           onChange={handleChange}
-          className={style.input}
+          className={`${style.input} ${error ? style.inputError : ''}`}
         />
       </div>
       {value && (

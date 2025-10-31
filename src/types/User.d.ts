@@ -1,11 +1,13 @@
 type User = {
+    email: string;
     id: number;
     avatarUrl: string;
     name: string;
     location: string;
-    age: string; // строка, типа "34 года"
-    gender: 'Мужской' | 'Женский';
-    skillCanTeach: Skill[];
+    age: string;
+    gender: 'Мужской' | 'Женский' | '';
+    about?: string;
+    skillCanTeach: Category[];
     images: string[];
     subcategoriesWantToLearn: Subcategory[];
 };

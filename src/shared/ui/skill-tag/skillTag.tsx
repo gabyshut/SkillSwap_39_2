@@ -1,25 +1,40 @@
-import React, {memo} from "react";
-import styles from "./skillTag.module.css";
-
-export type skillCategory =
-  | "buisnes"
-  | "creation"
-  | "foreign"
-  | "education"
-  | "home"
-  | "health"
-  | "addTeg";
+import React, { memo, useState } from 'react';
+import styles from './skillTag.module.css';
 
 interface SkillTagProps {
-  name: string;
-  category: string; //todo в будущем возможно заменить тип когда появяться типы для категорий
-  className?: string;
+  label: string;
+  backgroundColor: string;
 }
 
-export const SkillTag: React.FC<SkillTagProps> = memo(({ name, category }) => {
-  return (
-    <div className={`${styles.skillTeg} ${styles[category]}`} title={name}>
-      {name}
-    </div>
-  );
-});
+export const SkillTag: React.FC<SkillTagProps> = memo(
+  ({ label, backgroundColor }) => {
+    const [isHovered, setIsHovered] = useState(false);
+
+    const shouldAnimate = label.length > 18;
+
+    const handleMouseEnter = () => {
+      if (shouldAnimate) setIsHovered(true);
+    };
+
+    const handleMouseLeave = () => {
+      setIsHovered(false);
+    };
+
+    return (
+      <span
+        className={styles.tag}
+        style={{ background: backgroundColor }}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        <span
+          className={`${styles.text} ${
+            shouldAnimate && isHovered ? styles.expanded : ''
+          }`}
+        >
+          {label}
+        </span>
+      </span>
+    );
+  }
+);

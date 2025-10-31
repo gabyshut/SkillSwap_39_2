@@ -1,27 +1,25 @@
-import { Input } from '../../../shared/ui/Input';
+import { SearchInput } from '../../../shared/ui/search/search-input';
 import { useSearch } from '../model/useSearch';
 
-export const SearchInput = () => {
-  const { query, setQuery, filterData } = useSearch();
+interface InputSearchProps {
+  onSearchChange: (query: string) => void;
+}
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setQuery(e.target.value);
+export const InputSearch = ({ onSearchChange }: InputSearchProps) => {
+ 
+  const { query, setQuery } = useSearch();
+
+  const handleChange = (newQuery: string) => {
+    setQuery(newQuery); 
+    onSearchChange(newQuery); 
   };
-
-  const filtered = filterData();
-  console.log('Filtered data:', filtered);
 
   return (
     <div>
-      <Input
-        value={query}
-        onChange={handleChange}
-        placeholder="Искать навык"
-        error={query.length > 10 ? 'Слишком длинный запрос' : undefined}
+      <SearchInput 
+        value={query} 
+        onChange={handleChange} 
       />
-      <div>
-        Результаты: {filtered.length} навыков (например: {filtered.map(item => item.title).join(', ')})
-      </div>
     </div>
   );
 };

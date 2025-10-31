@@ -1,9 +1,9 @@
 import { useState, type FC } from "react";
 import style from "./filters.module.css";
-import skillsData from "../../../../public/db/skills.json";
+import skillsData from "../../../public/db/skills.json";
 import { Checkbox } from "../../../shared/ui/checkbox/checkbox.tsx";
-import ChevronUp from "../../../../public/assets/icons/chevron-up.svg?react";
-import ChevronDown from "../../../../public/assets/icons/chevron-down.svg?react";
+import ChevronUp from "../../../public/assets/icons/chevron-up.svg?react";
+import ChevronDown from "../../../public/assets/icons/chevron-down.svg?react";
 interface SkillsFilterProps {
   selected: number[];
   onChange: (value: number[]) => void;
@@ -27,21 +27,21 @@ export const SkillsFilter: FC<SkillsFilterProps> = ({
     }));
   };
 
-  const isCategoryChecked = (category: Category) => {
-    if (!category.subcategories || category.subcategories.length === 0) {
-      return selected.includes(category.id);
+  const isCategoryChecked = (skill: Skill) => {
+    if (!skill.subcategories || skill.subcategories.length === 0) {
+      return selected.includes(skill.id);
     }
-    return category.subcategories.every((sub: Subcategory) =>
+    return skill.subcategories.every((sub: Subcategory) =>
       selected.includes(sub.id)
     );
   };
 
-  const toggleCategory = (category: Category) => {
+  const toggleCategory = (skill: Skill) => {
     if (!expanded) {
-      toggleCategoryExpand(category.id);
+      toggleCategoryExpand(skill.id);
     }
-    const subIds = category.subcategories?.map((s: Subcategory) => s.id) || [
-      category.id,
+    const subIds = skill.subcategories?.map((s: Subcategory) => s.id) || [
+      skill.id,
     ];
     const allSelected = subIds.every((id) => selected.includes(id));
 

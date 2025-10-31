@@ -1,39 +1,38 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { ListingCard } from './ListingCard';
+import type { Meta, StoryObj } from "@storybook/react";
+import { ListingCard } from "./ListingCard";
 
 const meta: Meta<typeof ListingCard> = {
-    title: 'Components/ListingCard',
-    component: ListingCard,
-    tags: ['autodocs'],
+  title: "UI/ListingCard",
+  component: ListingCard,
+  tags: ["autodocs"],
 };
 
 export default meta;
 type Story = StoryObj<typeof ListingCard>;
 
 export const Default: Story = {
-    args: {
-        image: 'src/stories/assets/avatar.png',
-        userInfo: {
-            name: 'Иван Петров',
-            city: 'Москва',
-            age: '25 лет',
-        },
-        skills: [
-            {
-                id: 1,
-                name: 'Frontend-разработка',
-                description: 'HTML, CSS, JavaScript и современные фреймворки.',
-            },
-        ],
-        desiredSkills: [
-            {
-                id: 4,
-                name: 'Photoshop',
-            },
-            {
-                id: 6,
-                name: 'Грамматика',
-            },
-        ],
-    },
+  args: {
+    userId: 1,
+    avatarUrl: "src/stories/assets/avatar.png",
+    name: "Иван Петров",
+    location: "Москва",
+    age: "29 лет",
+    skillCanTeach: [
+      {
+        id: 7,
+        name: "Проектное управление",
+        description: "Навыки планирования, контроля и реализации проектов.",
+      },
+      {
+        id: 6,
+        name: "Тайм-менеджмент",
+        description:
+          "Умение эффективно управлять своим временем и приоритетами.",
+      },
+    ],
+    subcategoriesWantToLearn: [
+      { id: 9, name: "Английский" },
+      { id: 22, name: "Рисование и иллюстрация" },
+    ],
+  },
 };
