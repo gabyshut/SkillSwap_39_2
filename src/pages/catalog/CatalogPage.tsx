@@ -119,7 +119,7 @@ export const CatalogPage = () => {
             {/* // "триггер" для IntersectionObserver */}
             <div
               ref={loaderRef}
-              style={{ height: '50px', backgroundColor: 'red' }}
+              style={{ height: '0px', backgroundColor: 'transparent' }}
             />
           </>
         ) : (

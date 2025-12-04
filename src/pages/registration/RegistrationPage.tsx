@@ -143,15 +143,15 @@ export default function RegistrationPage() {
     setSkillModalOpen(false);
     navigate('/', { replace: true });
   };
-
+  
   const right = [
     {
-      image: '../../../public/assets/registration/registration1.svg',
+      image: '../../public/assets/registration/registration1.svg',
       title: 'Добро пожаловать в SkillSwap!',
       subtitle: 'Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми',
     },
     {
-      image: '../../../public/assets/registration/registration2.svg',
+      image: '../../public/assets/registration/registration2.svg',
       title: 'Расскажите о себе',
       subtitle: 'Добавьте немного информации, чтобы пользователи могли вас найти',
     },

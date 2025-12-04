@@ -6,6 +6,7 @@ import {
   validateEmailUnique,
 } from '../../../shared/utils/validators';
 import styles from './RegistrationStepFirst.module.css';
+import Button from '../../../shared/ui/Button/Button';
 
 type RegistrationStepFirstProps = {
   email: string;
@@ -23,7 +24,7 @@ export const RegistrationStepFirst: React.FC<RegistrationStepFirstProps> = ({
   existingEmails = [],
 }) => {
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
-    {}
+    {},
   );
   const [touched, setTouched] = useState<{
     email?: boolean;
@@ -160,13 +161,18 @@ export const RegistrationStepFirst: React.FC<RegistrationStepFirstProps> = ({
             />
           </div>
 
-          <button
+          <Button
+            text="Далее"
             type="submit"
+            color="primary"
             className={styles.loginButton}
-            disabled={!!errors.email || !!errors.password}
-          >
-            Далее
-          </button>
+            disabled={
+              !email.trim() ||
+              !password.trim() ||
+              !!errors.email ||
+              !!errors.password
+            }
+          />
         </form>
       </div>
     </div>
