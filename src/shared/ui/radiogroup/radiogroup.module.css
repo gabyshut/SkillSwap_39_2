@@ -41,7 +41,7 @@
   width: 24px;
   height: 24px;
   min-width: 24px;
-  background-image: url("../../public/assets/radio/radioNot.png");
+  background-image: url("../../assets/radio/radioNot.png");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -51,5 +51,5 @@
 }
 
 .input:checked {
-  background-image: url("../../public/assets/radio/radioCheck.png");
+  background-image: url("../../assets/radio/radioCheck.png");
 }

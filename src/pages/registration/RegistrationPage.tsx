@@ -146,17 +146,17 @@ export default function RegistrationPage() {
   
   const right = [
     {
-      image: '../../public/assets/registration/registration1.svg',
+      image: '../../assets/registration/registration1.svg',
       title: 'Добро пожаловать в SkillSwap!',
       subtitle: 'Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми',
     },
     {
-      image: '../../public/assets/registration/registration2.svg',
+      image: '../../assets/registration/registration2.svg',
       title: 'Расскажите о себе',
       subtitle: 'Добавьте немного информации, чтобы пользователи могли вас найти',
     },
     {
-      image: '../../public/assets/registration/registration3.svg',
+      image: '../../assets/registration/registration3.svg',
       title: 'Укажите, чем вы готовы поделиться',
       subtitle: 'Так другие люди смогут увидеть ваши предложения и предложить вам обмен!',
     },

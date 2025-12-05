@@ -4,7 +4,7 @@ import Notifications from "../notification/Notifications";
 import { useClickOutside } from "../../shared/hooks/useClickOutside";
 import { useEffect, useState } from "react";
 import { flip, offset, shift, size, useFloating } from "@floating-ui/react";
-import LogoutIcon from "../../../public/assets/icons/logout.svg?react";
+import LogoutIcon from "../../../assets/icons/logout.svg?react";
 import { useNotifications } from "../../features/notifications/model/useNotifications";
 import { Link } from "react-router-dom";
 import { routes } from "../../app/providers/router/routers";
