@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import style from './filters.module.css';
 
 import { Checkbox } from '../../../shared/ui/checkbox/checkbox.tsx';
-import ChevronUp from '../../../public/assets/icons/chevron-up.svg?react';
-import ChevronDown from '../../../public/assets/icons/chevron-down.svg?react';
+import ChevronUp from '../../../assets/icons/chevron-up.svg?react';
+import ChevronDown from '../../../assets/icons/chevron-down.svg?react';
 
 export const locationFilterOptions = [
     'Москва',

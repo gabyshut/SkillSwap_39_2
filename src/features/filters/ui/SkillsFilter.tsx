@@ -1,9 +1,9 @@
 import { useState, type FC } from "react";
 import style from "./filters.module.css";
-import skillsData from "../../../public/db/skills.json";
+import skillsData from "../../../assets/db/skills.json";
 import { Checkbox } from "../../../shared/ui/checkbox/checkbox.tsx";
-import ChevronUp from "../../../public/assets/icons/chevron-up.svg?react";
-import ChevronDown from "../../../public/assets/icons/chevron-down.svg?react";
+import ChevronUp from "../../../assets/icons/chevron-up.svg?react";
+import ChevronDown from "../../../assets/icons/chevron-down.svg?react";
 interface SkillsFilterProps {
   selected: number[];
   onChange: (value: number[]) => void;

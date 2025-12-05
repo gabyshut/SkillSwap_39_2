@@ -6,8 +6,8 @@ import Button from '../../../shared/ui/Button/Button';
 import { DayPickerUI } from '../../../shared/ui/date-picker/date-picker';
 import { Dropdown } from '../../../shared/ui/Dropdown/Dropdown';
 
-import genderAndCityData from '../../../public/db/filtersParametrs.json';
-import skillsData from '../../../public/db/skills.json';
+import genderAndCityData from '../../../assets/db/filtersParametrs.json';
+import skillsData from '../../../assets/db/skills.json';
 
 export const RegistrationStepSecond: React.FC<{
   name: string;

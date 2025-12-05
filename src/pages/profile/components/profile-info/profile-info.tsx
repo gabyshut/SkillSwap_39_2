@@ -1,8 +1,8 @@
 import style from './profile-info.module.css'
 import { FormInput } from '../../../../shared/ui/form-input/form-input'
-import EditIcon from '../../../../public/assets/icons/edit.svg?react'
-import IconEditGallery from '../../../../public/assets/icons/gallery-edit.svg?react'
-import defaultUserIcon from '../../../../public/assets/icons/default-user-icon.png'
+import EditIcon from '../../../../assets/icons/edit.svg?react'
+import IconEditGallery from '../../../../assets/icons/gallery-edit.svg?react'
+import defaultUserIcon from '../../../../assets/icons/default-user-icon.png'
 import { useRef, useState } from 'react'
 import Button from '../../../../shared/ui/Button/Button.tsx'
 import {
@@ -13,7 +13,7 @@ import { convertFileToBase64 } from '../../../../shared/utils/convertFileToBase6
 import { DayPickerUI } from '../../../../shared/ui/date-picker/date-picker.tsx'
 
 import { Dropdown } from '../../../../shared/ui/Dropdown/Dropdown'
-import genderAndCityData from '../../../../public/db/filtersParametrs.json'
+import genderAndCityData from '../../../../assets/db/filtersParametrs.json'
 const genderOptions = genderAndCityData.gender.map((item) => item.name)
 const cityOptions = genderAndCityData.city.map((item) => item.name)
 

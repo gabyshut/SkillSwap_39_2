@@ -3,7 +3,7 @@ import { FormInput } from "../../../shared/ui/form-input/form-input";
 import style from "./RegistrationStepThird.module.css";
 import Button from "../../../shared/ui/Button/Button";
 import { Dropdown } from "../../../shared/ui/Dropdown/Dropdown";
-import skillsData from "../../../public/db/skills.json";
+import skillsData from "../../../assets/db/skills.json";
 
 export const RegistrationStepThird: React.FC<{
   skillTitle: string;

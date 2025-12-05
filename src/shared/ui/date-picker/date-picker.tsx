@@ -4,7 +4,7 @@ import "./date-picker.css";
 import { DayPicker } from "react-day-picker";
 import { ru } from "date-fns/locale";
 import Button from "../Button/Button.tsx";
-import CalendarIcon from "../../../public/assets/icons/calendar.svg?react";
+import CalendarIcon from "../../../assets/icons/calendar.svg?react";
 
 export interface DayPickerUIProps {
   date?: Date | null;

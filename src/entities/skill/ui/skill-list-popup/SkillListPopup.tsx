@@ -1,13 +1,13 @@
 import { memo } from 'react';
 import styles from './SkillListPopup.module.css';
-import skillsData from '../../../../../public/db/skills.json';
+import skillsData from '../../../../assets/db/skills.json';
 
-import BusinessIcon from '../../../../public/assets/selectList/buisness.svg';
-import LanguageIcon from '../../../../public/assets/selectList/languages.svg';
-import HomeIcon from '../../../../public/assets/selectList/home.svg';
-import ArtIcon from '../../../../public/assets/selectList/creation.svg';
-import EducationIcon from '../../../../public/assets/selectList/education.svg';
-import HealthIcon from '../../../../public/assets/selectList/health.svg';
+import BusinessIcon from '../../../../assets/selectList/buisness.svg';
+import LanguageIcon from '../../../../assets/selectList/languages.svg';
+import HomeIcon from '../../../../assets/selectList/home.svg';
+import ArtIcon from '../../../../assets/selectList/creation.svg';
+import EducationIcon from '../../../../assets/selectList/education.svg';
+import HealthIcon from '../../../../assets/selectList/health.svg';
 
 const categoryIcons = {
   1: BusinessIcon,

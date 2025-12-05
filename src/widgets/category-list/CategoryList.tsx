@@ -1,7 +1,7 @@
 import { CategoryGrid } from "../../entities/category-grid/CategoryGrid";
 import { ListingCard } from "../../entities/ListingCard/ListingCard";
 import Button from "../../shared/ui/Button/Button";
-import ChevronRight from "../../public/assets/icons/chevron-right.svg?react";
+import ChevronRight from "../../assets/icons/chevron-right.svg?react";
 
 type CategoryListProps = {
   items: User[];
